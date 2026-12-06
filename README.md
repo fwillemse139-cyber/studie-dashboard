@@ -23,10 +23,10 @@ Zonder die variabelen werkt alles lokaal zoals voorheen, met `data/progress.json
 ### Deployen op Vercel
 
 1. Importeer deze repo op [vercel.com/new](https://vercel.com/new).
-2. Zet bij *Environment Variables*:
-   - `NEXT_PUBLIC_SUPABASE_URL` en `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (staan in `.env.example`)
-   - `SUPABASE_SECRET_KEY`: Supabase > Project Settings > API Keys > *Secret keys*
-3. Deploy en deel de `.vercel.app`-link.
+2. Klik op **Deploy**. De openbare Supabase-waarden staan al in `.env.production`.
+3. Deel de `.vercel.app`-link.
+
+Alleen als mensen zelf via **Account aanmaken** een account moeten kunnen maken, zet je in Vercel ook `SUPABASE_SECRET_KEY` (Supabase > Project Settings > API Keys > *Secret keys*).
 
 ### Iemand toegang geven
 
