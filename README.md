@@ -10,6 +10,38 @@ npm run seed      # mock-dataset: Strategisch Management (2 hoofdstukken, 7 onde
 npm run dev       # http://localhost:3000
 ```
 
+## Online samen leren (één link, eigen accounts)
+
+Zet je de Supabase-variabelen (zie `.env.example`), dan draait het dashboard als online versie:
+
+- **Eén link** voor iedereen, **dezelfde lesstof** (uit dezelfde Notion).
+- **Eigen account** (e-mail + wachtwoord) met **eigen voortgang**, toetshistorie en herhaalrij, opgeslagen in Supabase en afgeschermd met row-level security.
+- **Alleen uitgenodigde e-mailadressen** kunnen een account maken (tabel `allowed_emails`).
+
+Zonder die variabelen werkt alles lokaal zoals voorheen, met `data/progress.json`.
+
+### Deployen op Vercel
+
+1. Importeer deze repo op [vercel.com/new](https://vercel.com/new).
+2. Zet bij *Environment Variables*:
+   - `NEXT_PUBLIC_SUPABASE_URL` en `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (staan in `.env.example`)
+   - `SUPABASE_SECRET_KEY`: Supabase > Project Settings > API Keys > *Secret keys*
+3. Deploy en deel de `.vercel.app`-link.
+
+### Iemand toegang geven
+
+In Supabase > SQL Editor:
+
+```sql
+insert into allowed_emails (email) values ('naam@voorbeeld.nl');
+```
+
+Daarna kiest die persoon op de inlogpagina **Account aanmaken**.
+
+### Lesstof bijwerken in de online versie
+
+De GitHub Action **Sync** (`.github/workflows/sync.yml`) draait elke 6 uur en is handmatig te starten onder *Actions*. Hij commit nieuwe lesstof, waarna Vercel automatisch opnieuw deployt. Zet hiervoor in GitHub > Settings > Secrets and variables > Actions de secrets `NOTION_API_KEY` en `NOTION_ROOT_PAGE_ID`. Wil je dat **Sync nu** online de Action start, zet dan in Vercel ook `GITHUB_SYNC_TOKEN` en `GITHUB_REPO`.
+
 ## Scripts
 
 | Script | Wat het doet |

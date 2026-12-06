@@ -8,6 +8,7 @@ import type { MasteryTone } from "@/lib/mastery";
 import { toneDot } from "./tone";
 import { SyncButton } from "./sync-button";
 import { ThemeToggle } from "./theme-toggle";
+import { SignOutButton } from "./sign-out-button";
 
 export interface NavChapter {
   id: string;
@@ -16,7 +17,17 @@ export interface NavChapter {
   subs: { id: string; title: string; tone: MasteryTone }[];
 }
 
-export function Sidebar({ courseTitle, chapters, lastSyncedAt }: { courseTitle: string; chapters: NavChapter[]; lastSyncedAt: string | null }) {
+export function Sidebar({
+  courseTitle,
+  chapters,
+  lastSyncedAt,
+  userEmail,
+}: {
+  courseTitle: string;
+  chapters: NavChapter[];
+  lastSyncedAt: string | null;
+  userEmail: string | null;
+}) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
@@ -65,6 +76,7 @@ export function Sidebar({ courseTitle, chapters, lastSyncedAt }: { courseTitle: 
         <div className="space-y-2 border-t border-line p-3">
           <SyncButton lastSyncedAt={lastSyncedAt} />
           <ThemeToggle />
+          {userEmail && <SignOutButton email={userEmail} />}
         </div>
       </aside>
     </>

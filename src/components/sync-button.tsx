@@ -24,8 +24,12 @@ export function SyncButton({ lastSyncedAt }: { lastSyncedAt: string | null }) {
     setStatus({ kind: "running" });
     try {
       const res = await fetch("/api/sync", { method: "POST" });
-      const body = (await res.json()) as { ok: boolean; log: string[]; error?: string };
+      const body = (await res.json()) as { ok: boolean; log: string[]; error?: string; message?: string };
       if (!res.ok || !body.ok) throw new Error(body.error ?? body.log.at(-1) ?? "Onbekende fout");
+      if (body.message) {
+        setStatus({ kind: "done", summary: body.message });
+        return;
+      }
       const summary = body.log.filter((l) => /^(Merge|Foto's: \d+ verwerkt|Notion overgeslagen)/.test(l)).join(" · ");
       setStatus({ kind: "done", summary: summary || "Alles is bijgewerkt." });
       router.refresh();

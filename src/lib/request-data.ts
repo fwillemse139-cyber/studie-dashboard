@@ -3,11 +3,13 @@
  * (voortgang verandert continu, dus nooit statisch prerenderen).
  */
 import { connection } from "next/server";
-import { loadAll } from "./data";
+import { readCourse, readQuestions, readSyncState } from "./data";
+import { loadProgress } from "./progress-store";
 
 export async function getData() {
   await connection();
-  return loadAll();
+  const [course, bank, progress, syncState] = await Promise.all([readCourse(), readQuestions(), loadProgress(), readSyncState()]);
+  return { course, questions: bank.questions, progress, syncState };
 }
 
 /** Seed voor willekeurige volgordes; alleen na connection() aanroepen. */
