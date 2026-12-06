@@ -18,11 +18,12 @@ permissions:
 
 concurrency:
   group: sync
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -33,6 +34,7 @@ jobs:
       - name: Sync
         id: sync
         continue-on-error: true
+        timeout-minutes: 18
         run: |
           set -o pipefail
           echo "Run: $(date -u +%Y-%m-%dT%H:%M:%SZ)" > data/sync-log.txt

@@ -33,7 +33,7 @@ export class ImageStore implements AssetSink {
     if (await fs.stat(file).catch(() => null)) return PUBLIC_PREFIX + name;
     if (this.dryRun) return PUBLIC_PREFIX + name;
     try {
-      const res = await fetch(url);
+      const res = await fetch(url, { signal: AbortSignal.timeout(30_000) });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       await fs.mkdir(IMAGE_DIR, { recursive: true });
       await fs.writeFile(file, Buffer.from(await res.arrayBuffer()));

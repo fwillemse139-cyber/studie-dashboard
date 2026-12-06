@@ -295,7 +295,7 @@ export async function fetchNotionCourse(opts: {
   exclude?: string[];
   client?: Client;
 }): Promise<NotionCourse> {
-  const client = opts.client ?? new Client({ auth: opts.apiKey });
+  const client = opts.client ?? new Client({ auth: opts.apiKey, timeoutMs: 30_000 });
   const { rootPageId, log, assets } = opts;
   const exclude = new Set((opts.exclude ?? []).map((t) => t.trim().toLowerCase()).filter(Boolean));
   const title = await pageTitle(client, rootPageId);
