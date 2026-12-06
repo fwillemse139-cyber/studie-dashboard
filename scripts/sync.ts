@@ -142,6 +142,7 @@ async function main() {
 main()
   .catch(async (err) => {
     log(`Sync mislukt: ${err instanceof Error ? err.message : String(err)}`);
+    if (err instanceof Error && err.stack) log(err.stack.split("\n").slice(1, 6).join("\n"));
     if (!DRY) {
       const state = await readSyncState().catch(() => null);
       if (state) {

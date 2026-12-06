@@ -2,10 +2,16 @@ name: Sync
 
 # Haalt Notion + foto's op en commit de bijgewerkte lesstof.
 # Een commit op main laat Vercel automatisch opnieuw deployen.
+# De log van elke run staat in data/sync-log.txt (ook als de sync mislukt).
 on:
   schedule:
     - cron: "17 * * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/sync.yml"
+      - "scripts/**"
 
 permissions:
   contents: write
@@ -24,22 +30,36 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run sync -- --drop-mock
+      - name: Sync
+        id: sync
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          echo "Run: $(date -u +%Y-%m-%dT%H:%M:%SZ)" > data/sync-log.txt
+          if [ -z "$NOTION_API_KEY" ]; then echo "LET OP: secret NOTION_API_KEY is leeg of ontbreekt" >> data/sync-log.txt; fi
+          npm run sync -- --drop-mock 2>&1 | tee -a data/sync-log.txt
         env:
           NOTION_API_KEY: ${{ secrets.NOTION_API_KEY }}
           NOTION_ROOT_PAGE_ID: ${{ secrets.NOTION_ROOT_PAGE_ID || '05db6cf8f8be83539b4181e8d822752b' }}
           NOTION_EXCLUDE: ${{ vars.NOTION_EXCLUDE || 'Pyhton codes,Schedule' }}
           AI_PROVIDER: ${{ vars.AI_PROVIDER || 'offline' }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-      - name: Commit lesstof
+      - name: Commit lesstof en log
         run: |
           git config user.name "studie-sync"
           git config user.email "actions@users.noreply.github.com"
-          git add data/course.json data/questions.json data/sync-state.json
-          if [ -d public/notion-images ] || git ls-files --error-unmatch public/notion-images >/dev/null 2>&1; then git add -A public/notion-images; fi
+          git add data/sync-log.txt
+          if [ "${{ steps.sync.outcome }}" = "success" ]; then
+            git add data/course.json data/questions.json data/sync-state.json
+            if [ -d public/notion-images ] || git ls-files --error-unmatch public/notion-images >/dev/null 2>&1; then git add -A public/notion-images; fi
+          fi
           if git diff --cached --quiet; then
             echo "Geen wijzigingen."
           else
-            git commit -m "Sync lesstof"
+            git commit -m "Sync lesstof (${{ steps.sync.outcome }})"
+            git pull --rebase origin main
             git push
           fi
+      - name: Sync mislukt?
+        if: steps.sync.outcome != 'success'
+        run: exit 1

@@ -48,8 +48,23 @@ function isBoldLabel(rt: RichTextItemResponse[]) {
   return parts.length > 0 && text.length <= 80 && parts.every((t) => t.annotations.bold);
 }
 
+/** Opnieuw proberen bij rate limits of tijdelijke Notion-fouten. */
+async function withRetry<T>(fn: () => Promise<T>, tries = 5): Promise<T> {
+  for (let i = 1; ; i++) {
+    try {
+      return await fn();
+    } catch (e) {
+      const code = (e as { code?: string; status?: number }).code;
+      const status = (e as { status?: number }).status ?? 0;
+      const transient = code === "rate_limited" || status === 429 || status >= 500 || code === "notionhq_client_request_timeout";
+      if (!transient || i >= tries) throw e;
+      await new Promise((r) => setTimeout(r, 1000 * 2 ** i));
+    }
+  }
+}
+
 async function children(client: Client, blockId: string): Promise<BlockObjectResponse[]> {
-  const all = await collectPaginatedAPI(client.blocks.children.list, { block_id: blockId });
+  const all = await withRetry(() => collectPaginatedAPI(client.blocks.children.list, { block_id: blockId }));
   return all.filter(isFullBlock);
 }
 
@@ -243,7 +258,7 @@ export interface NotionCourse {
 
 /** Titel van de rootpagina (wordt de cursustitel in het dashboard). */
 async function pageTitle(client: Client, pageId: string): Promise<string> {
-  const page = await client.pages.retrieve({ page_id: pageId });
+  const page = await withRetry(() => client.pages.retrieve({ page_id: pageId }));
   if (!("properties" in page)) return "";
   for (const prop of Object.values(page.properties)) {
     if (prop.type === "title") return plain(prop.title).trim();
