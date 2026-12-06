@@ -27,7 +27,7 @@ jobs:
       - run: npm run sync -- --drop-mock
         env:
           NOTION_API_KEY: ${{ secrets.NOTION_API_KEY }}
-          NOTION_ROOT_PAGE_ID: ${{ secrets.NOTION_ROOT_PAGE_ID }}
+          NOTION_ROOT_PAGE_ID: ${{ secrets.NOTION_ROOT_PAGE_ID || '05db6cf8f8be83539b4181e8d822752b' }}
           AI_PROVIDER: ${{ vars.AI_PROVIDER || 'offline' }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       - name: Commit lesstof
