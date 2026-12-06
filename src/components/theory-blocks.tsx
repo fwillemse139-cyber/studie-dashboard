@@ -85,6 +85,16 @@ function Block({ block: b }: { block: TheoryBlock }) {
           </table>
         </div>
       );
+    case "image":
+      return (
+        <figure className="font-sans">
+          <div className="overflow-x-auto rounded-xl border border-line bg-white p-3">
+            {/* eslint-disable-next-line @next/next/no-img-element -- statische afbeelding uit Notion */}
+            <img src={b.src} alt={b.caption || "Afbeelding uit de aantekeningen"} className="mx-auto max-h-[28rem] max-w-full" loading="lazy" />
+          </div>
+          {b.caption && <figcaption className="mt-1.5 text-sm text-ink-faint">{b.caption}</figcaption>}
+        </figure>
+      );
     case "photoNote":
       return <PhotoNote file={b.file} transcription={b.transcription} diagram={b.diagramDescription} />;
   }

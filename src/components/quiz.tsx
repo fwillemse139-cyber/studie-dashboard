@@ -225,7 +225,13 @@ function OpenQuestionView({ q, answer, onAnswer }: { q: OpenQuestion; answer?: A
         <div className="mt-5 space-y-5">
           <div className="rounded-xl bg-surface-2 p-4">
             <p className="text-sm font-semibold">Modelantwoord</p>
-            <p className="mt-1.5 font-serif leading-relaxed">{q.modelAnswer}</p>
+            {q.modelAnswer && <p className="mt-1.5 font-serif leading-relaxed">{q.modelAnswer}</p>}
+            {q.modelImage && (
+              <div className="mt-2 max-w-full overflow-x-auto rounded-lg border border-line bg-white p-2">
+                {/* eslint-disable-next-line @next/next/no-img-element -- statische afbeelding uit Notion */}
+                <img src={q.modelImage} alt="Modelantwoord" className="max-h-64 max-w-full" />
+              </div>
+            )}
           </div>
           <fieldset>
             <legend className="text-sm font-semibold">Kijk je eigen antwoord na: wat zat erin?</legend>

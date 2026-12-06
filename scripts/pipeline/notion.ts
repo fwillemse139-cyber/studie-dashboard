@@ -7,6 +7,11 @@
  *   - Heading 3          -> tussenkop binnen de lesstof
  *   - paragraaf / lijst / callout / quote / tabel / toggle -> theorieblokken
  *   - Subpagina (child_page) -> Hoofdstuk; H1 én H2 daarbinnen -> subhoofdstukken
+ *   - Bevat zo'n subpagina zelf subpagina's (bv. CFA: onderwerp -> modules),
+ *     dan wordt elke sub-subpagina een subhoofdstuk met al zijn inhoud.
+ *   - Afbeeldingen worden gedownload (zie assets.ts).
+ *   - Een korte, volledig vetgedrukte regel is een tussenkop én een
+ *     kernbegrip; de tekst/afbeelding eronder is de uitleg (bv. een formule).
  *
  * Kernbegrippen: tekst die in Notion **geel gemarkeerd** is (achtergrondkleur
  * geel) wordt een kernbegrip; de zin eromheen wordt de voorlopige definitie.
@@ -16,6 +21,7 @@ import { Client, collectPaginatedAPI, isFullBlock } from "@notionhq/client";
 import type { BlockObjectResponse, RichTextItemResponse } from "@notionhq/client";
 import type { IncomingChapter, IncomingSubchapter } from "../../src/lib/merge";
 import type { KeyTerm, TheoryBlock } from "../../src/lib/schema";
+import type { AssetSink } from "./assets";
 
 type Log = (msg: string) => void;
 
@@ -35,13 +41,20 @@ export function richTextToString(rt: RichTextItemResponse[]): string {
 
 const plain = (rt: RichTextItemResponse[]) => rt.map((t) => t.plain_text).join("");
 
+/** Een korte regel die volledig vet is, fungeert als tussenkop. */
+function isBoldLabel(rt: RichTextItemResponse[]) {
+  const parts = rt.filter((t) => t.plain_text.trim());
+  const text = plain(rt).trim();
+  return parts.length > 0 && text.length <= 80 && parts.every((t) => t.annotations.bold);
+}
+
 async function children(client: Client, blockId: string): Promise<BlockObjectResponse[]> {
   const all = await collectPaginatedAPI(client.blocks.children.list, { block_id: blockId });
   return all.filter(isFullBlock);
 }
 
 /** Zet een reeks inhoudsblokken (zonder H1/H2) om naar TheoryBlocks. */
-async function toTheoryBlocks(client: Client, blocks: BlockObjectResponse[], log: Log): Promise<TheoryBlock[]> {
+async function toTheoryBlocks(client: Client, blocks: BlockObjectResponse[], log: Log, assets: AssetSink): Promise<TheoryBlock[]> {
   const out: TheoryBlock[] = [];
   let list: { ordered: boolean; items: string[] } | null = null;
   const flush = () => {
@@ -64,12 +77,36 @@ async function toTheoryBlocks(client: Client, blocks: BlockObjectResponse[], log
 
     switch (b.type) {
       case "paragraph": {
-        const text = richTextToString(b.paragraph.rich_text);
-        if (text.trim()) out.push({ type: "paragraph", text });
+        const rt = b.paragraph.rich_text;
+        if (isBoldLabel(rt)) out.push({ type: "heading", text: plain(rt).trim() });
+        else {
+          const text = richTextToString(rt);
+          if (text.trim()) out.push({ type: "paragraph", text });
+        }
+        if (b.has_children) out.push(...(await toTheoryBlocks(client, await children(client, b.id), log, assets)));
         break;
       }
-      case "heading_3":
-        out.push({ type: "heading", text: plain(b.heading_3.rich_text) });
+      case "heading_1":
+      case "heading_2":
+      case "heading_3": {
+        const rt = b.type === "heading_1" ? b.heading_1.rich_text : b.type === "heading_2" ? b.heading_2.rich_text : b.heading_3.rich_text;
+        const text = plain(rt).trim();
+        if (text) out.push({ type: "heading", text });
+        if (b.has_children) out.push(...(await toTheoryBlocks(client, await children(client, b.id), log, assets)));
+        break;
+      }
+      case "image": {
+        const url = b.image.type === "file" ? b.image.file.url : b.image.external.url;
+        const src = await assets.save(b.id, url);
+        const caption = plain(b.image.caption).trim();
+        if (src) out.push({ type: "image", src, ...(caption ? { caption } : {}) });
+        break;
+      }
+      case "equation":
+        out.push({ type: "paragraph", text: b.equation.expression });
+        break;
+      case "code":
+        out.push({ type: "callout", tone: "example", text: plain(b.code.rich_text) });
         break;
       case "callout": {
         const emoji = b.callout.icon?.type === "emoji" ? b.callout.icon.emoji : "";
@@ -83,7 +120,7 @@ async function toTheoryBlocks(client: Client, blocks: BlockObjectResponse[], log
       case "toggle": {
         // Toggle = titel + uitklapinhoud; we nemen de inhoud plat op.
         out.push({ type: "heading", text: plain(b.toggle.rich_text) });
-        if (b.has_children) out.push(...(await toTheoryBlocks(client, await children(client, b.id), log)));
+        if (b.has_children) out.push(...(await toTheoryBlocks(client, await children(client, b.id), log, assets)));
         break;
       }
       case "table": {
@@ -99,6 +136,9 @@ async function toTheoryBlocks(client: Client, blocks: BlockObjectResponse[], log
       case "divider":
       case "table_of_contents":
       case "breadcrumb":
+        break;
+      case "child_page":
+        log(`  · Subpagina '${b.child_page.title}' op een te diep niveau overgeslagen`);
         break;
       default:
         log(`  · Bloktype '${b.type}' overgeslagen (nog niet ondersteund)`);
@@ -128,10 +168,27 @@ export function extractKeyTerms(blocks: TheoryBlock[]): KeyTerm[] {
       terms.set(key, `${term}\u0000${sentence}`);
     }
   }
-  return [...terms.values()].map((v) => {
+  const highlighted: KeyTerm[] = [...terms.values()].map((v) => {
     const [term, definition] = v.split("\u0000");
     return { term: term.charAt(0).toUpperCase() + term.slice(1), definition };
   });
+
+  // Tussenkop + wat eronder staat (tekst en/of afbeelding) = begrip met uitleg.
+  const labelled: KeyTerm[] = [];
+  blocks.forEach((b, i) => {
+    if (b.type !== "heading" || /^(module|chapter|hoofdstuk|deel|part)\b/i.test(b.text)) return;
+    let definition = "";
+    let image: string | undefined;
+    for (const next of blocks.slice(i + 1)) {
+      if (next.type === "heading") break;
+      if (!definition && next.type === "paragraph") definition = next.text.replace(/==|\*\*/g, "").trim();
+      if (!image && next.type === "image") image = next.src;
+    }
+    if ((definition || image) && !terms.has(b.text.toLowerCase())) {
+      labelled.push({ term: b.text, definition, ...(image ? { image } : {}) });
+    }
+  });
+  return [...highlighted, ...labelled];
 }
 
 function firstSentences(blocks: TheoryBlock[], max = 2): string {
@@ -162,12 +219,12 @@ function splitBy(blocks: BlockObjectResponse[], level: "heading_1" | "heading_2"
 }
 
 async function buildSubchapters(
-  client: Client, pageId: string, blocks: BlockObjectResponse[], log: Log,
+  client: Client, pageId: string, blocks: BlockObjectResponse[], log: Log, assets: AssetSink,
 ): Promise<IncomingSubchapter[]> {
   const { sections } = splitBy(blocks, "heading_2");
   const subs: IncomingSubchapter[] = [];
   for (const s of sections) {
-    const theory = await toTheoryBlocks(client, s.body, log);
+    const theory = await toTheoryBlocks(client, s.body, log, assets);
     subs.push({
       title: s.title,
       summary: firstSentences(theory),
@@ -194,9 +251,38 @@ async function pageTitle(client: Client, pageId: string): Promise<string> {
   return "";
 }
 
-export async function fetchNotionCourse(opts: { apiKey: string; rootPageId: string; log: Log }): Promise<NotionCourse> {
-  const client = new Client({ auth: opts.apiKey });
-  const { rootPageId, log } = opts;
+/** Elke subpagina = één subhoofdstuk met de volledige inhoud van die pagina. */
+async function pagesAsSubchapters(client: Client, pages: Extract<BlockObjectResponse, { type: "child_page" }>[], log: Log, assets: AssetSink) {
+  const subs: IncomingSubchapter[] = [];
+  for (const p of pages) {
+    const theory = await toTheoryBlocks(client, await children(client, p.id), log, assets);
+    const topics = theory
+      .filter((b): b is Extract<TheoryBlock, { type: "heading" }> => b.type === "heading" && !/^(module|chapter|part)\b/i.test(b.text))
+      .map((b) => b.text);
+    const intro = firstSentences(theory);
+    subs.push({
+      title: p.child_page.title.trim(),
+      summary: intro.length >= 40 || !topics.length ? intro : `${topics.slice(0, 4).join(", ")}${topics.length > 4 ? " en meer" : ""}.`,
+      blocks: theory,
+      keyTerms: extractKeyTerms(theory),
+      source: { kind: "notion", pageId: p.id, notionBlockId: p.id, url: `https://www.notion.so/${p.id.replace(/-/g, "")}`, lastEditedAt: p.last_edited_time },
+    });
+  }
+  return subs;
+}
+
+export async function fetchNotionCourse(opts: {
+  apiKey?: string;
+  rootPageId: string;
+  log: Log;
+  assets: AssetSink;
+  /** Titels van subpagina's op de rootpagina die geen lesstof zijn. */
+  exclude?: string[];
+  client?: Client;
+}): Promise<NotionCourse> {
+  const client = opts.client ?? new Client({ auth: opts.apiKey });
+  const { rootPageId, log, assets } = opts;
+  const exclude = new Set((opts.exclude ?? []).map((t) => t.trim().toLowerCase()).filter(Boolean));
   const title = await pageTitle(client, rootPageId);
   const rootBlocks = await children(client, rootPageId);
   log(`Notion: ${rootBlocks.length} blokken op de rootpagina`);
@@ -207,29 +293,44 @@ export async function fetchNotionCourse(opts: { apiKey: string; rootPageId: stri
   const { sections } = splitBy(rootBlocks.filter((b) => b.type !== "child_page"), "heading_1");
   for (const s of sections) {
     const intro = splitBy(s.body, "heading_2").intro;
-    const introBlocks = await toTheoryBlocks(client, intro, log);
+    const introBlocks = await toTheoryBlocks(client, intro, log, assets);
     chapters.push({
       title: s.title,
       summary: firstSentences(introBlocks, 3),
       source: { kind: "notion", pageId: rootPageId, notionBlockId: s.blockId },
-      subchapters: await buildSubchapters(client, rootPageId, s.body, log),
+      subchapters: await buildSubchapters(client, rootPageId, s.body, log, assets),
     });
   }
 
   // 2) Subpagina's als hoofdstuk
   for (const b of rootBlocks) {
     if (b.type !== "child_page") continue;
+    if (exclude.has(b.child_page.title.trim().toLowerCase())) {
+      log(`Notion: '${b.child_page.title.trim()}' overgeslagen (NOTION_EXCLUDE)`);
+      continue;
+    }
     const pageBlocks = await children(client, b.id);
+    const subPages = pageBlocks.filter((x): x is Extract<BlockObjectResponse, { type: "child_page" }> => x.type === "child_page");
+    if (subPages.length) {
+      const intro = await toTheoryBlocks(client, pageBlocks.filter((x) => x.type !== "child_page"), log, assets);
+      chapters.push({
+        title: b.child_page.title.trim(),
+        summary: firstSentences(intro, 3) || `${subPages.length} modules`,
+        source: { kind: "notion", pageId: b.id, notionBlockId: b.id, lastEditedAt: b.last_edited_time },
+        subchapters: await pagesAsSubchapters(client, subPages, log, assets),
+      });
+      continue;
+    }
     // Binnen een subpagina tellen zowel H1 als H2 als subhoofdstuk.
     const normalised = pageBlocks.map((x) =>
       x.type === "heading_1" ? ({ ...x, type: "heading_2", heading_2: x.heading_1 } as unknown as BlockObjectResponse) : x,
     );
-    const intro = await toTheoryBlocks(client, splitBy(normalised, "heading_2").intro, log);
+    const intro = await toTheoryBlocks(client, splitBy(normalised, "heading_2").intro, log, assets);
     chapters.push({
       title: b.child_page.title,
       summary: firstSentences(intro, 3),
       source: { kind: "notion", pageId: b.id, notionBlockId: b.id, lastEditedAt: b.last_edited_time },
-      subchapters: await buildSubchapters(client, b.id, normalised, log),
+      subchapters: await buildSubchapters(client, b.id, normalised, log, assets),
     });
   }
 

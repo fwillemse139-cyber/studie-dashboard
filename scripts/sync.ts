@@ -27,6 +27,7 @@ import type { Question, Subchapter } from "../src/lib/schema";
 import { createProvider } from "./pipeline/ai";
 import { fetchNotionCourse } from "./pipeline/notion";
 import { processPhotos } from "./pipeline/photos";
+import { ImageStore } from "./pipeline/assets";
 
 const args = new Set(process.argv.slice(2));
 const DRY = args.has("--dry-run");
@@ -72,7 +73,14 @@ async function main() {
   } else if (!NOTION_API_KEY || !NOTION_ROOT_PAGE_ID) {
     log("Notion overgeslagen: NOTION_API_KEY of NOTION_ROOT_PAGE_ID ontbreekt in .env");
   } else {
-    const incoming = await fetchNotionCourse({ apiKey: NOTION_API_KEY, rootPageId: NOTION_ROOT_PAGE_ID, log });
+    const images = new ImageStore(log, DRY);
+    const incoming = await fetchNotionCourse({
+      apiKey: NOTION_API_KEY,
+      rootPageId: NOTION_ROOT_PAGE_ID,
+      log,
+      assets: images,
+      exclude: (process.env.NOTION_EXCLUDE ?? "").split(","),
+    });
     if (!incoming.chapters.length) {
       throw new Error("Notion gaf 0 hoofdstukken terug. Is de integratie gekoppeld aan de pagina en staan er H1-koppen of subpagina's op? Er is niets gewijzigd.");
     }
@@ -82,6 +90,8 @@ async function main() {
       r.course = { ...r.course, title: incoming.title, description: `Lesstof uit Notion: ${incoming.title}.`, context: undefined };
     }
     course = r.course;
+    const removed = DRY ? 0 : await images.prune();
+    log(`Afbeeldingen: ${images.downloaded} gedownload, ${images.used.size} in gebruik, ${removed} opgeruimd`);
     r.needsQuestions.forEach((id) => needsQuestions.add(id));
     log(`Merge: ${r.added.length} nieuw, ${r.changed.length} gewijzigd, ${r.unchanged.length} ongewijzigd, ${r.archived.length} gearchiveerd, ${r.restored.length} hersteld`);
   }

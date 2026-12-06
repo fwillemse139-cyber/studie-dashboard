@@ -82,11 +82,19 @@ export const TheoryBlockSchema = z.discriminatedUnion("type", [
     /** Beschrijving van schema's/pijlen/tekeningen op de foto. */
     diagramDescription: z.string().optional(),
   }),
+  z.object({
+    /** Afbeelding uit Notion (bv. een formule), lokaal opgeslagen in public/. */
+    type: z.literal("image"),
+    src: z.string(),
+    caption: z.string().optional(),
+  }),
 ]);
 
 export const KeyTermSchema = z.object({
   term: z.string(),
   definition: z.string(),
+  /** Optioneel: afbeelding die bij het begrip hoort (bv. de formule). */
+  image: z.string().optional(),
 });
 
 export const SlugSchema = z
@@ -163,6 +171,8 @@ export const OpenQuestionSchema = QuestionBase.extend({
   type: z.literal("open"),
   prompt: z.string(),
   modelAnswer: z.string(),
+  /** Optioneel: afbeelding bij het modelantwoord (bv. de formule). */
+  modelImage: z.string().optional(),
   /** Beoordelingspunten waarmee je je eigen antwoord nakijkt. */
   rubric: z.array(z.string()).min(1),
 });
@@ -171,6 +181,8 @@ export const FlashcardSchema = QuestionBase.extend({
   type: z.literal("flashcard"),
   front: z.string(),
   back: z.string(),
+  /** Optioneel: afbeelding op de achterkant (bv. de formule). */
+  backImage: z.string().optional(),
 });
 
 export const QuestionSchema = z.discriminatedUnion("type", [

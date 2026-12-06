@@ -97,7 +97,13 @@ async function Reader({ params }: { params: Params }) {
                   <dt className="font-medium">
                     <span className="marker">{k.term}</span>
                   </dt>
-                  <dd className="mt-1 text-sm leading-relaxed text-ink-soft">{k.definition}</dd>
+                  {k.definition && <dd className="mt-1 text-sm leading-relaxed text-ink-soft">{k.definition}</dd>}
+                  {k.image && (
+                    <dd className="mt-1.5 rounded-lg border border-line bg-white p-1.5">
+                      {/* eslint-disable-next-line @next/next/no-img-element -- statische afbeelding uit Notion */}
+                      <img src={k.image} alt={`Formule of uitleg bij ${k.term}`} className="max-h-28 max-w-full" loading="lazy" />
+                    </dd>
+                  )}
                 </div>
               ))}
             </dl>

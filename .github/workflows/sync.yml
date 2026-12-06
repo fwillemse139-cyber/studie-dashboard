@@ -28,6 +28,7 @@ jobs:
         env:
           NOTION_API_KEY: ${{ secrets.NOTION_API_KEY }}
           NOTION_ROOT_PAGE_ID: ${{ secrets.NOTION_ROOT_PAGE_ID || '05db6cf8f8be83539b4181e8d822752b' }}
+          NOTION_EXCLUDE: ${{ vars.NOTION_EXCLUDE || 'Pyhton codes,Schedule' }}
           AI_PROVIDER: ${{ vars.AI_PROVIDER || 'offline' }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       - name: Commit lesstof
@@ -35,6 +36,7 @@ jobs:
           git config user.name "studie-sync"
           git config user.email "actions@users.noreply.github.com"
           git add data/course.json data/questions.json data/sync-state.json
+          if [ -d public/notion-images ] || git ls-files --error-unmatch public/notion-images >/dev/null 2>&1; then git add -A public/notion-images; fi
           if git diff --cached --quiet; then
             echo "Geen wijzigingen."
           else

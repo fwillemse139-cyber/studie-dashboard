@@ -57,9 +57,13 @@ export class OfflineProvider implements AIProvider {
   async generateQuestions(sub: Subchapter) {
     const qs: GeneratedQuestion[] = [];
     sub.keyTerms.forEach((kt, i) => {
+      if (!kt.definition && !kt.image) return;
       qs.push({
         id: `${sub.id}-fc-${i + 1}`, type: "flashcard", chapterId: sub.chapterId, subchapterId: sub.id,
-        difficulty: "basis", front: `Wat betekent "${kt.term}"?`, back: kt.definition,
+        difficulty: "basis",
+        front: kt.image ? kt.term : `Wat betekent "${kt.term}"?`,
+        back: kt.definition,
+        ...(kt.image ? { backImage: kt.image } : {}),
       });
     });
     const terms = sub.keyTerms.filter((k) => k.definition);
@@ -78,14 +82,24 @@ export class OfflineProvider implements AIProvider {
         correctOptionId: String.fromCharCode(97 + opts.indexOf(kt)),
       });
     });
-    if (sub.keyTerms.length >= 2) {
+    if (terms.length >= 2) {
       qs.push({
         id: `${sub.id}-open-1`, type: "open", chapterId: sub.chapterId, subchapterId: sub.id, difficulty: "gemiddeld",
-        prompt: `Leg in eigen woorden de samenhang uit tussen ${sub.keyTerms.slice(0, 2).map((k) => `"${k.term}"`).join(" en ")}.`,
-        modelAnswer: sub.keyTerms.slice(0, 2).map((k) => `${k.term}: ${k.definition}`).join(" "),
+        prompt: `Leg in eigen woorden de samenhang uit tussen ${terms.slice(0, 2).map((k) => `"${k.term}"`).join(" en ")}.`,
+        modelAnswer: terms.slice(0, 2).map((k) => `${k.term}: ${k.definition}`).join(" "),
         rubric: ["Beide begrippen correct omschreven", "De samenhang expliciet benoemd", "Een voorbeeld uit de praktijk"],
       });
     }
+    // Formules/uitleg als afbeelding: "schrijf het op" en zelf nakijken met de afbeelding.
+    sub.keyTerms.filter((k) => k.image).slice(0, 6).forEach((kt, i) => {
+      qs.push({
+        id: `${sub.id}-recall-${i + 1}`, type: "open", chapterId: sub.chapterId, subchapterId: sub.id, difficulty: "basis",
+        prompt: `Schrijf uit je hoofd op: ${kt.term}. Geef de formule of definitie en wat de onderdelen betekenen.`,
+        modelAnswer: kt.definition,
+        modelImage: kt.image,
+        rubric: ["Formule of definitie volledig en correct", "Alle onderdelen/variabelen juist benoemd", "Ik weet wanneer je deze toepast"],
+      });
+    });
     return qs;
   }
 }

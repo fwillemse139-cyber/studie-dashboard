@@ -162,7 +162,15 @@ export function Flashcards({ title, chapterId, cards: initialCards, subTitles, b
               </div>
               <div className="flip-face flip-back absolute inset-0 flex flex-col rounded-2xl border border-pen/30 bg-pen-soft p-8">
                 <p className="text-sm text-ink-faint">{card.front}</p>
-                <p className="my-auto py-6 text-center font-serif text-xl leading-relaxed">{card.back}</p>
+                <div className="my-auto flex flex-col items-center gap-3 py-4">
+                  {card.backImage && (
+                    <div className="max-w-full overflow-x-auto rounded-xl bg-white p-2">
+                      {/* eslint-disable-next-line @next/next/no-img-element -- statische afbeelding uit Notion */}
+                      <img src={card.backImage} alt={`Antwoord: ${card.front}`} className="max-h-44 max-w-full" />
+                    </div>
+                  )}
+                  {card.back && <p className="text-center font-serif text-xl leading-relaxed">{card.back}</p>}
+                </div>
               </div>
             </div>
           </button>
