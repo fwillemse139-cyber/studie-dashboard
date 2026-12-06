@@ -1,0 +1,534 @@
+{
+  "id": "strategisch-management",
+  "title": "Strategisch Management",
+  "description": "Van omgevingsanalyse naar strategische keuze: de modellen die je nodig hebt om een strategisch advies te onderbouwen.",
+  "context": "Bedrijfskunde, jaar 2, blok 3",
+  "chapters": [
+    {
+      "id": "externe-analyse",
+      "title": "Externe analyse",
+      "order": 0,
+      "summary": "De externe analyse brengt in kaart wat er buiten de organisatie gebeurt: op macroniveau (PESTEL) en in de bedrijfstak (vijfkrachtenmodel). Het resultaat is een geprioriteerde lijst kansen en bedreigingen die je later in de SWOT gebruikt.",
+      "source": {
+        "kind": "manual",
+        "note": "mock-dataset"
+      },
+      "subchapters": [
+        {
+          "id": "pestel-analyse",
+          "chapterId": "externe-analyse",
+          "title": "PESTEL-analyse",
+          "order": 0,
+          "summary": "Met PESTEL scan je de macro-omgeving op zes factoren die een organisatie niet kan beïnvloeden, maar waar ze wel op moet inspelen.",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "De ==macro-omgeving== bestaat uit ontwikkelingen die voor alle organisaties in een markt gelden en waar één organisatie geen invloed op heeft. De ==PESTEL-analyse== ordent die ontwikkelingen in zes categorieën, zodat je niets over het hoofd ziet."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Factor",
+                "Vraag die je stelt",
+                "Voorbeeld VeloNova"
+              ],
+              "rows": [
+                [
+                  "Politiek",
+                  "Welke overheidskeuzes raken de markt?",
+                  "Afschaffing fietsplan-subsidie per 2027"
+                ],
+                [
+                  "Economisch",
+                  "Hoe ontwikkelen koopkracht, rente en kosten?",
+                  "Hogere rente remt grote aankopen"
+                ],
+                [
+                  "Sociaal-cultureel",
+                  "Welke trends in gedrag en waarden?",
+                  "Vergrijzing: meer 60+ e-bikers"
+                ],
+                [
+                  "Technologisch",
+                  "Welke innovaties veranderen het speelveld?",
+                  "Solid-state accu's met dubbel bereik"
+                ],
+                [
+                  "Ecologisch",
+                  "Welke milieufactoren en -eisen spelen?",
+                  "Recyclingplicht voor lithiumaccu's"
+                ],
+                [
+                  "Legaal",
+                  "Welke wet- en regelgeving verandert?",
+                  "Helmplicht speed-pedelecs"
+                ]
+              ]
+            },
+            {
+              "type": "callout",
+              "tone": "tip",
+              "title": "Van trend naar betekenis",
+              "text": "Een PESTEL is pas waardevol als je per ontwikkeling benoemt **wat het betekent** voor de organisatie. Schrijf dus niet alleen \"vergrijzing\", maar \"vergrijzing vergroot de doelgroep voor comfort-e-bikes: kans\"."
+            },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                "Verzamel ontwikkelingen per factor uit betrouwbare bronnen (CBS, branchevereniging, vakpers).",
+                "Bepaal per ontwikkeling de ==impact== op de organisatie (hoog/midden/laag).",
+                "Schat de ==waarschijnlijkheid== en termijn in.",
+                "Vertaal de belangrijkste ontwikkelingen naar kansen en bedreigingen."
+              ]
+            }
+          ],
+          "keyTerms": [
+            {
+              "term": "Macro-omgeving",
+              "definition": "Externe ontwikkelingen die voor alle organisaties gelden en niet door één organisatie te beïnvloeden zijn."
+            },
+            {
+              "term": "PESTEL-analyse",
+              "definition": "Model dat de macro-omgeving ordent in Politieke, Economische, Sociaal-culturele, Technologische, Ecologische en Legale factoren."
+            },
+            {
+              "term": "Impact",
+              "definition": "De mate waarin een ontwikkeling de organisatie raakt."
+            },
+            {
+              "term": "Waarschijnlijkheid",
+              "definition": "De kans dat een ontwikkeling zich daadwerkelijk voordoet binnen de planningshorizon."
+            }
+          ],
+          "sources": [
+            {
+              "kind": "manual",
+              "note": "mock-dataset"
+            }
+          ],
+          "contentHash": "36b276c14f4143a9",
+          "updatedAt": "2026-11-22T19:00:00.000Z",
+          "archived": false
+        },
+        {
+          "id": "vijfkrachtenmodel",
+          "chapterId": "externe-analyse",
+          "title": "Vijfkrachtenmodel van Porter",
+          "order": 1,
+          "summary": "Het vijfkrachtenmodel verklaart hoe aantrekkelijk (winstgevend) een bedrijfstak is aan de hand van vijf concurrentiekrachten.",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Porter stelt dat de ==winstgevendheid van een bedrijfstak== wordt bepaald door vijf krachten. Hoe sterker de krachten, hoe minder aantrekkelijk de bedrijfstak. Je analyseert hiermee de ==meso-omgeving==."
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "**Dreiging van nieuwe toetreders**: hoe hoog zijn de ==toetredingsdrempels== (schaalvoordelen, merkentrouw, kapitaal)?",
+                "**Onderhandelingsmacht van leveranciers**: zijn er weinig alternatieven, bijvoorbeeld voor accucellen?",
+                "**Onderhandelingsmacht van afnemers**: kunnen grote dealers of leasemaatschappijen prijzen afdwingen?",
+                "**Dreiging van substituten**: welke andere producten vervullen dezelfde behoefte (OV, deelscooter)?",
+                "**Interne concurrentie**: hoeveel concurrenten, hoe snel groeit de markt, hoe groot zijn de vaste kosten?"
+              ]
+            },
+            {
+              "type": "callout",
+              "tone": "warning",
+              "title": "Veelgemaakte fout",
+              "text": "Een ==substituut== is geen concurrent met hetzelfde product. Een andere e-bikefabrikant valt onder interne concurrentie. Een deelscooter is een substituut: ander product, zelfde behoefte."
+            },
+            {
+              "type": "callout",
+              "tone": "example",
+              "title": "VeloNova",
+              "text": "Drie Aziatische producenten leveren 80% van de accucellen. De leveranciersmacht is daardoor **hoog**. Dat drukt de marge van alle e-bikemerken."
+            }
+          ],
+          "keyTerms": [
+            {
+              "term": "Winstgevendheid van een bedrijfstak",
+              "definition": "De gemiddelde rendementsmogelijkheid in een sector, bepaald door de vijf krachten."
+            },
+            {
+              "term": "Meso-omgeving",
+              "definition": "De bedrijfstak waarin de organisatie actief is: concurrenten, afnemers, leveranciers, toetreders en substituten."
+            },
+            {
+              "term": "Toetredingsdrempels",
+              "definition": "Barrières die het nieuwe spelers moeilijk maken de markt te betreden."
+            },
+            {
+              "term": "Substituut",
+              "definition": "Een ander product of andere dienst die in dezelfde klantbehoefte voorziet."
+            }
+          ],
+          "sources": [
+            {
+              "kind": "manual",
+              "note": "mock-dataset"
+            }
+          ],
+          "contentHash": "0daa5c6285ca8ec2",
+          "updatedAt": "2026-11-22T19:00:00.000Z",
+          "archived": false
+        },
+        {
+          "id": "kansen-en-bedreigingen",
+          "chapterId": "externe-analyse",
+          "title": "Kansen en bedreigingen prioriteren",
+          "order": 2,
+          "summary": "De uitkomsten van PESTEL en vijfkrachtenmodel worden vertaald naar een korte, geprioriteerde lijst kansen en bedreigingen.",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Na de analyses heb je vaak tientallen ontwikkelingen. Voor de SWOT selecteer je alleen de ==strategisch relevante== kansen en bedreigingen: die met de hoogste impact en waarschijnlijkheid."
+            },
+            {
+              "type": "callout",
+              "tone": "info",
+              "title": "Kans of bedreiging?",
+              "text": "Een ==kans== is een externe ontwikkeling die de organisatie kan benutten om haar doelen te bereiken. Een ==bedreiging== is een externe ontwikkeling die het bereiken van doelen bemoeilijkt. Kansen en bedreigingen zijn altijd extern, en dezelfde trend kan voor de ene organisatie een kans en voor de andere een bedreiging zijn."
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Beperk je tot de **top 5** kansen en **top 5** bedreigingen.",
+                "Formuleer neutraal en concreet: \"Groei leasemarkt e-bikes met 12% per jaar\" in plaats van \"leasen is populair\".",
+                "Vermeld de bron, zodat je advies controleerbaar is."
+              ]
+            },
+            {
+              "type": "photoNote",
+              "file": "raw-notes/photos/college-week3-kansen-bedreigingen.png",
+              "transcription": "Docent (wk 3): \"Kansen en bedreigingen zijn ALTIJD extern, dat is het tentamenpunt!\"\nPrioriteren: impact × waarschijnlijkheid\n→ hoog × hoog = top 5 voor SWOT\n→ hoog × laag = scenario's / monitoren\nLet op: bron vermelden bij elke kans (controleerbaarheid)",
+              "diagramDescription": "Een 2×2-raster met op de x-as 'waarschijnlijkheid' en op de y-as 'impact'. Het kwadrant rechtsboven is omcirkeld en gelabeld 'SWOT'; linksboven staat 'scenario's'."
+            }
+          ],
+          "keyTerms": [
+            {
+              "term": "Kans",
+              "definition": "Externe ontwikkeling die de organisatie kan benutten om haar doelstellingen te bereiken."
+            },
+            {
+              "term": "Bedreiging",
+              "definition": "Externe ontwikkeling die het bereiken van de doelstellingen bemoeilijkt."
+            },
+            {
+              "term": "Strategisch relevant",
+              "definition": "Hoge impact én redelijke waarschijnlijkheid binnen de planningshorizon."
+            }
+          ],
+          "sources": [
+            {
+              "kind": "manual",
+              "note": "mock-dataset"
+            },
+            {
+              "kind": "photo",
+              "file": "raw-notes/photos/college-week3-kansen-bedreigingen.png",
+              "sha256": "5b260e71fd1931817580b0e5f3546c31e0e3f508cb16c134c44e1c8aba2d4581"
+            }
+          ],
+          "contentHash": "1914f55caf669bdf",
+          "updatedAt": "2026-11-22T19:00:00.000Z",
+          "archived": false
+        }
+      ],
+      "archived": false
+    },
+    {
+      "id": "interne-analyse-en-strategiekeuze",
+      "title": "Interne analyse en strategiekeuze",
+      "order": 1,
+      "summary": "De interne analyse laat zien waar de organisatie goed in is (en waar niet). Samen met de externe analyse leidt dit via de SWOT en confrontatiematrix naar een onderbouwde strategische keuze.",
+      "source": {
+        "kind": "manual",
+        "note": "mock-dataset"
+      },
+      "subchapters": [
+        {
+          "id": "waardeketen",
+          "chapterId": "interne-analyse-en-strategiekeuze",
+          "title": "Waardeketen van Porter",
+          "order": 0,
+          "summary": "De waardeketen ontleedt een organisatie in activiteiten, zodat je ziet waar waarde wordt toegevoegd en waar kosten ontstaan.",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Porters ==waardeketen== verdeelt de activiteiten van een organisatie in ==primaire activiteiten== (die direct bijdragen aan het maken en leveren van het product) en ==ondersteunende activiteiten== (die de primaire activiteiten mogelijk maken). De ==marge== is het verschil tussen de waarde voor de klant en de kosten van alle activiteiten."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Primaire activiteiten",
+                "Ondersteunende activiteiten"
+              ],
+              "rows": [
+                [
+                  "Inkomende logistiek",
+                  "Infrastructuur van de onderneming"
+                ],
+                [
+                  "Operaties (productie)",
+                  "Human resource management"
+                ],
+                [
+                  "Uitgaande logistiek",
+                  "Technologieontwikkeling"
+                ],
+                [
+                  "Marketing en verkoop",
+                  "Inkoop"
+                ],
+                [
+                  "Service",
+                  ""
+                ]
+              ]
+            },
+            {
+              "type": "callout",
+              "tone": "example",
+              "title": "VeloNova",
+              "text": "Sterk: service. Een eigen netwerk van mobiele monteurs repareert binnen 48 uur aan huis. Zwak: inkomende logistiek. Afhankelijk van één acculeverancier, met wisselende levertijden."
+            }
+          ],
+          "keyTerms": [
+            {
+              "term": "Waardeketen",
+              "definition": "Model van Porter dat de activiteiten van een organisatie opdeelt om bronnen van concurrentievoordeel te vinden."
+            },
+            {
+              "term": "Primaire activiteiten",
+              "definition": "Activiteiten die direct bijdragen aan het maken, verkopen en leveren van het product."
+            },
+            {
+              "term": "Ondersteunende activiteiten",
+              "definition": "Activiteiten die de primaire activiteiten faciliteren, zoals HRM en inkoop."
+            },
+            {
+              "term": "Marge",
+              "definition": "Het verschil tussen de waarde die de klant betaalt en de totale kosten van de activiteiten."
+            }
+          ],
+          "sources": [
+            {
+              "kind": "manual",
+              "note": "mock-dataset"
+            }
+          ],
+          "contentHash": "75c6f09a8d04c6b8",
+          "updatedAt": "2026-11-22T19:00:00.000Z",
+          "archived": false
+        },
+        {
+          "id": "vrio-model",
+          "chapterId": "interne-analyse-en-strategiekeuze",
+          "title": "VRIO-model",
+          "order": 1,
+          "summary": "Met VRIO toets je of een middel of vaardigheid een duurzaam concurrentievoordeel oplevert.",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Het ==VRIO-model== (Barney) beoordeelt ==middelen en vaardigheden== aan de hand van vier vragen. Alleen als het antwoord op alle vier 'ja' is, is er sprake van een ==duurzaam concurrentievoordeel==."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Vraag",
+                "Als 'nee'..."
+              ],
+              "rows": [
+                [
+                  "**V**aluable: helpt het om kansen te benutten of bedreigingen af te weren?",
+                  "Concurrentienadeel"
+                ],
+                [
+                  "**R**are: hebben weinig concurrenten het?",
+                  "Concurrentiegelijkheid"
+                ],
+                [
+                  "**I**nimitable: is het moeilijk of duur na te bootsen?",
+                  "Tijdelijk voordeel"
+                ],
+                [
+                  "**O**rganised: is de organisatie ingericht om het te benutten?",
+                  "Onbenut voordeel"
+                ]
+              ]
+            },
+            {
+              "type": "callout",
+              "tone": "tip",
+              "title": "Volgorde is belangrijk",
+              "text": "Doorloop de vragen op volgorde en stop bij de eerste 'nee'. Dan weet je precies welk type voordeel (of nadeel) je hebt."
+            }
+          ],
+          "keyTerms": [
+            {
+              "term": "VRIO-model",
+              "definition": "Toets of een resource Valuable, Rare, Inimitable en Organised is."
+            },
+            {
+              "term": "Middelen en vaardigheden",
+              "definition": "Tastbare en ontastbare bronnen (resources) en capabilities van een organisatie."
+            },
+            {
+              "term": "Duurzaam concurrentievoordeel",
+              "definition": "Voordeel dat concurrenten niet snel kunnen evenaren; ontstaat pas bij vier keer 'ja' in VRIO."
+            }
+          ],
+          "sources": [
+            {
+              "kind": "manual",
+              "note": "mock-dataset"
+            }
+          ],
+          "contentHash": "c83945e086d6a1f5",
+          "updatedAt": "2026-11-22T19:00:00.000Z",
+          "archived": false
+        },
+        {
+          "id": "swot-en-confrontatiematrix",
+          "chapterId": "interne-analyse-en-strategiekeuze",
+          "title": "SWOT en confrontatiematrix",
+          "order": 2,
+          "summary": "De SWOT vat interne en externe analyse samen. In de confrontatiematrix combineer je die factoren tot strategische opties.",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "De ==SWOT-analyse== zet sterktes en zwaktes (intern) naast kansen en bedreigingen (extern). De SWOT zelf is een samenvatting, geen conclusie. De strategische waarde ontstaat pas in de ==confrontatiematrix==."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "",
+                "Kansen",
+                "Bedreigingen"
+              ],
+              "rows": [
+                [
+                  "Sterktes",
+                  "**Groeien / aanvallen**: sterktes inzetten om kansen te benutten",
+                  "**Verdedigen**: sterktes inzetten om bedreigingen af te weren"
+                ],
+                [
+                  "Zwaktes",
+                  "**Versterken / verbeteren**: zwaktes oplossen om kansen te benutten",
+                  "**Terugtrekken / herstructureren**: zwaktes en bedreigingen vallen samen"
+                ]
+              ]
+            },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                "Scoor elke combinatie (bijvoorbeeld 0–3) op hoe sterk ze elkaar beïnvloeden.",
+                "Tel per kwadrant de scores op: het kwadrant met de hoogste score wijst de ==strategische richting== aan.",
+                "Formuleer uit de sterkste combinaties concrete ==strategische opties==."
+              ]
+            },
+            {
+              "type": "photoNote",
+              "file": "raw-notes/photos/college-week5-confrontatiematrix.png",
+              "transcription": "Confrontatiematrix, stappen:\n1. max. 5 S/W/O/T\n2. elke combi scoren 0-3 (++ = 3)\n3. optellen per kwadrant\n4. hoogste kwadrant = richting\nSO = aanvallen, ST = verdedigen, WO = versterken, WT = terugtrekken\nTentamen: altijd 1 concrete optie per kwadrant uitschrijven!",
+              "diagramDescription": "Een matrix van 2×2 met de kwadranten SO, ST, WO en WT. In SO staat de score '23' omcirkeld als hoogste. Er loopt een pijl van SO naar de tekst 'groeistrategie'."
+            }
+          ],
+          "keyTerms": [
+            {
+              "term": "SWOT-analyse",
+              "definition": "Overzicht van Strengths, Weaknesses (intern) en Opportunities, Threats (extern)."
+            },
+            {
+              "term": "Confrontatiematrix",
+              "definition": "Matrix waarin interne en externe factoren gecombineerd en gescoord worden om strategische opties te vinden."
+            },
+            {
+              "term": "Strategische richting",
+              "definition": "Het kwadrant met de hoogste score: aanvallen, verdedigen, versterken of terugtrekken."
+            },
+            {
+              "term": "Strategische opties",
+              "definition": "Concrete mogelijke koersen die volgen uit sterke combinaties in de confrontatiematrix."
+            }
+          ],
+          "sources": [
+            {
+              "kind": "manual",
+              "note": "mock-dataset"
+            },
+            {
+              "kind": "photo",
+              "file": "raw-notes/photos/college-week5-confrontatiematrix.png",
+              "sha256": "cb3209575b0f7045f641d6e1706b4c6a952eab0e53882765dfea49bc6ef810e4"
+            }
+          ],
+          "contentHash": "88d32e4af021b619",
+          "updatedAt": "2026-11-22T19:00:00.000Z",
+          "archived": false
+        },
+        {
+          "id": "generieke-concurrentiestrategieen",
+          "chapterId": "interne-analyse-en-strategiekeuze",
+          "title": "Generieke concurrentiestrategieën",
+          "order": 3,
+          "summary": "Porter onderscheidt drie generieke strategieën om concurrentievoordeel te behalen: kostenleiderschap, differentiatie en focus.",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Volgens Porter moet een organisatie een duidelijke keuze maken hoe ze concurrentievoordeel behaalt. Wie geen keuze maakt, raakt ==stuck in the middle==: niet de goedkoopste en niet de beste."
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "**==Kostenleiderschap==**: de laagste kosten in de bedrijfstak, voor een brede markt.",
+                "**==Differentiatie==**: een uniek product of unieke dienst waarvoor klanten meer willen betalen.",
+                "**==Focusstrategie==**: je richt je op een niche, met kosten- of differentiatiefocus."
+              ]
+            },
+            {
+              "type": "callout",
+              "tone": "example",
+              "title": "VeloNova",
+              "text": "VeloNova richt zich op 60-plussers met comfort-e-bikes en service aan huis. Dat is een **differentiatiefocus**: een niche, en onderscheidend op service in plaats van prijs."
+            }
+          ],
+          "keyTerms": [
+            {
+              "term": "Kostenleiderschap",
+              "definition": "Concurrentievoordeel door de laagste kostprijs in een brede markt."
+            },
+            {
+              "term": "Differentiatie",
+              "definition": "Concurrentievoordeel door een uniek aanbod waarvoor klanten een hogere prijs betalen."
+            },
+            {
+              "term": "Focusstrategie",
+              "definition": "Richten op een specifiek marktsegment (niche), met kosten- of differentiatiefocus."
+            },
+            {
+              "term": "Stuck in the middle",
+              "definition": "Geen heldere generieke strategie: niet goedkoopst en niet onderscheidend."
+            }
+          ],
+          "sources": [
+            {
+              "kind": "manual",
+              "note": "mock-dataset"
+            }
+          ],
+          "contentHash": "8b3bd9fa131cc7a5",
+          "updatedAt": "2026-11-22T19:00:00.000Z",
+          "archived": false
+        }
+      ],
+      "archived": false
+    }
+  ],
+  "lastSyncedAt": null,
+  "schemaVersion": 1
+}

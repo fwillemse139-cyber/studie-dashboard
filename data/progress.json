@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "mastery": {
+    "pestel-analyse": {
+      "subchapterId": "pestel-analyse",
+      "chapterId": "externe-analyse",
+      "score": 84,
+      "attempts": 6,
+      "lastStudiedAt": "2026-12-03T19:00:00.000Z"
+    },
+    "vijfkrachtenmodel": {
+      "subchapterId": "vijfkrachtenmodel",
+      "chapterId": "externe-analyse",
+      "score": 46,
+      "attempts": 5,
+      "lastStudiedAt": "2026-11-30T19:00:00.000Z"
+    },
+    "kansen-en-bedreigingen": {
+      "subchapterId": "kansen-en-bedreigingen",
+      "chapterId": "externe-analyse",
+      "score": 71,
+      "attempts": 3,
+      "lastStudiedAt": "2026-12-05T19:00:00.000Z"
+    },
+    "waardeketen": {
+      "subchapterId": "waardeketen",
+      "chapterId": "interne-analyse-en-strategiekeuze",
+      "score": 33,
+      "attempts": 3,
+      "lastStudiedAt": "2026-12-04T19:00:00.000Z"
+    },
+    "swot-en-confrontatiematrix": {
+      "subchapterId": "swot-en-confrontatiematrix",
+      "chapterId": "interne-analyse-en-strategiekeuze",
+      "score": 62,
+      "attempts": 2,
+      "lastStudiedAt": "2026-11-28T19:00:00.000Z"
+    }
+  },
+  "sessions": [
+    {
+      "id": "s-seed1",
+      "scope": "chapter",
+      "targetId": "externe-analyse",
+      "startedAt": "2026-11-30T18:00:00.000Z",
+      "completedAt": "2026-11-30T19:00:00.000Z",
+      "answers": [
+        {
+          "questionId": "vijfkrachtenmodel-mc-2",
+          "subchapterId": "vijfkrachtenmodel",
+          "result": 0
+        },
+        {
+          "questionId": "pestel-analyse-mc-1",
+          "subchapterId": "pestel-analyse",
+          "result": 1
+        },
+        {
+          "questionId": "vijfkrachtenmodel-open-1",
+          "subchapterId": "vijfkrachtenmodel",
+          "result": 0.5
+        }
+      ],
+      "scorePct": 58
+    },
+    {
+      "id": "s-seed2",
+      "scope": "subchapter",
+      "targetId": "waardeketen",
+      "startedAt": "2026-12-04T18:00:00.000Z",
+      "completedAt": "2026-12-04T19:00:00.000Z",
+      "answers": [
+        {
+          "questionId": "waardeketen-mc-1",
+          "subchapterId": "waardeketen",
+          "result": 0
+        },
+        {
+          "questionId": "waardeketen-mc-2",
+          "subchapterId": "waardeketen",
+          "result": 1
+        },
+        {
+          "questionId": "waardeketen-open-1",
+          "subchapterId": "waardeketen",
+          "result": 0
+        }
+      ],
+      "scorePct": 33
+    },
+    {
+      "id": "s-seed3",
+      "scope": "subchapter",
+      "targetId": "kansen-en-bedreigingen",
+      "startedAt": "2026-12-05T18:00:00.000Z",
+      "completedAt": "2026-12-05T19:00:00.000Z",
+      "answers": [
+        {
+          "questionId": "kansen-en-bedreigingen-mc-1",
+          "subchapterId": "kansen-en-bedreigingen",
+          "result": 1
+        },
+        {
+          "questionId": "kansen-en-bedreigingen-mc-2",
+          "subchapterId": "kansen-en-bedreigingen",
+          "result": 1
+        },
+        {
+          "questionId": "kansen-en-bedreigingen-open-1",
+          "subchapterId": "kansen-en-bedreigingen",
+          "result": 0.5
+        }
+      ],
+      "scorePct": 83
+    }
+  ],
+  "reviewQueue": [
+    {
+      "questionId": "vijfkrachtenmodel-mc-2",
+      "subchapterId": "vijfkrachtenmodel",
+      "addedAt": "2026-11-30T19:00:00.000Z",
+      "missCount": 2
+    },
+    {
+      "questionId": "waardeketen-mc-1",
+      "subchapterId": "waardeketen",
+      "addedAt": "2026-12-04T19:00:00.000Z",
+      "missCount": 1
+    },
+    {
+      "questionId": "waardeketen-open-1",
+      "subchapterId": "waardeketen",
+      "addedAt": "2026-12-04T19:00:00.000Z",
+      "missCount": 1
+    }
+  ],
+  "studyDays": [
+    "2026-11-28",
+    "2026-11-30",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05"
+  ],
+  "lastStudiedAt": "2026-12-05T19:00:00.000Z"
+}

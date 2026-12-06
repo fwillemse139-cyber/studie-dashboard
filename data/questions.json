@@ -1,0 +1,777 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "pestel-analyse-mc-1",
+      "chapterId": "externe-analyse",
+      "subchapterId": "pestel-analyse",
+      "difficulty": "basis",
+      "generatedFromHash": "36b276c14f4143a9",
+      "origin": "mock",
+      "type": "mc",
+      "prompt": "De EU voert een recyclingplicht in voor lithiumaccu's. Onder welke PESTEL-factor valt dit primair?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ecologisch",
+          "explanation": "Het gaat om een milieuthema, maar de ontwikkeling zelf is een nieuwe wettelijke verplichting. Ecologisch is daarom niet de primaire factor."
+        },
+        {
+          "id": "b",
+          "text": "Legaal",
+          "explanation": "Juist. Het is een nieuwe wettelijke verplichting. De aanleiding is ecologisch, maar wat de organisatie raakt is de wet. Benoem in een verslag gerust beide aspecten."
+        },
+        {
+          "id": "c",
+          "text": "Technologisch",
+          "explanation": "Er is geen sprake van een technologische innovatie, maar van regelgeving."
+        },
+        {
+          "id": "d",
+          "text": "Politiek",
+          "explanation": "Politiek gaat over beleid en politieke stabiliteit. Een concrete, afdwingbare verplichting valt onder Legaal."
+        }
+      ],
+      "correctOptionId": "b"
+    },
+    {
+      "id": "pestel-analyse-mc-2",
+      "chapterId": "externe-analyse",
+      "subchapterId": "pestel-analyse",
+      "difficulty": "gemiddeld",
+      "generatedFromHash": "36b276c14f4143a9",
+      "origin": "mock",
+      "type": "mc",
+      "prompt": "Welke uitspraak over de PESTEL-analyse is juist?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Een PESTEL brengt de concurrentiekracht binnen de bedrijfstak in kaart.",
+          "explanation": "Dat doet het vijfkrachtenmodel (meso-niveau). PESTEL gaat over het macroniveau."
+        },
+        {
+          "id": "b",
+          "text": "Een organisatie kan PESTEL-factoren via lobby direct sturen.",
+          "explanation": "PESTEL-factoren zijn per definitie niet door één organisatie te beïnvloeden. Lobby kan hooguit indirect effect hebben."
+        },
+        {
+          "id": "c",
+          "text": "Een PESTEL is pas bruikbaar als je per ontwikkeling de betekenis voor de organisatie benoemt.",
+          "explanation": "Klopt. Een lijst trends zonder vertaling naar kans of bedreiging helpt de strategische keuze niet verder."
+        },
+        {
+          "id": "d",
+          "text": "Je neemt alleen ontwikkelingen op die zeker gaan gebeuren.",
+          "explanation": "Je neemt juist ook onzekere ontwikkelingen op en beoordeelt de waarschijnlijkheid. Dat is input voor scenario's."
+        }
+      ],
+      "correctOptionId": "c"
+    },
+    {
+      "id": "pestel-analyse-open-1",
+      "chapterId": "externe-analyse",
+      "subchapterId": "pestel-analyse",
+      "difficulty": "gemiddeld",
+      "generatedFromHash": "36b276c14f4143a9",
+      "origin": "mock",
+      "type": "open",
+      "prompt": "Noem twee sociaal-culturele ontwikkelingen die relevant zijn voor VeloNova en leg per ontwikkeling uit of het een kans of een bedreiging is.",
+      "modelAnswer": "1) Vergrijzing: het aandeel 60-plussers groeit, en deze groep kiest vaker een e-bike om langer mobiel te blijven. Dat is een kans voor comfortmodellen met lage instap. 2) Toenemende gezondheids- en duurzaamheidsbewustheid: forenzen kiezen vaker de fiets in plaats van de auto. Dat is een kans voor speed-pedelecs en leasefietsen via werkgevers.",
+      "rubric": [
+        "Twee ontwikkelingen die echt sociaal-cultureel zijn (gedrag, waarden, demografie)",
+        "Per ontwikkeling een expliciete keuze: kans of bedreiging",
+        "Een onderbouwing die de koppeling met VeloNova legt"
+      ]
+    },
+    {
+      "id": "pestel-analyse-fc-1",
+      "chapterId": "externe-analyse",
+      "subchapterId": "pestel-analyse",
+      "difficulty": "basis",
+      "generatedFromHash": "36b276c14f4143a9",
+      "origin": "mock",
+      "type": "flashcard",
+      "front": "Waar staat de E in PESTEL voor (twee keer)?",
+      "back": "Economisch en Ecologisch."
+    },
+    {
+      "id": "pestel-analyse-fc-2",
+      "chapterId": "externe-analyse",
+      "subchapterId": "pestel-analyse",
+      "difficulty": "basis",
+      "generatedFromHash": "36b276c14f4143a9",
+      "origin": "mock",
+      "type": "flashcard",
+      "front": "Wat onderscheidt de macro-omgeving van de meso-omgeving?",
+      "back": "Macro: algemene ontwikkelingen die niemand kan beïnvloeden (PESTEL). Meso: de bedrijfstak met concurrenten, afnemers en leveranciers (vijfkrachtenmodel)."
+    },
+    {
+      "id": "pestel-analyse-fc-3",
+      "chapterId": "externe-analyse",
+      "subchapterId": "pestel-analyse",
+      "difficulty": "basis",
+      "generatedFromHash": "36b276c14f4143a9",
+      "origin": "mock",
+      "type": "flashcard",
+      "front": "Welke twee criteria gebruik je om PESTEL-ontwikkelingen te prioriteren?",
+      "back": "Impact op de organisatie en waarschijnlijkheid (plus termijn)."
+    },
+    {
+      "id": "vijfkrachtenmodel-mc-1",
+      "chapterId": "externe-analyse",
+      "subchapterId": "vijfkrachtenmodel",
+      "difficulty": "basis",
+      "generatedFromHash": "0daa5c6285ca8ec2",
+      "origin": "mock",
+      "type": "mc",
+      "prompt": "Voor een e-bikefabrikant is de opkomst van deelscooters in steden een voorbeeld van...",
+      "options": [
+        {
+          "id": "a",
+          "text": "interne concurrentie",
+          "explanation": "Interne concurrentie gaat over aanbieders van hetzelfde product: andere e-bikemerken."
+        },
+        {
+          "id": "b",
+          "text": "dreiging van substituten",
+          "explanation": "Juist. Een deelscooter is een ander product dat dezelfde behoefte vervult: korte afstanden snel afleggen."
+        },
+        {
+          "id": "c",
+          "text": "dreiging van nieuwe toetreders",
+          "explanation": "Een toetreder gaat hetzelfde product aanbieden in jouw bedrijfstak. Deelscooteraanbieders maken geen e-bikes."
+        },
+        {
+          "id": "d",
+          "text": "onderhandelingsmacht van afnemers",
+          "explanation": "Afnemers zijn je klanten of dealers. Deelscooters zijn een alternatief voor je product, geen afnemer."
+        }
+      ],
+      "correctOptionId": "b"
+    },
+    {
+      "id": "vijfkrachtenmodel-mc-2",
+      "chapterId": "externe-analyse",
+      "subchapterId": "vijfkrachtenmodel",
+      "difficulty": "gevorderd",
+      "generatedFromHash": "0daa5c6285ca8ec2",
+      "origin": "mock",
+      "type": "mc",
+      "prompt": "Welke situatie verhoogt de onderhandelingsmacht van afnemers het sterkst?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Veel kleine, verspreide afnemers die elk weinig kopen",
+          "explanation": "Dan is de afnemersmacht juist laag: één afnemer kan weinig afdwingen."
+        },
+        {
+          "id": "b",
+          "text": "Een sterk gedifferentieerd product met hoge overstapkosten",
+          "explanation": "Differentiatie en overstapkosten maken afnemers juist afhankelijker en verlagen hun macht."
+        },
+        {
+          "id": "c",
+          "text": "Een paar grote leasemaatschappijen die samen 60% van de omzet afnemen",
+          "explanation": "Klopt. Geconcentreerde afnemers met een groot volume kunnen prijzen en voorwaarden afdwingen."
+        },
+        {
+          "id": "d",
+          "text": "Weinig alternatieve leveranciers in de markt",
+          "explanation": "Weinig alternatieven verzwakt de positie van afnemers juist."
+        }
+      ],
+      "correctOptionId": "c"
+    },
+    {
+      "id": "vijfkrachtenmodel-open-1",
+      "chapterId": "externe-analyse",
+      "subchapterId": "vijfkrachtenmodel",
+      "difficulty": "gevorderd",
+      "generatedFromHash": "0daa5c6285ca8ec2",
+      "origin": "mock",
+      "type": "open",
+      "prompt": "Analyseer de onderhandelingsmacht van leveranciers voor VeloNova. Concludeer of deze laag, gemiddeld of hoog is en geef één strategische reactie.",
+      "modelAnswer": "De leveranciersmacht is hoog. Drie producenten leveren circa 80% van de accucellen, overstappen vereist hercertificering van de accu-packs, en de accu is het duurste en meest kritische onderdeel. Strategische reactie: een tweede leverancier contracteren (dual sourcing) of een langetermijncontract met volume-afspraken sluiten om de afhankelijkheid te verminderen.",
+      "rubric": [
+        "Een conclusie (hoog) met minimaal twee onderbouwende factoren (concentratie, overstapkosten, belang van het onderdeel)",
+        "De koppeling met de casus (accucellen)",
+        "Een concrete en logische strategische reactie"
+      ]
+    },
+    {
+      "id": "vijfkrachtenmodel-fc-1",
+      "chapterId": "externe-analyse",
+      "subchapterId": "vijfkrachtenmodel",
+      "difficulty": "basis",
+      "generatedFromHash": "0daa5c6285ca8ec2",
+      "origin": "mock",
+      "type": "flashcard",
+      "front": "Noem de vijf krachten van Porter.",
+      "back": "1) Nieuwe toetreders 2) Leveranciersmacht 3) Afnemersmacht 4) Substituten 5) Interne concurrentie."
+    },
+    {
+      "id": "vijfkrachtenmodel-fc-2",
+      "chapterId": "externe-analyse",
+      "subchapterId": "vijfkrachtenmodel",
+      "difficulty": "basis",
+      "generatedFromHash": "0daa5c6285ca8ec2",
+      "origin": "mock",
+      "type": "flashcard",
+      "front": "Sterke vijf krachten betekent een ... bedrijfstak.",
+      "back": "Minder aantrekkelijke (minder winstgevende) bedrijfstak."
+    },
+    {
+      "id": "vijfkrachtenmodel-fc-3",
+      "chapterId": "externe-analyse",
+      "subchapterId": "vijfkrachtenmodel",
+      "difficulty": "basis",
+      "generatedFromHash": "0daa5c6285ca8ec2",
+      "origin": "mock",
+      "type": "flashcard",
+      "front": "Drie voorbeelden van toetredingsdrempels?",
+      "back": "Schaalvoordelen, hoge kapitaalbehoefte, merkentrouw (ook: toegang tot distributiekanalen, wetgeving)."
+    },
+    {
+      "id": "kansen-en-bedreigingen-mc-1",
+      "chapterId": "externe-analyse",
+      "subchapterId": "kansen-en-bedreigingen",
+      "difficulty": "basis",
+      "generatedFromHash": "1914f55caf669bdf",
+      "origin": "mock",
+      "type": "mc",
+      "prompt": "VeloNova heeft een verouderd ERP-systeem. Hoe classificeer je dit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Als bedreiging, want het remt de groei",
+          "explanation": "Een bedreiging is altijd extern. Het ERP-systeem is van VeloNova zelf."
+        },
+        {
+          "id": "b",
+          "text": "Als zwakte, want het is een interne factor",
+          "explanation": "Juist. Het ERP-systeem is intern en dus een zwakte, geen bedreiging. Dit onderscheid wordt vaak fout gemaakt."
+        },
+        {
+          "id": "c",
+          "text": "Als kans, want vervanging levert efficiëntie op",
+          "explanation": "Een verbeterkans van iets intern is geen kans in de SWOT-betekenis. Kansen zijn extern."
+        },
+        {
+          "id": "d",
+          "text": "Het hoort niet in de analyse",
+          "explanation": "Het hoort wel in de analyse, alleen in de interne analyse (sterktes en zwaktes)."
+        }
+      ],
+      "correctOptionId": "b"
+    },
+    {
+      "id": "kansen-en-bedreigingen-mc-2",
+      "chapterId": "externe-analyse",
+      "subchapterId": "kansen-en-bedreigingen",
+      "difficulty": "gemiddeld",
+      "generatedFromHash": "1914f55caf669bdf",
+      "origin": "mock",
+      "type": "mc",
+      "prompt": "Welke formulering van een kans is het sterkst voor een strategisch advies?",
+      "options": [
+        {
+          "id": "a",
+          "text": "\"Duurzaamheid is hot.\"",
+          "explanation": "Te vaag, niet meetbaar en zonder bron."
+        },
+        {
+          "id": "b",
+          "text": "\"De zakelijke leasemarkt voor e-bikes groeit naar verwachting met 12% per jaar tot 2028 (BOVAG, 2026).\"",
+          "explanation": "Concreet, meetbaar, met termijn en bron: dit kun je in de confrontatiematrix gebruiken."
+        },
+        {
+          "id": "c",
+          "text": "\"VeloNova moet meer gaan leasen.\"",
+          "explanation": "Dat is een strategische optie, geen kans. Een kans beschrijft een externe ontwikkeling."
+        },
+        {
+          "id": "d",
+          "text": "\"Klanten willen betere fietsen.\"",
+          "explanation": "Te algemeen en zonder onderbouwing."
+        }
+      ],
+      "correctOptionId": "b"
+    },
+    {
+      "id": "kansen-en-bedreigingen-open-1",
+      "chapterId": "externe-analyse",
+      "subchapterId": "kansen-en-bedreigingen",
+      "difficulty": "gemiddeld",
+      "generatedFromHash": "1914f55caf669bdf",
+      "origin": "mock",
+      "type": "open",
+      "prompt": "Leg uit waarom dezelfde externe ontwikkeling voor de ene organisatie een kans en voor een andere een bedreiging kan zijn. Gebruik een voorbeeld.",
+      "modelAnswer": "Of een ontwikkeling een kans of bedreiging is, hangt af van de doelen en de positie van de organisatie. Voorbeeld: de opkomst van deelscooters is een bedreiging voor een e-bikefabrikant die op stedelijke forenzen mikt (substituut), maar een kans voor een onderhoudsbedrijf dat servicecontracten met deelplatforms kan sluiten.",
+      "rubric": [
+        "Uitleg: classificatie hangt af van doelen of positie van de organisatie",
+        "Eén concreet voorbeeld met twee verschillende organisaties",
+        "Per organisatie de juiste classificatie"
+      ]
+    },
+    {
+      "id": "kansen-en-bedreigingen-fc-1",
+      "chapterId": "externe-analyse",
+      "subchapterId": "kansen-en-bedreigingen",
+      "difficulty": "basis",
+      "generatedFromHash": "1914f55caf669bdf",
+      "origin": "mock",
+      "type": "flashcard",
+      "front": "Zijn kansen en bedreigingen intern of extern?",
+      "back": "Altijd extern. Interne factoren zijn sterktes en zwaktes."
+    },
+    {
+      "id": "kansen-en-bedreigingen-fc-2",
+      "chapterId": "externe-analyse",
+      "subchapterId": "kansen-en-bedreigingen",
+      "difficulty": "basis",
+      "generatedFromHash": "1914f55caf669bdf",
+      "origin": "mock",
+      "type": "flashcard",
+      "front": "Hoeveel kansen en bedreigingen neem je mee naar de SWOT?",
+      "back": "Een beperkte selectie: richtlijn top 5 van elk, geselecteerd op impact en waarschijnlijkheid."
+    },
+    {
+      "id": "waardeketen-mc-1",
+      "chapterId": "interne-analyse-en-strategiekeuze",
+      "subchapterId": "waardeketen",
+      "difficulty": "basis",
+      "generatedFromHash": "75c6f09a8d04c6b8",
+      "origin": "mock",
+      "type": "mc",
+      "prompt": "Onder welk type activiteit valt 'Inkoop' in de waardeketen?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Primair: inkomende logistiek",
+          "explanation": "Inkomende logistiek gaat over ontvangst, opslag en interne distributie van materialen. Het inkoopproces zelf is ondersteunend."
+        },
+        {
+          "id": "b",
+          "text": "Ondersteunend",
+          "explanation": "Juist. Inkoop (procurement) ondersteunt alle primaire activiteiten, niet alleen de logistiek."
+        },
+        {
+          "id": "c",
+          "text": "Primair: operaties",
+          "explanation": "Operaties is het omzetten van input naar eindproduct."
+        },
+        {
+          "id": "d",
+          "text": "Het valt buiten de waardeketen",
+          "explanation": "Inkoop is een van de vier ondersteunende activiteiten."
+        }
+      ],
+      "correctOptionId": "b"
+    },
+    {
+      "id": "waardeketen-mc-2",
+      "chapterId": "interne-analyse-en-strategiekeuze",
+      "subchapterId": "waardeketen",
+      "difficulty": "gemiddeld",
+      "generatedFromHash": "75c6f09a8d04c6b8",
+      "origin": "mock",
+      "type": "mc",
+      "prompt": "Het 48-uurs servicenetwerk van VeloNova is in de waardeketen vooral een bron van...",
+      "options": [
+        {
+          "id": "a",
+          "text": "kostenvoordeel in de inkomende logistiek",
+          "explanation": "Service hoort bij de laatste primaire activiteit, niet bij de inkomende logistiek."
+        },
+        {
+          "id": "b",
+          "text": "differentiatie via de primaire activiteit service",
+          "explanation": "Klopt. Snelle service aan huis verhoogt de waarde voor de klant en onderscheidt VeloNova van concurrenten."
+        },
+        {
+          "id": "c",
+          "text": "efficiëntie in de infrastructuur",
+          "explanation": "Infrastructuur gaat over planning, financiën en management, niet over klantservice."
+        },
+        {
+          "id": "d",
+          "text": "lagere marge",
+          "explanation": "Hoewel service kosten maakt, is het doel juist een hogere klantwaarde en dus een hogere marge."
+        }
+      ],
+      "correctOptionId": "b"
+    },
+    {
+      "id": "waardeketen-open-1",
+      "chapterId": "interne-analyse-en-strategiekeuze",
+      "subchapterId": "waardeketen",
+      "difficulty": "gemiddeld",
+      "generatedFromHash": "75c6f09a8d04c6b8",
+      "origin": "mock",
+      "type": "open",
+      "prompt": "Leg uit hoe je de waardeketen gebruikt om sterktes en zwaktes van een organisatie te bepalen.",
+      "modelAnswer": "Je loopt elke primaire en ondersteunende activiteit langs en beoordeelt of die (a) waarde toevoegt voor de klant en (b) kostenefficiënt wordt uitgevoerd, het liefst ten opzichte van concurrenten (benchmark). Activiteiten die beter of goedkoper zijn dan bij concurrenten zijn sterktes, activiteiten die slechter of duurder zijn zijn zwaktes. Let ook op de koppelingen tussen activiteiten.",
+      "rubric": [
+        "Per activiteit beoordelen op waarde en kosten",
+        "Vergelijking met concurrenten (relatief, niet absoluut)",
+        "Vertaling naar sterktes en zwaktes"
+      ]
+    },
+    {
+      "id": "waardeketen-fc-1",
+      "chapterId": "interne-analyse-en-strategiekeuze",
+      "subchapterId": "waardeketen",
+      "difficulty": "basis",
+      "generatedFromHash": "75c6f09a8d04c6b8",
+      "origin": "mock",
+      "type": "flashcard",
+      "front": "Noem de vijf primaire activiteiten van de waardeketen.",
+      "back": "Inkomende logistiek, operaties, uitgaande logistiek, marketing en verkoop, service."
+    },
+    {
+      "id": "waardeketen-fc-2",
+      "chapterId": "interne-analyse-en-strategiekeuze",
+      "subchapterId": "waardeketen",
+      "difficulty": "basis",
+      "generatedFromHash": "75c6f09a8d04c6b8",
+      "origin": "mock",
+      "type": "flashcard",
+      "front": "Noem de vier ondersteunende activiteiten.",
+      "back": "Infrastructuur, HRM, technologieontwikkeling, inkoop."
+    },
+    {
+      "id": "waardeketen-fc-3",
+      "chapterId": "interne-analyse-en-strategiekeuze",
+      "subchapterId": "waardeketen",
+      "difficulty": "basis",
+      "generatedFromHash": "75c6f09a8d04c6b8",
+      "origin": "mock",
+      "type": "flashcard",
+      "front": "Wat is de 'marge' in de waardeketen?",
+      "back": "Waarde voor de klant minus de totale kosten van alle activiteiten."
+    },
+    {
+      "id": "vrio-model-mc-1",
+      "chapterId": "interne-analyse-en-strategiekeuze",
+      "subchapterId": "vrio-model",
+      "difficulty": "gemiddeld",
+      "generatedFromHash": "c83945e086d6a1f5",
+      "origin": "mock",
+      "type": "mc",
+      "prompt": "Een resource is waardevol en zeldzaam, maar concurrenten kunnen hem binnen een jaar kopiëren. Wat levert dit op?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Duurzaam concurrentievoordeel",
+          "explanation": "Daarvoor moet de resource ook moeilijk te imiteren zijn (en benut worden)."
+        },
+        {
+          "id": "b",
+          "text": "Tijdelijk concurrentievoordeel",
+          "explanation": "Juist. V en R zijn 'ja', maar I is 'nee': het voordeel verdwijnt zodra concurrenten het kopiëren."
+        },
+        {
+          "id": "c",
+          "text": "Concurrentiegelijkheid",
+          "explanation": "Dat is het geval als de resource waardevol maar niet zeldzaam is."
+        },
+        {
+          "id": "d",
+          "text": "Concurrentienadeel",
+          "explanation": "Dat geldt alleen als de resource niet waardevol is."
+        }
+      ],
+      "correctOptionId": "b"
+    },
+    {
+      "id": "vrio-model-mc-2",
+      "chapterId": "interne-analyse-en-strategiekeuze",
+      "subchapterId": "vrio-model",
+      "difficulty": "gevorderd",
+      "generatedFromHash": "c83945e086d6a1f5",
+      "origin": "mock",
+      "type": "mc",
+      "prompt": "Welke resource van VeloNova scoort het meest waarschijnlijk 'ja' op Inimitable?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Een moderne lasrobot die bij een leverancier te koop is",
+          "explanation": "Een machine die iedereen kan kopen is goed na te bootsen."
+        },
+        {
+          "id": "b",
+          "text": "Een landelijk netwerk van mobiele monteurs dat in tien jaar is opgebouwd, met vaste klantrelaties",
+          "explanation": "Klopt. Opgebouwd over tijd, met relaties en ervaring: duur en tijdrovend om na te maken (path dependency)."
+        },
+        {
+          "id": "c",
+          "text": "Een kortingsactie van 15%",
+          "explanation": "Een prijsactie is direct te kopiëren."
+        },
+        {
+          "id": "d",
+          "text": "Een website in een nieuwe huisstijl",
+          "explanation": "Snel en goedkoop na te maken."
+        }
+      ],
+      "correctOptionId": "b"
+    },
+    {
+      "id": "vrio-model-open-1",
+      "chapterId": "interne-analyse-en-strategiekeuze",
+      "subchapterId": "vrio-model",
+      "difficulty": "gevorderd",
+      "generatedFromHash": "c83945e086d6a1f5",
+      "origin": "mock",
+      "type": "open",
+      "prompt": "Pas VRIO toe op het servicenetwerk van VeloNova en concludeer welk type concurrentievoordeel het oplevert.",
+      "modelAnswer": "V: ja, snelle service aan huis verhoogt de klantwaarde en speelt in op vergrijzing (minder mobiele klanten). R: ja, concurrenten werken via dealers met langere doorlooptijden. I: ja, het netwerk is in jaren opgebouwd en vraagt getraind personeel, planningssystemen en klantrelaties. O: ja, mits planning en CRM zijn ingericht om het netwerk efficiënt in te zetten. Conclusie: duurzaam concurrentievoordeel.",
+      "rubric": [
+        "Alle vier de vragen beantwoord, in de juiste volgorde",
+        "Elk antwoord onderbouwd met casusinformatie",
+        "Een conclusie met het juiste type voordeel"
+      ]
+    },
+    {
+      "id": "vrio-model-fc-1",
+      "chapterId": "interne-analyse-en-strategiekeuze",
+      "subchapterId": "vrio-model",
+      "difficulty": "basis",
+      "generatedFromHash": "c83945e086d6a1f5",
+      "origin": "mock",
+      "type": "flashcard",
+      "front": "Waar staat VRIO voor?",
+      "back": "Valuable, Rare, Inimitable, Organised."
+    },
+    {
+      "id": "vrio-model-fc-2",
+      "chapterId": "interne-analyse-en-strategiekeuze",
+      "subchapterId": "vrio-model",
+      "difficulty": "basis",
+      "generatedFromHash": "c83945e086d6a1f5",
+      "origin": "mock",
+      "type": "flashcard",
+      "front": "V+R+I = ja, maar O = nee. Uitkomst?",
+      "back": "Onbenut concurrentievoordeel."
+    },
+    {
+      "id": "swot-en-confrontatiematrix-mc-1",
+      "chapterId": "interne-analyse-en-strategiekeuze",
+      "subchapterId": "swot-en-confrontatiematrix",
+      "difficulty": "gemiddeld",
+      "generatedFromHash": "88d32e4af021b619",
+      "origin": "mock",
+      "type": "mc",
+      "prompt": "Combinatie: sterk servicenetwerk (S) × vergrijzing vergroot vraag naar service aan huis (O). In welk kwadrant valt deze optie?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Verdedigen (S×T)",
+          "explanation": "Vergrijzing is hier een kans, geen bedreiging."
+        },
+        {
+          "id": "b",
+          "text": "Groeien / aanvallen (S×O)",
+          "explanation": "Juist. Een sterkte wordt ingezet om een kans te benutten: het meest aantrekkelijke kwadrant."
+        },
+        {
+          "id": "c",
+          "text": "Versterken (W×O)",
+          "explanation": "Het servicenetwerk is een sterkte, geen zwakte."
+        },
+        {
+          "id": "d",
+          "text": "Terugtrekken (W×T)",
+          "explanation": "Er is geen zwakte of bedreiging in deze combinatie."
+        }
+      ],
+      "correctOptionId": "b"
+    },
+    {
+      "id": "swot-en-confrontatiematrix-mc-2",
+      "chapterId": "interne-analyse-en-strategiekeuze",
+      "subchapterId": "swot-en-confrontatiematrix",
+      "difficulty": "basis",
+      "generatedFromHash": "88d32e4af021b619",
+      "origin": "mock",
+      "type": "mc",
+      "prompt": "Wat is het belangrijkste verschil tussen een SWOT en een confrontatiematrix?",
+      "options": [
+        {
+          "id": "a",
+          "text": "De SWOT gaat over extern, de confrontatiematrix over intern.",
+          "explanation": "Beide bevatten zowel interne als externe factoren."
+        },
+        {
+          "id": "b",
+          "text": "De SWOT is een samenvatting; de confrontatiematrix combineert factoren tot strategische opties.",
+          "explanation": "Klopt. Pas in de confrontatie ontstaan opties en een strategische richting."
+        },
+        {
+          "id": "c",
+          "text": "De confrontatiematrix vervangt de SWOT.",
+          "explanation": "De confrontatiematrix bouwt voort op de SWOT. Zonder SWOT heb je geen input."
+        },
+        {
+          "id": "d",
+          "text": "Er is geen verschil.",
+          "explanation": "Er is wel een wezenlijk verschil in functie."
+        }
+      ],
+      "correctOptionId": "b"
+    },
+    {
+      "id": "swot-en-confrontatiematrix-open-1",
+      "chapterId": "interne-analyse-en-strategiekeuze",
+      "subchapterId": "swot-en-confrontatiematrix",
+      "difficulty": "gevorderd",
+      "generatedFromHash": "88d32e4af021b619",
+      "origin": "mock",
+      "type": "open",
+      "prompt": "Formuleer één strategische optie uit het W×O-kwadrant voor VeloNova en onderbouw deze.",
+      "modelAnswer": "Zwakte: afhankelijkheid van één acculeverancier (W). Kans: Europese accuproductie groeit door EU-subsidies (O). Optie: een tweede, Europese acculeverancier contracteren. Dat verkleint het leveringsrisico, verkort levertijden en past bij de duurzaamheidsclaim (minder transport). Dit is een 'versterken'-optie: een zwakte wegnemen door een kans te benutten.",
+      "rubric": [
+        "Een expliciete zwakte (intern) en kans (extern) benoemd",
+        "Een optie die de zwakte verkleint door de kans te benutten",
+        "Een onderbouwing met het verwachte effect"
+      ]
+    },
+    {
+      "id": "swot-en-confrontatiematrix-fc-1",
+      "chapterId": "interne-analyse-en-strategiekeuze",
+      "subchapterId": "swot-en-confrontatiematrix",
+      "difficulty": "basis",
+      "generatedFromHash": "88d32e4af021b619",
+      "origin": "mock",
+      "type": "flashcard",
+      "front": "Welk kwadrant van de confrontatiematrix is S×T?",
+      "back": "Verdedigen: sterktes inzetten om bedreigingen af te weren."
+    },
+    {
+      "id": "swot-en-confrontatiematrix-fc-2",
+      "chapterId": "interne-analyse-en-strategiekeuze",
+      "subchapterId": "swot-en-confrontatiematrix",
+      "difficulty": "basis",
+      "generatedFromHash": "88d32e4af021b619",
+      "origin": "mock",
+      "type": "flashcard",
+      "front": "Hoe bepaal je de strategische richting in een confrontatiematrix?",
+      "back": "Scoor elke combinatie, tel per kwadrant op; het kwadrant met de hoogste score wijst de richting aan."
+    },
+    {
+      "id": "swot-en-confrontatiematrix-fc-3",
+      "chapterId": "interne-analyse-en-strategiekeuze",
+      "subchapterId": "swot-en-confrontatiematrix",
+      "difficulty": "basis",
+      "generatedFromHash": "88d32e4af021b619",
+      "origin": "mock",
+      "type": "flashcard",
+      "front": "Is de SWOT een conclusie?",
+      "back": "Nee. Het is een samenvatting; de confrontatiematrix levert de conclusies (opties)."
+    },
+    {
+      "id": "generieke-concurrentiestrategieen-mc-1",
+      "chapterId": "interne-analyse-en-strategiekeuze",
+      "subchapterId": "generieke-concurrentiestrategieen",
+      "difficulty": "basis",
+      "generatedFromHash": "8b3bd9fa131cc7a5",
+      "origin": "mock",
+      "type": "mc",
+      "prompt": "Een supermarktketen met de laagste prijzen in heel Nederland en een sterk gestandaardiseerd assortiment volgt...",
+      "options": [
+        {
+          "id": "a",
+          "text": "differentiatie",
+          "explanation": "Differentiatie draait om uniciteit en een hogere prijs."
+        },
+        {
+          "id": "b",
+          "text": "kostenleiderschap",
+          "explanation": "Juist. Laagste kosten, brede markt, gestandaardiseerd aanbod."
+        },
+        {
+          "id": "c",
+          "text": "differentiatiefocus",
+          "explanation": "Dit is geen niche, maar een brede markt."
+        },
+        {
+          "id": "d",
+          "text": "stuck in the middle",
+          "explanation": "De keuze is juist heel helder."
+        }
+      ],
+      "correctOptionId": "b"
+    },
+    {
+      "id": "generieke-concurrentiestrategieen-mc-2",
+      "chapterId": "interne-analyse-en-strategiekeuze",
+      "subchapterId": "generieke-concurrentiestrategieen",
+      "difficulty": "gemiddeld",
+      "generatedFromHash": "8b3bd9fa131cc7a5",
+      "origin": "mock",
+      "type": "mc",
+      "prompt": "VeloNova overweegt een goedkoop instapmodel voor studenten naast de premium seniorenlijn. Welk risico benoem je volgens Porter?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kannibalisatie van de premiumlijn",
+          "explanation": "Dat is een reëel marketingrisico, maar niet het risico waar Porters theorie voor waarschuwt."
+        },
+        {
+          "id": "b",
+          "text": "Stuck in the middle",
+          "explanation": "Klopt. Tegelijk prijs- en servicevechter willen zijn kan de heldere positionering ondermijnen."
+        },
+        {
+          "id": "c",
+          "text": "Te hoge toetredingsdrempels",
+          "explanation": "Toetredingsdrempels horen bij het vijfkrachtenmodel."
+        },
+        {
+          "id": "d",
+          "text": "Geen risico; meer segmenten is altijd beter",
+          "explanation": "Porter waarschuwt juist voor een onduidelijke keuze."
+        }
+      ],
+      "correctOptionId": "b"
+    },
+    {
+      "id": "generieke-concurrentiestrategieen-open-1",
+      "chapterId": "interne-analyse-en-strategiekeuze",
+      "subchapterId": "generieke-concurrentiestrategieen",
+      "difficulty": "gemiddeld",
+      "generatedFromHash": "8b3bd9fa131cc7a5",
+      "origin": "mock",
+      "type": "open",
+      "prompt": "Leg het verschil uit tussen differentiatie en differentiatiefocus. Geef bij beide een voorbeeld.",
+      "modelAnswer": "Bij differentiatie onderscheidt een organisatie zich met een uniek aanbod in een brede markt (bijvoorbeeld Apple in consumentenelektronica). Bij differentiatiefocus doet ze dat alleen voor een specifiek segment of een niche (bijvoorbeeld VeloNova voor 60-plussers met service aan huis). Het verschil zit in de breedte van de doelmarkt.",
+      "rubric": [
+        "Het verschil is de breedte van de markt (breed versus niche)",
+        "Een correct voorbeeld van differentiatie",
+        "Een correct voorbeeld van differentiatiefocus"
+      ]
+    },
+    {
+      "id": "generieke-concurrentiestrategieen-fc-1",
+      "chapterId": "interne-analyse-en-strategiekeuze",
+      "subchapterId": "generieke-concurrentiestrategieen",
+      "difficulty": "basis",
+      "generatedFromHash": "8b3bd9fa131cc7a5",
+      "origin": "mock",
+      "type": "flashcard",
+      "front": "Noem de drie generieke strategieën van Porter.",
+      "back": "Kostenleiderschap, differentiatie, focus (kosten- of differentiatiefocus)."
+    },
+    {
+      "id": "generieke-concurrentiestrategieen-fc-2",
+      "chapterId": "interne-analyse-en-strategiekeuze",
+      "subchapterId": "generieke-concurrentiestrategieen",
+      "difficulty": "basis",
+      "generatedFromHash": "8b3bd9fa131cc7a5",
+      "origin": "mock",
+      "type": "flashcard",
+      "front": "Wat betekent 'stuck in the middle'?",
+      "back": "Geen duidelijke keuze: niet de goedkoopste en niet onderscheidend, en daardoor geen concurrentievoordeel."
+    }
+  ]
+}

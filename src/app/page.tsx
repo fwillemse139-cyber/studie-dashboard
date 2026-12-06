@@ -1,69 +1,249 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Suspense } from "react";
+import { ArrowRight, BookOpen, Flame, Layers, Play, Target } from "lucide-react";
+import { MasteryBar, MasteryPill, MasteryStrip } from "@/components/mastery";
+import { PageSkeleton } from "@/components/page-skeleton";
+import { getData, requestSeed } from "@/lib/request-data";
+import {
+  activeChapters, activeSubchapters, chapterMastery, courseMastery, daysSince,
+  masteryBand, reviewAdvice, streak, toneForScore, weakSpots,
+} from "@/lib/mastery";
 
-export default function Home() {
+export default function DashboardPage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <Suspense fallback={<PageSkeleton />}>
+      <Dashboard />
+    </Suspense>
+  );
+}
+
+function greeting(d: Date) {
+  const h = d.getHours();
+  return h < 6 ? "Goedenacht" : h < 12 ? "Goedemorgen" : h < 18 ? "Goedemiddag" : "Goedenavond";
+}
+
+function scopeLabel(scope: string, targetTitle: string | undefined) {
+  if (scope === "smart") return "Slimme mix";
+  if (scope === "flashcards") return `Flashcards${targetTitle ? `: ${targetTitle}` : ""}`;
+  return targetTitle ?? "Toets";
+}
+
+async function Dashboard() {
+  const { course, questions, progress } = await getData();
+  const now = new Date(await requestSeed());
+  const chapters = activeChapters(course);
+  const subs = activeSubchapters(course);
+  const overall = courseMastery(course, progress);
+  const advice = reviewAdvice(course, progress, now).slice(0, 4);
+  const weak = weakSpots(course, progress);
+  const days = streak(progress, now);
+  const practiced = subs.filter((s) => (progress.mastery[s.id]?.attempts ?? 0) > 0).length;
+  const titles = new Map<string, string>([...chapters.map((c) => [c.id, c.title] as const), ...subs.map((s) => [s.id, s.title] as const)]);
+  const recent = [...progress.sessions].reverse().slice(0, 4);
+  const smartCount = Math.min(10, questions.filter((q) => q.type !== "flashcard").length);
+  const sinceLast = daysSince(progress.lastStudiedAt, now);
+
+  return (
+    <div className="mx-auto max-w-6xl px-5 py-8 lg:px-10 lg:py-10">
+      <header className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-semibold tracking-tight md:text-[2.5rem] md:leading-tight">{greeting(now)}.</h1>
+          <p className="mt-1.5 text-ink-soft">
+            {course.title}
+            {course.context && <span className="text-ink-faint">, {course.context}</span>}
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm">
+          <Flame className={`size-4 ${days > 0 ? "text-amber" : "text-ink-faint"}`} aria-hidden />
+          {days > 0 ? (
+            <span><strong className="font-semibold">{days} {days === 1 ? "dag" : "dagen"}</strong> op rij gestudeerd</span>
+          ) : (
+            <span>Start vandaag een nieuwe reeks</span>
+          )}
         </div>
-      </main>
+      </header>
+
+      {/* Vandaag + totale beheersing */}
+      <section className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+        <div className="rounded-2xl border border-line bg-surface p-6">
+          <h2 className="text-xl font-semibold tracking-tight">
+            <span className="marker">Vandaag herhalen</span>
+          </h2>
+          {advice.length > 0 ? (
+            <>
+              <p className="mt-2 text-sm text-ink-soft">
+                Op basis van je fouten en hoe lang je iets niet hebt geoefend.
+              </p>
+              <ul className="mt-4 divide-y divide-line">
+                {advice.map((a) => (
+                  <li key={a.subchapter.id}>
+                    <Link href={`/toets?scope=subchapter&id=${a.subchapter.id}`} className="group flex items-center gap-4 py-3">
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate font-medium group-hover:text-pen">{a.subchapter.title}</p>
+                        <p className="truncate text-sm text-ink-faint">{a.reason}</p>
+                      </div>
+                      <MasteryPill m={a.mastery} />
+                      <ArrowRight className="size-4 text-ink-faint transition-transform group-hover:translate-x-0.5 group-hover:text-pen" aria-hidden />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : (
+            <p className="mt-3 text-ink-soft">
+              {practiced === 0
+                ? "Je hebt nog niets geoefend. Lees een subhoofdstuk en maak de toets: daarna verschijnt hier wat je moet herhalen."
+                : "Niets achterstallig. Neem een nieuw subhoofdstuk door of maak een slimme mix om scherp te blijven."}
+            </p>
+          )}
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Link
+              href="/toets?scope=smart"
+              className="inline-flex items-center gap-2 rounded-xl bg-pen px-5 py-3 font-medium text-white shadow-sm hover:brightness-110 dark:text-[#10172a]"
+            >
+              <Play className="size-4" aria-hidden />
+              Start slimme mix ({smartCount} vragen)
+            </Link>
+            <Link href="/flashcards" className="inline-flex items-center gap-2 rounded-xl border border-line px-5 py-3 font-medium hover:bg-surface-2">
+              <Layers className="size-4" aria-hidden />
+              Flashcards
+            </Link>
+          </div>
+        </div>
+
+        <div className="flex flex-col rounded-2xl border border-line bg-surface p-6">
+          <div className="flex items-baseline justify-between gap-3">
+            <h2 className="text-xl font-semibold tracking-tight">Beheersing</h2>
+            <p className="text-sm text-ink-faint">
+              {practiced} van {subs.length} onderdelen geoefend
+            </p>
+          </div>
+          <p className="mt-4 text-5xl font-semibold tracking-tight tabular-nums">
+            {overall}
+            <span className="text-2xl text-ink-faint">%</span>
+          </p>
+          <p className="mt-1 text-sm text-ink-soft">
+            {sinceLast === null ? "Nog niet gestudeerd" : sinceLast === 0 ? "Vandaag gestudeerd" : sinceLast === 1 ? "Gisteren voor het laatst gestudeerd" : `${sinceLast} dagen geleden voor het laatst gestudeerd`}
+          </p>
+          <div className="mt-auto space-y-4 pt-6">
+            {chapters.map((c) => (
+              <div key={c.id}>
+                <div className="mb-1.5 flex items-baseline justify-between gap-3 text-sm">
+                  <Link href={`/leren/${c.id}`} className="truncate font-medium hover:text-pen">{c.title}</Link>
+                  <span className="text-ink-faint tabular-nums">{chapterMastery(c, progress)}%</span>
+                </div>
+                <MasteryStrip subs={c.subchapters} mastery={progress.mastery} animate />
+              </div>
+            ))}
+            <Legend />
+          </div>
+        </div>
+      </section>
+
+      {/* Hoofdstukken */}
+      <section className="mt-10">
+        <h2 className="text-xl font-semibold tracking-tight">Hoofdstukken</h2>
+        <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-5 md:grid-cols-2">
+          {chapters.map((c, i) => {
+            const score = chapterMastery(c, progress);
+            const qCount = questions.filter((q) => q.chapterId === c.id && q.type !== "flashcard").length;
+            const fcCount = questions.filter((q) => q.chapterId === c.id && q.type === "flashcard").length;
+            return (
+              <article key={c.id} className="flex flex-col rounded-2xl border border-line bg-surface p-6">
+                <p className="text-sm text-ink-faint">Hoofdstuk {i + 1} · {c.subchapters.length} onderdelen</p>
+                <h3 className="mt-1 text-lg font-semibold tracking-tight">
+                  <Link href={`/leren/${c.id}`} className="hover:text-pen">{c.title}</Link>
+                </h3>
+                <p className="mt-2 line-clamp-3 text-[0.95rem] text-ink-soft">{c.summary}</p>
+                <div className="mt-5 flex items-center gap-3">
+                  <MasteryBar value={score} tone={toneForScore(score, c.subchapters.some((s) => (progress.mastery[s.id]?.attempts ?? 0) > 0))} />
+                  <span className="text-sm tabular-nums text-ink-soft">{score}%</span>
+                </div>
+                <div className="mt-5 flex flex-wrap gap-2 text-sm">
+                  <Link href={`/leren/${c.id}/${c.subchapters[0]?.id ?? ""}`} className="inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 hover:bg-surface-2">
+                    <BookOpen className="size-4" aria-hidden /> Lezen
+                  </Link>
+                  <Link href={`/toets?scope=chapter&id=${c.id}`} className="inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 hover:bg-surface-2">
+                    <Target className="size-4" aria-hidden /> Toets ({qCount})
+                  </Link>
+                  <Link href={`/flashcards/${c.id}`} className="inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 hover:bg-surface-2">
+                    <Layers className="size-4" aria-hidden /> Flashcards ({fcCount})
+                  </Link>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-5 md:grid-cols-2">
+        <div className="rounded-2xl border border-line bg-surface p-6">
+          <h2 className="text-lg font-semibold tracking-tight">Zwakke plekken</h2>
+          {weak.length === 0 ? (
+            <p className="mt-3 text-sm text-ink-soft">Geen onderdelen onder de 65%. Sterk bezig.</p>
+          ) : (
+            <ul className="mt-3 space-y-3">
+              {weak.map(({ sub, m }) => (
+                <li key={sub.id} className="flex items-center gap-3">
+                  <div className="min-w-0 flex-1">
+                    <Link href={`/leren/${sub.chapterId}/${sub.id}`} className="block truncate font-medium hover:text-pen">{sub.title}</Link>
+                    <MasteryBar value={m!.score} tone={masteryBand(m).tone} className="mt-1.5" />
+                  </div>
+                  <Link href={`/toets?scope=subchapter&id=${sub.id}`} className="shrink-0 rounded-lg px-3 py-1.5 text-sm font-medium text-pen hover:bg-pen-soft">
+                    Oefen
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        <div className="rounded-2xl border border-line bg-surface p-6">
+          <h2 className="text-lg font-semibold tracking-tight">Recente sessies</h2>
+          {recent.length === 0 ? (
+            <p className="mt-3 text-sm text-ink-soft">Nog geen toetsen gemaakt.</p>
+          ) : (
+            <ul className="mt-3 divide-y divide-line">
+              {recent.map((s) => {
+                const d = daysSince(s.completedAt, now) ?? 0;
+                return (
+                  <li key={s.id} className="flex items-center justify-between gap-3 py-2.5 text-sm">
+                    <div className="min-w-0">
+                      <p className="truncate font-medium">{scopeLabel(s.scope, s.targetId ? titles.get(s.targetId) : undefined)}</p>
+                      <p className="text-ink-faint">
+                        {d === 0 ? "Vandaag" : d === 1 ? "Gisteren" : `${d} dagen geleden`}, {s.answers.length} vragen
+                      </p>
+                    </div>
+                    <span className={`font-semibold tabular-nums ${s.scorePct >= 70 ? "text-green" : s.scorePct >= 50 ? "text-amber" : "text-red"}`}>
+                      {s.scorePct}%
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
+      </section>
     </div>
+  );
+}
+
+function Legend() {
+  const items = [
+    ["bg-green", "Beheerst"],
+    ["bg-pen", "Op weg"],
+    ["bg-amber", "Wankel"],
+    ["bg-red", "Zwak"],
+    ["bg-surface-2 ring-1 ring-line", "Nieuw"],
+  ];
+  return (
+    <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-faint">
+      {items.map(([c, l]) => (
+        <li key={l} className="flex items-center gap-1.5">
+          <span className={`size-2.5 rounded-sm ${c}`} aria-hidden />
+          {l}
+        </li>
+      ))}
+    </ul>
   );
 }
