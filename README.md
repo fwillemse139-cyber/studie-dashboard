@@ -40,7 +40,7 @@ Daarna kiest die persoon op de inlogpagina **Account aanmaken**.
 
 ### Lesstof bijwerken in de online versie
 
-De GitHub Action **Sync** (`.github/workflows/sync.yml`) draait elke 6 uur en is handmatig te starten onder *Actions*. Hij commit nieuwe lesstof, waarna Vercel automatisch opnieuw deployt. Zet hiervoor in GitHub > Settings > Secrets and variables > Actions de secrets `NOTION_API_KEY` en `NOTION_ROOT_PAGE_ID`. Wil je dat **Sync nu** online de Action start, zet dan in Vercel ook `GITHUB_SYNC_TOKEN` en `GITHUB_REPO`.
+De GitHub Action **Sync** (`.github/workflows/sync.yml`) draait elk uur en is handmatig te starten onder *Actions*. Hij commit nieuwe lesstof, waarna Vercel automatisch opnieuw deployt. Zet hiervoor in GitHub > Settings > Secrets and variables > Actions de secrets `NOTION_API_KEY` en `NOTION_ROOT_PAGE_ID`. Wil je dat **Sync nu** online de Action start, zet dan in Vercel ook `GITHUB_SYNC_TOKEN` en `GITHUB_REPO`.
 
 ## Scripts
 

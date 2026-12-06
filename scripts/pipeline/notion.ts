@@ -179,9 +179,25 @@ async function buildSubchapters(
   return subs;
 }
 
-export async function fetchNotionCourse(opts: { apiKey: string; rootPageId: string; log: Log }): Promise<IncomingChapter[]> {
+export interface NotionCourse {
+  title: string;
+  chapters: IncomingChapter[];
+}
+
+/** Titel van de rootpagina (wordt de cursustitel in het dashboard). */
+async function pageTitle(client: Client, pageId: string): Promise<string> {
+  const page = await client.pages.retrieve({ page_id: pageId });
+  if (!("properties" in page)) return "";
+  for (const prop of Object.values(page.properties)) {
+    if (prop.type === "title") return plain(prop.title).trim();
+  }
+  return "";
+}
+
+export async function fetchNotionCourse(opts: { apiKey: string; rootPageId: string; log: Log }): Promise<NotionCourse> {
   const client = new Client({ auth: opts.apiKey });
   const { rootPageId, log } = opts;
+  const title = await pageTitle(client, rootPageId);
   const rootBlocks = await children(client, rootPageId);
   log(`Notion: ${rootBlocks.length} blokken op de rootpagina`);
 
@@ -217,6 +233,8 @@ export async function fetchNotionCourse(opts: { apiKey: string; rootPageId: stri
     });
   }
 
-  log(`Notion: ${chapters.length} hoofdstukken, ${chapters.reduce((n, c) => n + c.subchapters.length, 0)} subhoofdstukken herkend`);
-  return chapters;
+  const databases = rootBlocks.filter((b) => b.type === "child_database").length;
+  if (databases) log(`Notion: ${databases} database(s) op de rootpagina overgeslagen (alleen pagina's en koppen worden gelezen)`);
+  log(`Notion: '${title}': ${chapters.length} hoofdstukken, ${chapters.reduce((n, c) => n + c.subchapters.length, 0)} subhoofdstukken herkend`);
+  return { title, chapters };
 }

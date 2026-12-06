@@ -34,7 +34,7 @@ async function dispatchWorkflow() {
     return Response.json({
       ok: true,
       log: [],
-      message: "De lesstof wordt automatisch elke 6 uur gesynchroniseerd.",
+      message: "De lesstof wordt automatisch elk uur gesynchroniseerd.",
     });
   }
   const res = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/sync.yml/dispatches`, {

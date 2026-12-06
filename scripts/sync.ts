@@ -73,7 +73,14 @@ async function main() {
     log("Notion overgeslagen: NOTION_API_KEY of NOTION_ROOT_PAGE_ID ontbreekt in .env");
   } else {
     const incoming = await fetchNotionCourse({ apiKey: NOTION_API_KEY, rootPageId: NOTION_ROOT_PAGE_ID, log });
-    const r = mergeCourse(course, incoming, { archiveNonNotion: DROP_MOCK });
+    if (!incoming.chapters.length) {
+      throw new Error("Notion gaf 0 hoofdstukken terug. Is de integratie gekoppeld aan de pagina en staan er H1-koppen of subpagina's op? Er is niets gewijzigd.");
+    }
+    const r = mergeCourse(course, incoming.chapters, { archiveNonNotion: DROP_MOCK });
+    if (incoming.title && incoming.title !== course.title) {
+      log(`Cursustitel: '${course.title}' -> '${incoming.title}'`);
+      r.course = { ...r.course, title: incoming.title, description: `Lesstof uit Notion: ${incoming.title}.`, context: undefined };
+    }
     course = r.course;
     r.needsQuestions.forEach((id) => needsQuestions.add(id));
     log(`Merge: ${r.added.length} nieuw, ${r.changed.length} gewijzigd, ${r.unchanged.length} ongewijzigd, ${r.archived.length} gearchiveerd, ${r.restored.length} hersteld`);
