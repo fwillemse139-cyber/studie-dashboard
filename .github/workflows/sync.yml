@@ -2,7 +2,8 @@ name: Sync
 
 # Haalt Notion + foto's op en commit de bijgewerkte lesstof.
 # Een commit op main laat Vercel automatisch opnieuw deployen.
-# De log van elke run staat in data/sync-log.txt (ook als de sync mislukt).
+# De log van elke run staat in data/sync-log.txt (ook als de sync mislukt);
+# fouten verschijnen ook als annotaties bij de run.
 on:
   schedule:
     - cron: "17 * * * *"
