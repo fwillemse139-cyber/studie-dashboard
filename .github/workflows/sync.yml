@@ -40,21 +40,21 @@ jobs:
           echo "Run: $(date -u +%Y-%m-%dT%H:%M:%SZ)" > data/sync-log.txt
           if [ -z "$NOTION_API_KEY" ]; then echo "LET OP: secret NOTION_API_KEY is leeg of ontbreekt" >> data/sync-log.txt; fi
           npm run sync -- --drop-mock 2>&1 | tee -a data/sync-log.txt
-      - name: Fouten tonen
-        if: always()
-        run: |
-          # Laatste regels van de log als annotaties, zodat ze ook zonder logs-toegang leesbaar zijn
-          if [ -f data/sync-log.txt ]; then
-            tail -n 15 data/sync-log.txt | sed 's/%/%25/g' | while IFS= read -r line; do
-              [ -n "$line" ] && echo "::warning title=sync-log::$line"
-            done
-          fi
         env:
           NOTION_API_KEY: ${{ secrets.NOTION_API_KEY }}
           NOTION_ROOT_PAGE_ID: ${{ secrets.NOTION_ROOT_PAGE_ID || '05db6cf8f8be83539b4181e8d822752b' }}
           NOTION_EXCLUDE: ${{ vars.NOTION_EXCLUDE || 'Pyhton codes,Schedule' }}
           AI_PROVIDER: ${{ vars.AI_PROVIDER || 'offline' }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: Fouten tonen
+        if: always()
+        run: |
+          # Laatste regels van de log als annotaties, zodat ze ook zonder logs-toegang leesbaar zijn
+          if [ -f data/sync-log.txt ]; then
+            tail -n 15 data/sync-log.txt | sed 's/%/%25/g' | while IFS= read -r line; do
+              if [ -n "$line" ]; then echo "::warning title=sync-log::$line"; fi
+            done
+          fi
       - name: Commit lesstof en log
         run: |
           git config user.name "studie-sync"
