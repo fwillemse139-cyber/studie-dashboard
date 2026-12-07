@@ -1,0 +1,18 @@
+Run: 2026-12-07T20:16:14Z
+
+> studie-dashboard@0.1.0 sync
+> tsx scripts/sync.ts --drop-mock
+
+Sync gestart · AI-provider: offline
+@notionhq/client warn: request fail {
+  code: 'object_not_found',
+  message: 'Could not find page with ID: 05db6cf8-f8be-8353-9b41-81e8d822752b. Make sure the relevant pages and databases are shared with your integration "CFA Studiedashboard".',
+  attempt: 0,
+  requestId: 'a605a4d7-1049-4dda-8f6a-eee95bd16e2c'
+}
+Sync mislukt: Could not find page with ID: 05db6cf8-f8be-8353-9b41-81e8d822752b. Make sure the relevant pages and databases are shared with your integration "CFA Studiedashboard".
+    at buildRequestError (/home/runner/work/studie-dashboard/studie-dashboard/node_modules/@notionhq/client/src/errors.ts:390:12)
+    at Client.executeSingleRequest (/home/runner/work/studie-dashboard/studie-dashboard/node_modules/@notionhq/client/src/Client.ts:575:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Client.executeWithRetry (/home/runner/work/studie-dashboard/studie-dashboard/node_modules/@notionhq/client/src/Client.ts:524:16)
+    at async withRetry (/home/runner/work/studie-dashboard/studie-dashboard/scripts/pipeline/notion.ts:55:14)
