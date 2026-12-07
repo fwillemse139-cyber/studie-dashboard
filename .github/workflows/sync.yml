@@ -68,7 +68,7 @@ jobs:
             echo "Geen wijzigingen."
           else
             git commit -m "Sync lesstof (${{ steps.sync.outcome }})"
-            git pull --rebase origin main
+            git pull --rebase --autostash origin main
             if ! git push 2> push-err.txt; then
               while IFS= read -r line; do echo "::error title=push::$line"; done < push-err.txt
               exit 1
