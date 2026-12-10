@@ -1,4 +1,4 @@
-Run: 2026-12-09T23:29:24Z
+Run: 2026-12-10T14:30:30Z
 
 > studie-dashboard@0.1.0 sync
 > tsx scripts/sync.ts --drop-mock
