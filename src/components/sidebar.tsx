@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { BookOpen, ChevronDown, Layers, LayoutDashboard, Menu, Shuffle, X } from "lucide-react";
+import { BookOpen, ChevronDown, Layers, LayoutDashboard, Menu, Shuffle, Target, X } from "lucide-react";
 import type { MasteryTone } from "@/lib/mastery";
 import { toneDot } from "./tone";
 import { SyncButton } from "./sync-button";
@@ -63,6 +63,7 @@ export function Sidebar({
             <NavItem href="/" icon={LayoutDashboard} label="Overzicht" active={pathname === "/"} />
             <NavItem href="/toets" icon={Shuffle} label="Oefentoets" active={pathname.startsWith("/toets")} />
             <NavItem href="/flashcards" icon={Layers} label="Flashcards" active={pathname.startsWith("/flashcards")} />
+            <NavItem href="/oefenen" icon={Target} label="CFA-oefenvragen" active={pathname.startsWith("/oefenen")} />
           </ul>
 
           <p className="mt-6 mb-2 px-3 text-sm font-medium text-ink-faint">Lesstof</p>
