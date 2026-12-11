@@ -1,0 +1,85 @@
+{
+  "module": "FI-07",
+  "overview": [
+    "A yield only means something together with its **periodicity**: how often it assumes interest is compounded. A 6% yield compounded semiannually is worth more than 6% compounded annually. To compare bonds you must convert their yields to the same basis.",
+    "Markets use different conventions. The **street convention** assumes payments arrive on scheduled dates, even when that falls on a weekend; the **true yield** uses the actual dates. **Current yield** ignores everything except this year's coupon relative to price.",
+    "A **callable bond** can be redeemed early by the issuer. For each call date you can compute a **yield to call**; the lowest of these and the yield to maturity is the **yield to worst**, the most conservative measure.",
+    "A bond's yield splits into a **benchmark** (usually a government bond of similar maturity) and a **spread** for credit and liquidity risk. The **G-spread** is measured over a government yield, interpolated if no benchmark has the same maturity. The **I-spread** is measured over the swap rate. The **Z-spread** is added to every point of the government spot curve. The **option-adjusted spread** strips out the value of any embedded option."
+  ],
+  "formulas": [
+    {
+      "name": "Converting between periodicities",
+      "tex": "\\left(1 + \\frac{APR_m}{m}\\right)^m = \\left(1 + \\frac{APR_n}{n}\\right)^n",
+      "symbols": [
+        { "tex": "APR_m", "meaning": "annual rate quoted for m periods a year" },
+        { "tex": "m, n", "meaning": "number of compounding periods per year" }
+      ]
+    },
+    {
+      "name": "Linear interpolation of a benchmark yield",
+      "tex": "y_t = y_{\\text{short}} + \\frac{t - t_{\\text{short}}}{t_{\\text{long}} - t_{\\text{short}}} \\left( y_{\\text{long}} - y_{\\text{short}} \\right)"
+    },
+    {
+      "name": "Option-adjusted spread",
+      "tex": "OAS = Z\\text{-spread} - \\text{Option value (in bp)}",
+      "note": "For a callable bond the option value is positive, so OAS < Z-spread."
+    }
+  ],
+  "example": {
+    "title": "Converting a semiannual yield and finding a G-spread",
+    "problem": "A 7-year corporate bond yields 6% on a semiannual basis. (1) Express this as an annual-pay yield and as a quarterly-pay yield. (2) Government bonds yield 3.0% at 5 years and 3.5% at 10 years. The bond's yield on the government's basis is 4.6%. Find the G-spread.",
+    "steps": [
+      { "text": "Annual-pay equivalent:", "tex": "(1.03)^2 - 1 = 6.09\\%" },
+      { "text": "Quarterly-pay equivalent: solve \\((1 + APR_4/4)^4 = 1.03^2\\):", "tex": "APR_4 = 4 \\times (1.03^{0.5} - 1) = 5.96\\%" },
+      { "text": "Interpolate the 7-year government yield:", "tex": "3.0\\% + \\frac{7 - 5}{10 - 5}(3.5\\% - 3.0\\%) = 3.2\\%" },
+      { "text": "G-spread:", "tex": "4.6\\% - 3.2\\% = 1.40\\% = 140 \\text{ bp}" }
+    ],
+    "answer": "6.09% annual-pay, 5.96% quarterly-pay; G-spread of 140 bp."
+  },
+  "checks": [
+    {
+      "objective": "FI-07.c",
+      "question": "A callable bond has a yield to maturity of 5.2%, a yield to first call of 4.8% and a yield to second call of 5.0%. Its yield to worst is:",
+      "options": [
+        { "key": "A", "text": "4.8%" },
+        { "key": "B", "text": "5.0%" },
+        { "key": "C", "text": "5.2%" }
+      ],
+      "answer": "A",
+      "reasoning": "Yield to worst is the lowest of the yield to maturity and all yields to call: 4.8%."
+    },
+    {
+      "objective": "FI-07.a",
+      "question": "Compared with a yield of 5% quoted on an annual basis, the same yield of 5% quoted on a semiannual basis is:",
+      "options": [
+        { "key": "A", "text": "worth less to the investor." },
+        { "key": "B", "text": "worth more to the investor." },
+        { "key": "C", "text": "worth exactly the same." }
+      ],
+      "answer": "B",
+      "reasoning": "Semiannual compounding gives an effective annual rate of \\(1.025^2 - 1 = 5.06\\%\\), above 5%. More frequent compounding means more interest on interest."
+    },
+    {
+      "objective": "FI-07.e",
+      "question": "For a bond with an embedded call option held by the issuer, the option-adjusted spread is most likely:",
+      "options": [
+        { "key": "A", "text": "higher than the Z-spread." },
+        { "key": "B", "text": "equal to the Z-spread." },
+        { "key": "C", "text": "lower than the Z-spread." }
+      ],
+      "answer": "C",
+      "reasoning": "Part of the callable bond's extra yield compensates investors for the call risk. Removing that option value leaves a smaller spread for credit and liquidity risk."
+    }
+  ],
+  "mistakes": [
+    "Comparing yields with different periodicities without converting them first.",
+    "Taking the highest instead of the lowest yield as yield to worst.",
+    "Using a government benchmark of the wrong maturity instead of interpolating.",
+    "Mixing up the I-spread (over swap rates) and the G-spread (over government yields)."
+  ],
+  "review": [
+    "Tomorrow: convert 5% annual-pay into semiannual and monthly bases.",
+    "In 3 days: do the CFA-style questions for FI-07.",
+    "In a week: write one sentence on each spread (G, I, Z, OAS) from memory."
+  ]
+}

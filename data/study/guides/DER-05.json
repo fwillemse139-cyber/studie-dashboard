@@ -1,0 +1,85 @@
+{
+  "module": "DER-05",
+  "overview": [
+    "A forward contract's **price** is the delivery price fixed at the start. Its **value** is something else: what the contract is worth to one side at a given moment. At inception the forward price is set so that the value is **zero** for both sides.",
+    "As the underlying moves, value builds up. During the contract's life, the long side's value is today's spot price minus the present value of the delivery price it has locked in. At maturity it is simply the spot price minus the forward price. The short side's value is always the opposite.",
+    "If the underlying pays income or has carrying costs, adjust the spot price for the remaining ones, just as when pricing the forward. For FX forwards, the value follows from the current spot rate and the interest rate differential over the remaining term.",
+    "Interest rate forwards are called **forward rate agreements (FRAs)**. They lock in a borrowing or lending rate for a future period. The fair FRA rate is the **implied forward rate**, which you can get from discount factors for the two dates."
+  ],
+  "formulas": [
+    {
+      "name": "Value of a long forward",
+      "tex": "V_0 = 0 \\qquad V_t = S_t - \\frac{F_0(T)}{(1 + r)^{T - t}} \\qquad V_T = S_T - F_0(T)",
+      "symbols": [
+        { "tex": "S_t", "meaning": "spot price at time t" },
+        { "tex": "F_0(T)", "meaning": "forward price agreed at inception" },
+        { "tex": "T - t", "meaning": "time remaining until delivery" }
+      ],
+      "note": "With income or costs: \\(V_t = S_t - PV_t(I) + PV_t(C) - F_0(T)/(1+r)^{T-t}\\)."
+    },
+    {
+      "name": "Implied forward rate from discount factors",
+      "tex": "\\text{Periodic forward rate} = \\frac{DF_A}{DF_B} - 1",
+      "symbols": [
+        { "tex": "DF_A", "meaning": "discount factor for the start of the forward period" },
+        { "tex": "DF_B", "meaning": "discount factor for the end of the forward period" }
+      ]
+    }
+  ],
+  "example": {
+    "title": "Valuing a forward halfway through its life",
+    "problem": "Six months ago you went long a one-year forward at 105. The underlying (no income or costs) now trades at 108, and the risk-free rate is 4% a year. What is your position worth?",
+    "steps": [
+      { "text": "Six months remain. Discount the locked-in delivery price:", "tex": "\\frac{105}{1.04^{0.5}} = 102.96" },
+      { "text": "Value of the long position:", "tex": "V_t = 108 - 102.96 = 5.04" },
+      { "text": "The short side's position is worth −5.04." }
+    ],
+    "answer": "The long forward is worth about 5.04."
+  },
+  "checks": [
+    {
+      "objective": "DER-05.a",
+      "question": "A long forward with a forward price of 105 expires when the underlying trades at 98. Its value at expiry for the long is:",
+      "options": [
+        { "key": "A", "text": "+7" },
+        { "key": "B", "text": "−7" },
+        { "key": "C", "text": "0" }
+      ],
+      "answer": "B",
+      "reasoning": "At maturity \\(V_T = S_T - F_0 = 98 - 105 = -7\\). The long must pay 105 for something worth 98."
+    },
+    {
+      "objective": "DER-05.a",
+      "question": "At the moment a forward contract is entered into at the no-arbitrage forward price, its value to the long position is:",
+      "options": [
+        { "key": "A", "text": "zero" },
+        { "key": "B", "text": "equal to the forward price" },
+        { "key": "C", "text": "equal to the spot price" }
+      ],
+      "answer": "A",
+      "reasoning": "The forward price is set so that neither side pays anything to enter. Value only builds up as the spot price and interest rates move."
+    },
+    {
+      "objective": "DER-05.d",
+      "question": "The 6-month discount factor is 0.980 and the 12-month discount factor is 0.955. The implied 6-month rate six months forward, stated as an annual rate (simple, ×2), is closest to:",
+      "options": [
+        { "key": "A", "text": "2.62%" },
+        { "key": "B", "text": "5.24%" },
+        { "key": "C", "text": "4.50%" }
+      ],
+      "answer": "B",
+      "reasoning": "The periodic forward rate is \\(0.980 / 0.955 - 1 = 2.62\\%\\) for half a year, so \\(2 \\times 2.62\\% = 5.24\\%\\) a year. A forgets to annualise."
+    }
+  ],
+  "mistakes": [
+    "Confusing the forward price (fixed) with the forward's value (changes over time).",
+    "Discounting the delivery price over the full original term instead of the remaining term.",
+    "Forgetting the opposite sign for the short position.",
+    "Inverting the discount factors when computing an implied forward rate."
+  ],
+  "review": [
+    "Tomorrow: rework the example with the spot at 101 and explain why the long now has a loss.",
+    "In 3 days: do the CFA-style questions for DER-05.",
+    "In a week: explain in your own words why a forward's value is zero at inception."
+  ]
+}

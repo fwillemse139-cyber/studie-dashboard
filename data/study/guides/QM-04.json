@@ -1,0 +1,92 @@
+{
+  "module": "QM-04",
+  "overview": [
+    "Analysts rarely know the future, but they can list possible outcomes and how likely each is. The **expected value** is the probability-weighted average of those outcomes; the **variance** measures how far the outcomes spread around it.",
+    "Often the outcome depends on a scenario, such as whether the economy grows or shrinks. The **total probability rule for expected value** first computes the expected value within each scenario and then weights those by the probability of each scenario. A **probability tree** draws this: each branch carries a probability, and the probabilities on the branches from one node add up to 1.",
+    "**Bayes' formula** updates a belief when new information arrives. You start with a **prior** probability, observe some evidence, and calculate the **posterior** probability. The key question is how much more likely the evidence is when the event is true than when it is not."
+  ],
+  "formulas": [
+    {
+      "name": "Expected value and variance",
+      "tex": "E(X) = \\sum_i P(X_i)\\, X_i \\qquad \\sigma^2(X) = \\sum_i P(X_i) \\left[ X_i - E(X) \\right]^2",
+      "symbols": [
+        { "tex": "X_i", "meaning": "possible outcome i" },
+        { "tex": "P(X_i)", "meaning": "probability of outcome i" }
+      ]
+    },
+    {
+      "name": "Total probability rule for expected value",
+      "tex": "E(X) = E(X \\mid S)\\, P(S) + E(X \\mid S^c)\\, P(S^c)",
+      "symbols": [
+        { "tex": "S", "meaning": "a scenario" },
+        { "tex": "S^c", "meaning": "the complement: the scenario does not occur" }
+      ]
+    },
+    {
+      "name": "Bayes' formula",
+      "tex": "P(E \\mid I) = \\frac{P(I \\mid E)\\, P(E)}{P(I)}",
+      "symbols": [
+        { "tex": "P(E)", "meaning": "prior probability of the event" },
+        { "tex": "P(I \\mid E)", "meaning": "probability of the information if the event is true" },
+        { "tex": "P(I)", "meaning": "unconditional probability of the information" },
+        { "tex": "P(E \\mid I)", "meaning": "updated (posterior) probability" }
+      ]
+    }
+  ],
+  "example": {
+    "title": "Expected EPS and its risk",
+    "problem": "An analyst expects EPS of 2.00 with probability 60% and EPS of 1.50 with probability 40%. Calculate the expected EPS and its standard deviation.",
+    "steps": [
+      { "text": "Expected value:", "tex": "E(EPS) = 0.6 \\times 2.00 + 0.4 \\times 1.50 = 1.80" },
+      { "text": "Squared deviations are \\(0.20^2 = 0.04\\) and \\(0.30^2 = 0.09\\). Weight them by probability:", "tex": "\\sigma^2 = 0.6 \\times 0.04 + 0.4 \\times 0.09 = 0.06" },
+      { "text": "Standard deviation:", "tex": "\\sigma = \\sqrt{0.06} = 0.245" }
+    ],
+    "answer": "Expected EPS is 1.80 with a standard deviation of about 0.245."
+  },
+  "checks": [
+    {
+      "objective": "QM-04.d",
+      "question": "40% of firms in a sector are well managed. An analyst's screen flags 80% of well-managed firms and 30% of the others. A firm is flagged. The probability that it is well managed is closest to:",
+      "options": [
+        { "key": "A", "text": "40%" },
+        { "key": "B", "text": "64%" },
+        { "key": "C", "text": "80%" }
+      ],
+      "answer": "B",
+      "reasoning": "\\(P(\\text{flag}) = 0.4 \\times 0.8 + 0.6 \\times 0.3 = 0.50\\). Posterior: \\(0.32 / 0.50 = 64\\%\\). A ignores the new information; C confuses \\(P(\\text{flag} \\mid \\text{good})\\) with \\(P(\\text{good} \\mid \\text{flag})\\)."
+    },
+    {
+      "objective": "QM-04.b",
+      "question": "In an expansion (probability 70%) a project is expected to earn 12%; in a recession it is expected to lose 4%. The project's expected return is closest to:",
+      "options": [
+        { "key": "A", "text": "7.2%" },
+        { "key": "B", "text": "4.0%" },
+        { "key": "C", "text": "8.4%" }
+      ],
+      "answer": "A",
+      "reasoning": "\\(0.7 \\times 12\\% + 0.3 \\times (-4\\%) = 7.2\\%\\). B is the simple average; C forgets the recession branch."
+    },
+    {
+      "objective": "QM-04.a",
+      "question": "An investment pays 10 or 0, each with probability 50%. Its variance is:",
+      "options": [
+        { "key": "A", "text": "5" },
+        { "key": "B", "text": "50" },
+        { "key": "C", "text": "25" }
+      ],
+      "answer": "C",
+      "reasoning": "The expected value is 5, and both outcomes lie 5 away from it: \\(0.5 \\times 25 + 0.5 \\times 25 = 25\\). A is the standard deviation; B forgets the probabilities."
+    }
+  ],
+  "mistakes": [
+    "Confusing P(information | event) with P(event | information) in Bayes' formula.",
+    "Forgetting that branch probabilities from one node must add up to 1.",
+    "Taking a simple average of outcomes instead of weighting by probability.",
+    "Reporting the variance when the question asks for the standard deviation, or the other way round."
+  ],
+  "review": [
+    "Tomorrow: draw the probability tree for the Bayes question and label every branch.",
+    "In 3 days: do the CFA-style questions for QM-04.",
+    "In a week: rework the EPS example with probabilities of 50/50 and compare the risk."
+  ]
+}

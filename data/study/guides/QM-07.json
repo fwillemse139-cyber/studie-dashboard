@@ -1,0 +1,82 @@
+{
+  "module": "QM-07",
+  "overview": [
+    "We almost never observe a whole population, so we draw a **sample** and use it to estimate population values. **Probability sampling** gives every member a known chance of selection: simple random, systematic (every k-th member), **stratified** (random samples from subgroups, in proportion to their size) or cluster sampling. Non-probability methods, such as convenience or judgemental sampling, are cheaper but risk bias.",
+    "Different samples give different estimates. That variation is **sampling error**, and the distribution of a statistic across all possible samples is its **sampling distribution**.",
+    "The **central limit theorem** says that, for a large enough sample (a common rule is \\(n \\ge 30\\)), the sample mean is approximately normally distributed, whatever the shape of the population. Its spread, the **standard error**, shrinks with the square root of the sample size.",
+    "A **confidence interval** turns this into a range: point estimate plus or minus a reliability factor times the standard error. When a formula for the standard error is unavailable, **resampling** helps: the **bootstrap** draws many samples with replacement from the sample itself; the **jackknife** leaves out one observation at a time."
+  ],
+  "formulas": [
+    {
+      "name": "Standard error of the sample mean",
+      "tex": "s_{\\bar{X}} = \\frac{s}{\\sqrt{n}}",
+      "symbols": [
+        { "tex": "s", "meaning": "sample standard deviation" },
+        { "tex": "n", "meaning": "sample size" }
+      ],
+      "note": "Use \\(\\sigma / \\sqrt{n}\\) when the population standard deviation is known."
+    },
+    {
+      "name": "Confidence interval for the mean",
+      "tex": "\\bar{X} \\pm z_{\\alpha/2} \\times \\frac{s}{\\sqrt{n}}",
+      "symbols": [
+        { "tex": "z_{\\alpha/2}", "meaning": "reliability factor: 1.645 for 90%, 1.96 for 95%, 2.58 for 99%" }
+      ]
+    }
+  ],
+  "example": {
+    "title": "A 95% confidence interval for a mean return",
+    "problem": "A sample of 49 funds has a mean annual return of 8% and a sample standard deviation of 14%. Construct a 95% confidence interval for the population mean.",
+    "steps": [
+      { "text": "Standard error:", "tex": "s_{\\bar{X}} = \\frac{14\\%}{\\sqrt{49}} = 2\\%" },
+      { "text": "With 49 observations the central limit theorem applies, so use \\(z = 1.96\\):", "tex": "8\\% \\pm 1.96 \\times 2\\% = 8\\% \\pm 3.92\\%" }
+    ],
+    "answer": "The 95% confidence interval runs from 4.08% to 11.92%."
+  },
+  "checks": [
+    {
+      "objective": "QM-07.c",
+      "question": "A sample of 100 observations has a standard deviation of 20%. The standard error of the sample mean is closest to:",
+      "options": [
+        { "key": "A", "text": "0.2%" },
+        { "key": "B", "text": "2.0%" },
+        { "key": "C", "text": "20%" }
+      ],
+      "answer": "B",
+      "reasoning": "\\(20\\% / \\sqrt{100} = 2\\%\\). A divides by 100 instead of its square root; C is the standard deviation itself."
+    },
+    {
+      "objective": "QM-07.a",
+      "question": "An analyst wants a bond sample that reflects the index's split by credit rating and maturity. The most appropriate method is:",
+      "options": [
+        { "key": "A", "text": "stratified random sampling" },
+        { "key": "B", "text": "convenience sampling" },
+        { "key": "C", "text": "systematic sampling" }
+      ],
+      "answer": "A",
+      "reasoning": "Stratified sampling divides the population into subgroups (here rating and maturity buckets) and samples from each in proportion, so the sample mirrors the index structure."
+    },
+    {
+      "objective": "QM-07.c",
+      "question": "The central limit theorem states that, for a large sample, the distribution of the sample mean is approximately normal:",
+      "options": [
+        { "key": "A", "text": "only if the population is normally distributed." },
+        { "key": "B", "text": "regardless of the population's distribution, if its variance is finite." },
+        { "key": "C", "text": "with the same variance as the population." }
+      ],
+      "answer": "B",
+      "reasoning": "The theorem works for any population with a finite variance. The variance of the sample mean is the population variance divided by n, not equal to it."
+    }
+  ],
+  "mistakes": [
+    "Dividing by n instead of √n for the standard error.",
+    "Using the population standard deviation formula when only a sample standard deviation is known, without saying so.",
+    "Picking the wrong reliability factor: 1.96 is for 95%, not 90%.",
+    "Confusing the bootstrap (resample with replacement) with the jackknife (leave one out)."
+  ],
+  "review": [
+    "Tomorrow: recompute the example as a 99% interval.",
+    "In 3 days: do the CFA-style questions for QM-07.",
+    "In a week: list the four probability sampling methods and when you would use each."
+  ]
+}

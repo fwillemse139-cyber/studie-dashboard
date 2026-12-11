@@ -1,0 +1,93 @@
+{
+  "module": "QM-01",
+  "overview": [
+    "An interest rate can be read three ways: as a **required rate of return**, as a **discount rate** that turns future money into today's value, and as an **opportunity cost**. It can also be split into building blocks: the **real risk-free rate**, an **inflation premium**, and premiums for **default**, **liquidity** and **maturity** risk.",
+    "When money is added to or withdrawn from a portfolio, two return measures can tell very different stories. The **time-weighted return (TWR)** links the returns of each sub-period and ignores the size of the cash flows, so it measures the manager's skill. The **money-weighted return (MWR)** is the internal rate of return of all cash flows, so it also rewards or punishes the investor's timing.",
+    "Compounding more often raises the effective return. A stated annual rate compounded monthly grows a little faster than the same rate compounded once a year. In the limit, **continuous compounding** uses the exponential function.",
+    "Borrowing to invest magnifies returns. The **leveraged return** adds, on top of the portfolio return, the spread between that return and the borrowing cost, scaled by the debt-to-equity ratio."
+  ],
+  "formulas": [
+    {
+      "name": "Time-weighted return",
+      "tex": "R_{TW} = \\left[ (1 + R_1)(1 + R_2) \\cdots (1 + R_N) \\right]^{1/N} - 1",
+      "symbols": [
+        { "tex": "R_t", "meaning": "holding-period return in sub-period t (between cash flows)" },
+        { "tex": "N", "meaning": "number of years (annualises the linked return)" }
+      ]
+    },
+    {
+      "name": "Effective annual rate and continuous compounding",
+      "tex": "EAR = \\left(1 + \\frac{r_s}{m}\\right)^m - 1 \\qquad FV = PV \\, e^{r_s N}",
+      "symbols": [
+        { "tex": "r_s", "meaning": "stated annual rate" },
+        { "tex": "m", "meaning": "compounding periods per year" },
+        { "tex": "N", "meaning": "number of years" }
+      ]
+    },
+    {
+      "name": "Leveraged portfolio return",
+      "tex": "R_L = R_p + \\frac{V_B}{V_E}(R_p - r_D)",
+      "symbols": [
+        { "tex": "R_p", "meaning": "return on the total portfolio" },
+        { "tex": "V_B / V_E", "meaning": "borrowed amount divided by own equity" },
+        { "tex": "r_D", "meaning": "cost of borrowing" }
+      ]
+    }
+  ],
+  "example": {
+    "title": "Money-weighted versus time-weighted return",
+    "problem": "An investor buys one share at 100. A year later the share is worth 110 and she buys a second share. At the end of year 2 the share is worth 104 and she sells both. There are no dividends. Compare TWR and MWR.",
+    "steps": [
+      { "text": "Sub-period returns are \\(110/100 - 1 = 10\\%\\) and \\(104/110 - 1 = -5.45\\%\\).", "tex": "R_{TW} = (1.10 \\times 0.9455)^{1/2} - 1 = 1.98\\%" },
+      { "text": "MWR: the cash flows are −100 today, −110 after one year and +208 after two years. Solve:", "tex": "-100 - \\frac{110}{1 + r} + \\frac{208}{(1 + r)^2} = 0 \\quad \\Rightarrow \\quad r \\approx -0.65\\%" },
+      { "text": "The MWR is lower because she had twice as much money invested during the losing second year. The TWR ignores that timing decision." }
+    ],
+    "answer": "TWR ≈ +1.98% a year; MWR ≈ −0.65% a year."
+  },
+  "checks": [
+    {
+      "objective": "QM-01.b",
+      "question": "A deposit pays a stated annual rate of 6%, compounded monthly. The effective annual rate is closest to:",
+      "options": [
+        { "key": "A", "text": "6.00%" },
+        { "key": "B", "text": "6.17%" },
+        { "key": "C", "text": "6.50%" }
+      ],
+      "answer": "B",
+      "reasoning": "\\((1 + 0.06/12)^{12} - 1 = 1.005^{12} - 1 = 6.17\\%\\). Monthly compounding earns interest on interest, so the EAR is above the stated 6%."
+    },
+    {
+      "objective": "QM-01.d",
+      "question": "A portfolio returns 8%. It is financed with 100 of equity and 50 of debt that costs 4%. The leveraged return on equity is closest to:",
+      "options": [
+        { "key": "A", "text": "10%" },
+        { "key": "B", "text": "12%" },
+        { "key": "C", "text": "8%" }
+      ],
+      "answer": "A",
+      "reasoning": "\\(R_L = 8\\% + (50/100)(8\\% - 4\\%) = 10\\%\\). Check: \\(150 \\times 8\\% - 50 \\times 4\\% = 10\\), which is 10% of the 100 equity."
+    },
+    {
+      "objective": "QM-01.a",
+      "question": "To evaluate a fund manager who does not control when clients add or withdraw money, the most appropriate measure is:",
+      "options": [
+        { "key": "A", "text": "the money-weighted return" },
+        { "key": "B", "text": "the time-weighted return" },
+        { "key": "C", "text": "the holding-period return of the final year" }
+      ],
+      "answer": "B",
+      "reasoning": "The TWR removes the effect of the size and timing of external cash flows, which the manager does not control. The MWR would mix the clients' timing into the manager's result."
+    }
+  ],
+  "mistakes": [
+    "Averaging sub-period returns instead of linking (multiplying) them for the TWR.",
+    "Using the TWR to judge an investor who chose the timing of deposits; the MWR fits that question.",
+    "Forgetting to divide the stated rate by the number of periods when computing the EAR.",
+    "Leaving out the debt-to-equity scaling in the leveraged return."
+  ],
+  "review": [
+    "Tomorrow: redo the worked example with the second share bought at 95 instead of 110.",
+    "In 3 days: do the CFA-style questions for QM-01.",
+    "In a week: explain in one sentence each when to use the TWR and when the MWR."
+  ]
+}

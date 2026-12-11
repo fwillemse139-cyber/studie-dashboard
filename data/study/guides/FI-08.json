@@ -1,0 +1,89 @@
+{
+  "module": "FI-08",
+  "overview": [
+    "A **floating-rate note (FRN)** pays a coupon that resets to a market reference rate (MRR) plus a fixed **quoted margin**. The market, however, may now require a different spread for the issuer's credit risk: the **discount margin**. If the required margin equals the quoted margin, the FRN trades at par on reset dates. If investors require more, it trades at a discount; if less, at a premium.",
+    "**Money market instruments** mature within a year and are quoted differently from bonds. Their rates are usually simple annual rates, often on a 360-day year, and come in two types.",
+    "On a **discount rate** basis (for example, Treasury bills and commercial paper) the rate is applied to the face value: you pay face value minus the discount. On an **add-on rate** basis (for example, bank deposits, certificates of deposit and repos) interest is added on top of the amount invested.",
+    "To compare a money market yield with a bond yield, convert both to the same basis: the same day count (365 days) and an add-on, rather than discount, form."
+  ],
+  "formulas": [
+    {
+      "name": "Price on a discount rate basis",
+      "tex": "PV = FV \\times \\left(1 - \\frac{\\text{Days}}{\\text{Year}} \\times DR\\right)",
+      "symbols": [
+        { "tex": "FV", "meaning": "face value paid at maturity" },
+        { "tex": "DR", "meaning": "discount rate (annual, quoted)" },
+        { "tex": "\\text{Days}", "meaning": "days to maturity" },
+        { "tex": "\\text{Year}", "meaning": "days in the year convention, usually 360" }
+      ]
+    },
+    {
+      "name": "Price on an add-on rate basis",
+      "tex": "PV = \\frac{FV}{1 + \\frac{\\text{Days}}{\\text{Year}} \\times AOR}",
+      "symbols": [
+        { "tex": "AOR", "meaning": "add-on rate (annual, quoted)" }
+      ]
+    },
+    {
+      "name": "Add-on yield from a price",
+      "tex": "AOR = \\frac{\\text{Year}}{\\text{Days}} \\times \\frac{FV - PV}{PV}",
+      "note": "Use Year = 365 to get a bond-equivalent yield."
+    }
+  ],
+  "example": {
+    "title": "From discount rate to bond-equivalent yield",
+    "problem": "A 180-day Treasury bill is quoted at a discount rate of 4.00% on a 360-day year. Find its price per 100 of face value and its bond-equivalent yield (add-on, 365-day year).",
+    "steps": [
+      { "text": "Price on a discount basis:", "tex": "PV = 100 \\times \\left(1 - \\frac{180}{360} \\times 0.04\\right) = 98.00" },
+      { "text": "The investor earns 2.00 on 98.00 invested. Express that as an add-on rate on a 365-day year:", "tex": "AOR = \\frac{365}{180} \\times \\frac{100 - 98}{98} = 4.14\\%" },
+      { "text": "The bond-equivalent yield is higher than the quoted discount rate, because the discount rate is applied to face value and uses a shorter year." }
+    ],
+    "answer": "Price 98.00; bond-equivalent yield about 4.14%."
+  },
+  "checks": [
+    {
+      "objective": "FI-08.c",
+      "question": "An investor places 100,000 in a 90-day certificate of deposit with an add-on rate of 5% (360-day year). The amount received at maturity is closest to:",
+      "options": [
+        { "key": "A", "text": "101,250" },
+        { "key": "B", "text": "105,000" },
+        { "key": "C", "text": "101,233" }
+      ],
+      "answer": "A",
+      "reasoning": "Interest is added on top: \\(100{,}000 \\times (1 + 90/360 \\times 0.05) = 101{,}250\\). B uses a full year's interest."
+    },
+    {
+      "objective": "FI-08.c",
+      "question": "A 91-day bill has a discount rate of 3.00% (360-day year). Its price per 100 of face value is closest to:",
+      "options": [
+        { "key": "A", "text": "99.24" },
+        { "key": "B", "text": "97.00" },
+        { "key": "C", "text": "99.25" }
+      ],
+      "answer": "A",
+      "reasoning": "\\(100 \\times (1 - 91/360 \\times 0.03) = 99.2417\\). B applies the full annual rate; C uses a 90-day period."
+    },
+    {
+      "objective": "FI-08.a",
+      "question": "An FRN pays MRR + 1.00%. Because the issuer's credit quality has worsened, investors now require MRR + 1.50%. On its next reset date the FRN most likely trades:",
+      "options": [
+        { "key": "A", "text": "at par" },
+        { "key": "B", "text": "at a premium" },
+        { "key": "C", "text": "at a discount" }
+      ],
+      "answer": "C",
+      "reasoning": "The discount margin (1.50%) exceeds the quoted margin (1.00%). The coupon is too low for the risk, so the price falls below par."
+    }
+  ],
+  "mistakes": [
+    "Applying a discount rate to the price instead of to the face value.",
+    "Comparing a 360-day money market rate with a 365-day bond yield without converting.",
+    "Forgetting that a higher discount margin than quoted margin means the FRN trades below par.",
+    "Using the full annual rate for a period shorter than a year."
+  ],
+  "review": [
+    "Tomorrow: convert the example's 4.14% bond-equivalent yield back to a discount rate.",
+    "In 3 days: do the CFA-style questions for FI-08.",
+    "In a week: list which instruments use a discount basis and which an add-on basis."
+  ]
+}

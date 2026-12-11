@@ -1,0 +1,88 @@
+{
+  "module": "ALT-02",
+  "overview": [
+    "Measuring performance of alternative investments is harder than for listed shares: prices are often based on models rather than trades, cash flows arrive irregularly, leverage is common and fees are complex.",
+    "Private funds follow a life cycle: capital is drawn, invested, grown and finally distributed. Early on, fees and set-up costs push returns negative before investments mature: the **J-curve**. Because the investor controls neither the timing nor the size of cash flows, private funds report the **IRR** and the **multiple of invested capital (MOIC)**, the total value returned per unit invested.",
+    "Many funds borrow to invest. The **leveraged return** on the investor's own capital rises when the assets earn more than the borrowing cost, and falls faster when they earn less.",
+    "Fees typically combine a **management fee** on assets and an **incentive fee** on profits, sometimes only above a **hurdle rate** and above a **high-water mark** (the previous peak value), so the manager is not paid twice for recovering losses.",
+    "Liquidity terms limit when investors can leave: **lockup periods**, **notice periods**, **redemption fees** and **gates**. Hedge fund databases suffer from **survivorship bias** (failed funds drop out) and **backfill bias** (funds add their good early history when they join), both of which make reported returns look too good."
+  ],
+  "formulas": [
+    {
+      "name": "Multiple of invested capital",
+      "tex": "MOIC = \\frac{\\text{Realised value} + \\text{Unrealised value}}{\\text{Total invested capital}}"
+    },
+    {
+      "name": "Leveraged return",
+      "tex": "r_L = \\frac{r (V_c + V_b) - r_b V_b}{V_c}",
+      "symbols": [
+        { "tex": "r", "meaning": "return on the total assets" },
+        { "tex": "V_c", "meaning": "investor's own capital" },
+        { "tex": "V_b", "meaning": "borrowed capital" },
+        { "tex": "r_b", "meaning": "borrowing rate" }
+      ]
+    },
+    {
+      "name": "Investor return after fees",
+      "tex": "\\text{Net return} = \\frac{\\text{End value} - \\text{Management fee} - \\text{Incentive fee} - \\text{Start value}}{\\text{Start value}}",
+      "note": "Check whether the incentive fee is calculated on gains before or after the management fee, and whether a hurdle or high-water mark applies."
+    }
+  ],
+  "example": {
+    "title": "Fees on a 2-and-20 hedge fund",
+    "problem": "A fund grows from 100 million to 120 million in a year. The management fee is 2% of year-end assets. The incentive fee is 20% of the gain net of the management fee, with no hurdle, and this is the fund's highest value so far. What is the investor's net return?",
+    "steps": [
+      { "text": "Management fee:", "tex": "2\\% \\times 120 = 2.4" },
+      { "text": "Gain net of the management fee is \\(120 - 100 - 2.4 = 17.6\\).", "tex": "\\text{Incentive fee} = 20\\% \\times 17.6 = 3.52" },
+      { "text": "Total fees are 5.92 million.", "tex": "\\text{Net return} = \\frac{120 - 5.92 - 100}{100} = 14.08\\%" },
+      { "text": "The gross return was 20%, so fees cost the investor almost 6 percentage points." }
+    ],
+    "answer": "The investor's net return is 14.08%."
+  },
+  "checks": [
+    {
+      "objective": "ALT-02.b",
+      "question": "An investor committed and paid in 50 million to a private equity fund. It has received distributions of 30 million, and the remaining holdings are valued at 60 million. The MOIC is closest to:",
+      "options": [
+        { "key": "A", "text": "0.6×" },
+        { "key": "B", "text": "1.2×" },
+        { "key": "C", "text": "1.8×" }
+      ],
+      "answer": "C",
+      "reasoning": "\\((30 + 60) / 50 = 1.8\\times\\). A counts only distributions; B counts only the remaining value."
+    },
+    {
+      "objective": "ALT-02.c",
+      "question": "A fund invests 100 of its own capital plus 50 borrowed at 5%. The assets return 10%. The return on the fund's own capital is closest to:",
+      "options": [
+        { "key": "A", "text": "10.0%" },
+        { "key": "B", "text": "12.5%" },
+        { "key": "C", "text": "15.0%" }
+      ],
+      "answer": "B",
+      "reasoning": "The assets earn \\(150 \\times 10\\% = 15\\), interest costs \\(50 \\times 5\\% = 2.5\\), leaving \\(12.5\\) on 100 of capital. C forgets the interest cost."
+    },
+    {
+      "objective": "ALT-02.e",
+      "question": "A hedge fund lets investors redeem quarterly, but if more than 10% of assets are requested in one quarter, it may limit withdrawals. This restriction is a:",
+      "options": [
+        { "key": "A", "text": "lockup period" },
+        { "key": "B", "text": "gate" },
+        { "key": "C", "text": "high-water mark" }
+      ],
+      "answer": "B",
+      "reasoning": "A gate caps redemptions in a period. A lockup stops redemptions entirely for an initial period; a high-water mark is a fee rule, not a liquidity term."
+    }
+  ],
+  "mistakes": [
+    "Forgetting the management fee before calculating the incentive fee (or the other way round), when the question specifies the order.",
+    "Paying an incentive fee on gains that only recover past losses below the high-water mark.",
+    "Ignoring the borrowing cost in a leveraged return.",
+    "Taking database averages at face value despite survivorship and backfill bias."
+  ],
+  "review": [
+    "Tomorrow: rework the fee example with an 8% hard hurdle.",
+    "In 3 days: do the CFA-style questions for ALT-02.",
+    "In a week: draw a J-curve and explain why early returns are negative."
+  ]
+}

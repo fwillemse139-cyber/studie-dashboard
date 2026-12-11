@@ -1,0 +1,85 @@
+{
+  "module": "CI-04",
+  "overview": [
+    "Working capital is the money tied up in running the business day to day: inventory waiting to be sold and receivables waiting to be collected, minus what the company owes suppliers. The less cash is tied up, the less financing the company needs.",
+    "The **cash conversion cycle** measures how many days cash is tied up: days of inventory on hand plus days sales outstanding, minus days payables outstanding. A shorter cycle frees cash; a negative cycle means suppliers effectively finance the business.",
+    "**Primary sources of liquidity** are cash on hand, cash from operations and short-term funding such as credit lines. **Secondary sources** (selling assets, renegotiating debt, filing for bankruptcy protection) are a sign of stress and can change the company's operations. **Drags** slow cash coming in (slow-paying customers, obsolete inventory); **pulls** speed cash going out (paying suppliers earlier, reduced credit lines).",
+    "Liquidity ratios compare short-term assets with short-term liabilities. The **quick ratio** leaves out inventory, which may be hard to sell quickly; the **cash ratio** is stricter still.",
+    "A **conservative** working capital approach holds plenty of current assets financed long term: safe but costly. An **aggressive** approach keeps current assets low and relies on short-term funding: cheaper, but riskier if funding dries up."
+  ],
+  "formulas": [
+    {
+      "name": "Cash conversion cycle",
+      "tex": "CCC = DOH + DSO - DPO",
+      "symbols": [
+        { "tex": "DOH", "meaning": "days of inventory on hand = inventory ÷ (COGS / 365)" },
+        { "tex": "DSO", "meaning": "days sales outstanding = receivables ÷ (revenue / 365)" },
+        { "tex": "DPO", "meaning": "days payables outstanding = payables ÷ (purchases / 365)" }
+      ]
+    },
+    {
+      "name": "Liquidity ratios",
+      "tex": "\\text{Current} = \\frac{CA}{CL} \\qquad \\text{Quick} = \\frac{\\text{Cash} + \\text{ST inv.} + \\text{Receivables}}{CL} \\qquad \\text{Cash} = \\frac{\\text{Cash} + \\text{ST inv.}}{CL}",
+      "symbols": [
+        { "tex": "CA", "meaning": "current assets" },
+        { "tex": "CL", "meaning": "current liabilities" }
+      ]
+    }
+  ],
+  "example": {
+    "title": "Cash conversion cycle from the statements",
+    "problem": "A company has annual revenue of 3,650 and cost of goods sold of 2,190 (use COGS as a proxy for purchases). Receivables are 400, inventory 300 and payables 180. Calculate the cash conversion cycle.",
+    "steps": [
+      { "text": "Daily revenue is 10 and daily COGS is 6.", "tex": "DSO = \\frac{400}{10} = 40 \\qquad DOH = \\frac{300}{6} = 50 \\qquad DPO = \\frac{180}{6} = 30" },
+      { "text": "Combine them:", "tex": "CCC = 50 + 40 - 30 = 60 \\text{ days}" },
+      { "text": "Cash is tied up for 60 days between paying suppliers and collecting from customers. Collecting 10 days faster would cut that to 50 days." }
+    ],
+    "answer": "The cash conversion cycle is 60 days."
+  },
+  "checks": [
+    {
+      "objective": "CI-04.e",
+      "question": "A company has cash of 80, short-term investments of 20, receivables of 150 and inventory of 250. Current liabilities are 250. Its quick ratio is closest to:",
+      "options": [
+        { "key": "A", "text": "2.0" },
+        { "key": "B", "text": "1.0" },
+        { "key": "C", "text": "0.4" }
+      ],
+      "answer": "B",
+      "reasoning": "\\((80 + 20 + 150) / 250 = 1.0\\). A is the current ratio (includes inventory); C is the cash ratio (excludes receivables)."
+    },
+    {
+      "objective": "CI-04.a",
+      "question": "Holding everything else constant, which change shortens the cash conversion cycle?",
+      "options": [
+        { "key": "A", "text": "Paying suppliers faster" },
+        { "key": "B", "text": "Giving customers longer payment terms" },
+        { "key": "C", "text": "Selling inventory faster" }
+      ],
+      "answer": "C",
+      "reasoning": "Selling inventory faster lowers DOH. Paying suppliers faster lowers DPO, which lengthens the cycle; longer customer terms raise DSO."
+    },
+    {
+      "objective": "CI-04.f",
+      "question": "Compared with a conservative approach, an aggressive working capital approach most likely offers:",
+      "options": [
+        { "key": "A", "text": "lower financing costs but higher liquidity risk." },
+        { "key": "B", "text": "higher financing costs and lower liquidity risk." },
+        { "key": "C", "text": "lower financing costs and lower liquidity risk." }
+      ],
+      "answer": "A",
+      "reasoning": "Keeping fewer current assets and funding them short term is cheaper, but the company depends on rolling over short-term funding, so liquidity risk rises."
+    }
+  ],
+  "mistakes": [
+    "Adding DPO instead of subtracting it in the cash conversion cycle.",
+    "Including inventory in the quick ratio.",
+    "Using revenue instead of COGS (or purchases) for DOH and DPO.",
+    "Treating secondary sources of liquidity as normal funding. Using them signals financial stress."
+  ],
+  "review": [
+    "Tomorrow: rework the example with payables of 240 and see what happens to the cycle.",
+    "In 3 days: do the CFA-style questions for CI-04.",
+    "In a week: list two drags and two pulls on liquidity from memory."
+  ]
+}
