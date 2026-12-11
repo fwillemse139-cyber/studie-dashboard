@@ -1,0 +1,87 @@
+{
+  "module": "DER-06",
+  "overview": [
+    "A futures contract is a standardised, exchange-traded forward. Its price at inception follows the same cost-of-carry logic as a forward: spot price grown at the risk-free rate, adjusted for income and costs of holding the underlying.",
+    "The key difference is **daily settlement (mark-to-market)**. Gains and losses are paid in cash every day through margin accounts. If futures prices tend to rise when interest rates rise, the long can reinvest daily gains at higher rates, so the futures price is slightly **above** the forward price. If the correlation is negative, futures trade below forwards. When rates are constant, the two prices are equal.",
+    "**Interest rate futures** are quoted as **100 minus the annualised rate**. When rates rise, the futures price falls, so a long futures position loses and a short gains. An **FRA** works the other way round: the long side (the fixed-rate payer, a borrower locking in a rate) gains when rates rise.",
+    "The **basis point value (BPV)** shows how much a contract's value changes for a one-basis-point move in the rate. For short-term interest rate futures it is fixed by the notional and the period.",
+    "The **convexity bias** is the gap between futures-implied and forward rates caused by daily settlement; it grows with maturity and rate volatility."
+  ],
+  "formulas": [
+    {
+      "name": "Futures price at inception",
+      "tex": "f_0(T) = \\left[ S_0 - PV_0(I) + PV_0(C) \\right] (1 + r)^T",
+      "symbols": [
+        { "tex": "S_0", "meaning": "spot price" },
+        { "tex": "PV_0(I), PV_0(C)", "meaning": "present values of income and costs of holding the underlying" }
+      ]
+    },
+    {
+      "name": "Interest rate futures quote",
+      "tex": "f_{A,B-A} = 100 - (100 \\times MRR_{A,B-A})",
+      "symbols": [
+        { "tex": "MRR_{A,B-A}", "meaning": "market reference rate for the future period, as a decimal" }
+      ]
+    },
+    {
+      "name": "Basis point value",
+      "tex": "BPV = \\text{Notional} \\times 0.0001 \\times \\frac{\\text{Days}}{360}"
+    }
+  ],
+  "example": {
+    "title": "Reading an interest rate futures quote",
+    "problem": "A 3-month interest rate futures contract on a notional of 1,000,000 is quoted at 96.50. (1) What rate does it imply? (2) What is its basis point value? (3) A trader is long 10 contracts and the quote rises to 96.60. What is the gain?",
+    "steps": [
+      { "text": "Implied rate:", "tex": "100 - 96.50 = 3.50\\%" },
+      { "text": "Basis point value for a 90-day period:", "tex": "1{,}000{,}000 \\times 0.0001 \\times \\frac{90}{360} = 25" },
+      { "text": "The quote rose 10 basis points (the implied rate fell to 3.40%), so the long gains:", "tex": "10 \\text{ bp} \\times 25 \\times 10 \\text{ contracts} = 2{,}500" }
+    ],
+    "answer": "Implied rate 3.50%; BPV 25 per contract; gain 2,500."
+  },
+  "checks": [
+    {
+      "objective": "DER-06.a",
+      "question": "A share index trades at 200 and pays no dividends. The risk-free rate is 2% a year. The 3-month futures price is closest to:",
+      "options": [
+        { "key": "A", "text": "204.00" },
+        { "key": "B", "text": "201.00" },
+        { "key": "C", "text": "200.99" }
+      ],
+      "answer": "C",
+      "reasoning": "\\(200 \\times 1.02^{0.25} = 200.99\\). A uses a full year; B uses simple interest of 0.5%."
+    },
+    {
+      "objective": "DER-06.b",
+      "question": "A company expects to borrow in three months and fears rising rates. Which position hedges that risk?",
+      "options": [
+        { "key": "A", "text": "Long interest rate futures" },
+        { "key": "B", "text": "Short interest rate futures" },
+        { "key": "C", "text": "Short an FRA (receive fixed)" }
+      ],
+      "answer": "B",
+      "reasoning": "If rates rise, futures prices (100 minus the rate) fall, so a short futures position gains and offsets the higher borrowing cost. The equivalent FRA hedge is long (pay fixed), not short."
+    },
+    {
+      "objective": "DER-06.d",
+      "question": "If futures prices are positively correlated with interest rates, the futures price is most likely:",
+      "options": [
+        { "key": "A", "text": "higher than the forward price." },
+        { "key": "B", "text": "lower than the forward price." },
+        { "key": "C", "text": "equal to the forward price." }
+      ],
+      "answer": "A",
+      "reasoning": "Daily gains on the long futures arrive when rates are high and can be reinvested at those rates; losses arrive when rates are low and can be financed cheaply. Longs value this, so the futures price is higher."
+    }
+  ],
+  "mistakes": [
+    "Thinking a long interest rate futures position gains when rates rise. Its price is 100 minus the rate.",
+    "Assuming the long side of an FRA behaves like a long futures position. They react oppositely to rates.",
+    "Using a 365-day year in the BPV of money market futures, which use 360.",
+    "Assuming futures and forward prices are always equal."
+  ],
+  "review": [
+    "Tomorrow: work out the loss if the quote in the example falls to 96.30.",
+    "In 3 days: do the CFA-style questions for DER-06.",
+    "In a week: make a two-by-two table of which position (futures and FRA, long and short) gains when rates rise."
+  ]
+}

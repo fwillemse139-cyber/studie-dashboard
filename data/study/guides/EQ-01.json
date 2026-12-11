@@ -1,0 +1,85 @@
+{
+  "module": "EQ-01",
+  "overview": [
+    "The financial system lets people save, borrow, raise equity, manage risk, exchange assets and use information. It works well when prices reflect information (**informational efficiency**), trading is cheap (**operational efficiency**) and capital flows to its most productive uses (**allocational efficiency**).",
+    "Markets are classified in several ways: **primary** (new issues) versus **secondary** (trading existing securities); **money** (up to one year) versus **capital** markets; **spot** versus **forward** delivery. **Intermediaries** such as brokers, dealers, exchanges and clearing houses connect buyers and sellers.",
+    "A **long** position gains when prices rise; a **short** position (selling borrowed shares) gains when they fall. Buying **on margin** means borrowing part of the purchase price from a broker. The **initial margin** is the share you finance yourself; if your equity falls below the **maintenance margin**, you get a **margin call**.",
+    "Orders have **execution** instructions (market order: trade now at the best price; limit order: trade only at the limit or better), **validity** instructions (day order, good-till-cancelled, stop order) and **clearing** instructions.",
+    "Markets can be **quote-driven** (dealers post prices), **order-driven** (orders are matched by rules) or **brokered** (brokers find counterparties for unusual trades)."
+  ],
+  "formulas": [
+    {
+      "name": "Leverage ratio",
+      "tex": "\\text{Leverage ratio} = \\frac{1}{\\text{Initial margin}}"
+    },
+    {
+      "name": "Margin call price",
+      "tex": "P = P_0 \\times \\frac{1 - \\text{Initial margin}}{1 - \\text{Maintenance margin}}",
+      "symbols": [
+        { "tex": "P_0", "meaning": "purchase price" },
+        { "tex": "P", "meaning": "price below which a margin call is triggered" }
+      ]
+    },
+    {
+      "name": "Return on a margin purchase",
+      "tex": "\\text{Return} = \\frac{\\text{Change in position value} + \\text{Dividends} - \\text{Interest} - \\text{Commissions}}{\\text{Own equity invested}}"
+    }
+  ],
+  "example": {
+    "title": "Buying on margin",
+    "problem": "An investor buys 100 shares at 50 with an initial margin of 40% and a maintenance margin of 25%. Ignore interest, dividends and commissions. (1) What is the leverage ratio? (2) At what price is a margin call triggered? (3) What is the return if the price rises to 55?",
+    "steps": [
+      { "text": "Position 5,000: own equity \\(40\\% \\times 5{,}000 = 2{,}000\\), loan 3,000. Leverage ratio:", "tex": "\\frac{1}{0.40} = 2.5" },
+      { "text": "Margin call price:", "tex": "50 \\times \\frac{1 - 0.40}{1 - 0.25} = 50 \\times \\frac{0.60}{0.75} = 40" },
+      { "text": "At 55 the position gains \\(100 \\times 5 = 500\\) on 2,000 of equity:", "tex": "\\frac{500}{2{,}000} = 25\\%" },
+      { "text": "The share rose 10%; leverage of 2.5 turned that into 25%. A fall to 45 would give −25%." }
+    ],
+    "answer": "Leverage 2.5×; margin call below 40; return of 25% at 55."
+  },
+  "checks": [
+    {
+      "objective": "EQ-01.d",
+      "question": "Shares are bought at 80 with an initial margin of 50% and a maintenance margin of 30%. The price below which a margin call occurs is closest to:",
+      "options": [
+        { "key": "A", "text": "57.14" },
+        { "key": "B", "text": "56.00" },
+        { "key": "C", "text": "40.00" }
+      ],
+      "answer": "A",
+      "reasoning": "\\(80 \\times (1 - 0.5)/(1 - 0.3) = 80 \\times 0.5/0.7 = 57.14\\). B is \\(80 \\times 0.7\\); C is simply half the price."
+    },
+    {
+      "objective": "EQ-01.e",
+      "question": "An investor wants to buy a share but pay no more than 20. The share now trades at 21. The appropriate order is a:",
+      "options": [
+        { "key": "A", "text": "market order" },
+        { "key": "B", "text": "limit buy order at 20" },
+        { "key": "C", "text": "stop-sell order at 20" }
+      ],
+      "answer": "B",
+      "reasoning": "A limit buy order executes only at the limit price or lower. A market order would fill at about 21 now; a stop-sell is used to limit losses on a long position."
+    },
+    {
+      "objective": "EQ-01.g",
+      "question": "In a market where dealers continuously post bid and ask prices and trade from their own inventory, the market structure is best described as:",
+      "options": [
+        { "key": "A", "text": "order-driven" },
+        { "key": "B", "text": "brokered" },
+        { "key": "C", "text": "quote-driven" }
+      ],
+      "answer": "C",
+      "reasoning": "In a quote-driven (dealer) market, investors trade with dealers at the prices they quote. Order-driven markets match orders by rules; brokered markets rely on brokers to find counterparties."
+    }
+  ],
+  "mistakes": [
+    "Dividing the gain by the total position instead of by the investor's own equity.",
+    "Using the maintenance margin in the numerator of the margin call formula.",
+    "Confusing a limit order (price condition) with a stop order (trigger condition).",
+    "Forgetting that leverage magnifies losses as much as gains."
+  ],
+  "review": [
+    "Tomorrow: redo the example with an initial margin of 60%.",
+    "In 3 days: do the CFA-style questions for EQ-01.",
+    "In a week: list one example each of execution, validity and clearing instructions."
+  ]
+}

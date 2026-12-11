@@ -1,0 +1,85 @@
+{
+  "module": "FSA-08",
+  "overview": [
+    "A **lease** gives the right to use an identified asset for a period in exchange for payments. Leasing can be cheaper and more flexible than buying, and needs less upfront cash.",
+    "Under **IFRS**, a lessee puts almost every lease on its balance sheet: a **right-of-use (ROU) asset** and a **lease liability** equal to the present value of the payments. Only short-term (12 months or less) and low-value leases are exempt. On the income statement the lessee shows **depreciation** of the ROU asset plus **interest** on the liability, so expenses are higher early in the lease.",
+    "Under **US GAAP**, the lessee also recognises the asset and liability, but classifies the lease. A **finance lease** is accounted for like IFRS. An **operating lease** shows a single, straight-line **lease cost**. A lease is a finance lease if it meets any of five criteria: ownership transfers, a purchase option is reasonably certain to be exercised, the term covers the major part of the asset's life, the present value of payments is substantially all of its fair value, or the asset is so specialised that only the lessee can use it.",
+    "In a **defined contribution** pension plan the company pays agreed contributions and the employee bears the investment risk. In a **defined benefit** plan the company promises a future benefit and bears the risk, which can create a pension liability.",
+    "**Share-based compensation** is measured at the **grant-date fair value** and expensed over the **vesting period**, even though no cash is paid."
+  ],
+  "formulas": [
+    {
+      "name": "Initial lease liability",
+      "tex": "\\text{Lease liability}_0 = \\sum_{t=1}^{n} \\frac{\\text{Payment}_t}{(1 + r)^t}",
+      "symbols": [
+        { "tex": "r", "meaning": "rate implicit in the lease, or the lessee's incremental borrowing rate" }
+      ],
+      "note": "The ROU asset starts at the same amount, plus any initial direct costs."
+    },
+    {
+      "name": "Lessee expense under IFRS (and US GAAP finance leases)",
+      "tex": "\\text{Expense}_t = \\text{Depreciation of ROU asset} + r \\times \\text{Lease liability}_{t-1}"
+    },
+    {
+      "name": "Share-based compensation expense",
+      "tex": "\\text{Annual expense} = \\frac{\\text{Grant-date fair value}}{\\text{Vesting period (years)}}"
+    }
+  ],
+  "example": {
+    "title": "A three-year lease under IFRS",
+    "problem": "A company leases a machine for 3 years, paying 10,000 at the end of each year. The discount rate is 5%. Calculate the initial lease liability and the first-year expense under IFRS, and compare with an operating lease under US GAAP.",
+    "steps": [
+      { "text": "Present value of the payments:", "tex": "10{,}000 \\times \\frac{1 - 1.05^{-3}}{0.05} = 27{,}232" },
+      { "text": "Year-1 interest:", "tex": "5\\% \\times 27{,}232 = 1{,}362" },
+      { "text": "Year-1 straight-line depreciation of the ROU asset:", "tex": "27{,}232 / 3 = 9{,}077" },
+      { "text": "Total IFRS expense in year 1 is \\(1{,}362 + 9{,}077 = 10{,}439\\). Under US GAAP as an operating lease, the single lease cost is 10,000 every year." }
+    ],
+    "answer": "Lease liability 27,232; year-1 expense 10,439 under IFRS versus 10,000 for a US GAAP operating lease."
+  },
+  "checks": [
+    {
+      "objective": "FSA-08.e",
+      "question": "Options with a grant-date fair value of 300,000 vest after three years. The annual compensation expense is closest to:",
+      "options": [
+        { "key": "A", "text": "300,000 in year 1" },
+        { "key": "B", "text": "100,000" },
+        { "key": "C", "text": "0 until the options are exercised" }
+      ],
+      "answer": "B",
+      "reasoning": "The grant-date fair value is spread over the vesting period: \\(300{,}000 / 3 = 100{,}000\\) a year. The expense is recognised even though no cash changes hands."
+    },
+    {
+      "objective": "FSA-08.d",
+      "question": "In which type of pension plan does the employer bear the investment risk?",
+      "options": [
+        { "key": "A", "text": "Defined benefit plan" },
+        { "key": "B", "text": "Defined contribution plan" },
+        { "key": "C", "text": "Both equally" }
+      ],
+      "answer": "A",
+      "reasoning": "In a defined benefit plan the employer promises a benefit and must make up any shortfall. In a defined contribution plan the employee's pension depends on how the contributions perform."
+    },
+    {
+      "objective": "FSA-08.b",
+      "question": "Under US GAAP, a lease that transfers ownership of the asset to the lessee at the end of the term is classified as:",
+      "options": [
+        { "key": "A", "text": "an operating lease" },
+        { "key": "B", "text": "a short-term lease" },
+        { "key": "C", "text": "a finance lease" }
+      ],
+      "answer": "C",
+      "reasoning": "Meeting any one of the five criteria, such as transfer of ownership, makes it a finance lease."
+    }
+  ],
+  "mistakes": [
+    "Thinking operating leases stay off the balance sheet. Under current rules the lessee recognises them too.",
+    "Forgetting that IFRS lease expense is front-loaded because interest is highest early on.",
+    "Expensing share-based compensation at exercise instead of over the vesting period.",
+    "Mixing up who bears investment risk in defined benefit and defined contribution plans."
+  ],
+  "review": [
+    "Tomorrow: calculate the year-2 interest and liability in the lease example.",
+    "In 3 days: do the CFA-style questions for FSA-08.",
+    "In a week: list the five finance lease criteria from memory."
+  ]
+}

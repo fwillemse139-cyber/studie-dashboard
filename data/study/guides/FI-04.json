@@ -1,0 +1,76 @@
+{
+  "module": "FI-04",
+  "overview": [
+    "Companies need short-term funding to bridge the gap between paying suppliers and collecting from customers. Banks offer **lines of credit**: an **uncommitted** line can be withdrawn at any time, a **committed** line is guaranteed for a period (for a fee), and a **revolving** line can be drawn, repaid and redrawn. Secured loans and **factoring** (selling receivables) use assets as backing.",
+    "Large, creditworthy companies issue **commercial paper**: short-term, unsecured debt. Because most CP is repaid by issuing new CP, it carries **rollover risk**: if markets freeze, the issuer must find cash elsewhere. Backup lines of credit reduce that risk.",
+    "Banks fund themselves with deposits, the **interbank market** and central bank funds.",
+    "A **repurchase agreement (repo)** is a collateralised loan: one party sells securities and agrees to buy them back later at a slightly higher price. The difference is the interest. The lender protects itself with a **haircut**: it lends less than the collateral's market value. **Variation margin** is added if the collateral's value falls during the repo.",
+    "Repo rates are lower for high-quality, liquid collateral, shorter terms and when the collateral is scarce or in demand. In a **triparty** repo, a third party (usually a custodian bank) handles the collateral; a **bilateral** repo is settled directly between the two parties."
+  ],
+  "formulas": [
+    {
+      "name": "Repurchase price",
+      "tex": "\\text{Repurchase price} = \\text{Purchase price} \\times \\left(1 + \\text{Repo rate} \\times \\frac{\\text{Days}}{360}\\right)"
+    },
+    {
+      "name": "Initial margin and haircut",
+      "tex": "\\text{Initial margin} = \\frac{\\text{Collateral value}}{\\text{Purchase price}} \\qquad \\text{Haircut} = \\frac{\\text{Collateral value} - \\text{Purchase price}}{\\text{Collateral value}}"
+    }
+  ],
+  "example": {
+    "title": "A 30-day repo",
+    "problem": "A dealer repos bonds with a market value of 10,000,000. The lender applies a 2% haircut. The repo rate is 3% for 30 days (360-day year). Find the amount lent, the repurchase price and the initial margin.",
+    "steps": [
+      { "text": "Amount lent (the purchase price):", "tex": "10{,}000{,}000 \\times (1 - 0.02) = 9{,}800{,}000" },
+      { "text": "Repurchase price after 30 days:", "tex": "9{,}800{,}000 \\times \\left(1 + 0.03 \\times \\frac{30}{360}\\right) = 9{,}824{,}500" },
+      { "text": "Initial margin:", "tex": "\\frac{10{,}000{,}000}{9{,}800{,}000} = 102.04\\%" }
+    ],
+    "answer": "The dealer borrows 9,800,000, repays 9,824,500, and the initial margin is 102.04%."
+  },
+  "checks": [
+    {
+      "objective": "FI-04.e",
+      "question": "All else equal, a repo lender will most likely ask for a larger haircut when the collateral is:",
+      "options": [
+        { "key": "A", "text": "a short-dated government bond." },
+        { "key": "B", "text": "a thinly traded, lower-rated corporate bond." },
+        { "key": "C", "text": "in high demand in the market." }
+      ],
+      "answer": "B",
+      "reasoning": "Riskier and less liquid collateral could lose value or be hard to sell after a default, so the lender wants a bigger cushion."
+    },
+    {
+      "objective": "FI-04.a",
+      "question": "A company wants bank funding that the bank cannot withdraw for the next two years and is willing to pay a fee for it. It needs a:",
+      "options": [
+        { "key": "A", "text": "committed line of credit" },
+        { "key": "B", "text": "uncommitted line of credit" },
+        { "key": "C", "text": "factoring arrangement" }
+      ],
+      "answer": "A",
+      "reasoning": "A committed line obliges the bank to lend up to the limit during the commitment period, in exchange for a commitment fee. An uncommitted line can be cancelled at any time."
+    },
+    {
+      "objective": "FI-04.b",
+      "question": "The main purpose of a backup line of credit for a commercial paper issuer is to:",
+      "options": [
+        { "key": "A", "text": "lower the interest rate on the commercial paper to zero." },
+        { "key": "B", "text": "reduce rollover risk if new paper cannot be issued." },
+        { "key": "C", "text": "convert the commercial paper into long-term debt." }
+      ],
+      "answer": "B",
+      "reasoning": "If the CP market dries up, the issuer can draw on the backup line to repay maturing paper. That reassures investors and supports the issuer's rating."
+    }
+  ],
+  "mistakes": [
+    "Computing repo interest on the collateral value instead of on the amount lent.",
+    "Using a 365-day year where the market convention is 360.",
+    "Confusing the haircut (a percentage cut from collateral value) with the initial margin (collateral ÷ amount lent).",
+    "Forgetting that commercial paper is usually unsecured and repaid by rolling it over."
+  ],
+  "review": [
+    "Tomorrow: rework the repo example with a 5% haircut and 60 days.",
+    "In 3 days: do the CFA-style questions for FI-04.",
+    "In a week: list four factors that lower the repo rate."
+  ]
+}

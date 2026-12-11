@@ -1,0 +1,80 @@
+{
+  "module": "DER-07",
+  "overview": [
+    "A forward is a single exchange at one future date. A **swap** is a series of exchanges at several dates, so it can be seen as a **portfolio of forwards**, one per settlement date.",
+    "In a plain **interest rate swap**, one side pays a fixed rate and the other pays a floating rate on the same notional amount. The notional is not exchanged; only the **net** payment changes hands on each date.",
+    "The **par swap rate** is the fixed rate that makes the swap worth zero at the start: the present value of the fixed payments equals the present value of the expected floating payments. You can calculate it from the discount factors for each payment date.",
+    "Swap language can be confusing. The **fixed-rate payer** (often called long the swap) receives floating: this is like issuing a fixed-rate bond and buying a floating-rate note. It gains when rates rise. The **fixed-rate receiver** gains when rates fall. A company with floating-rate debt that wants certainty pays fixed in a swap."
+  ],
+  "formulas": [
+    {
+      "name": "Par swap rate",
+      "tex": "s_N = \\frac{1 - DF_N}{\\sum_{i=1}^{N} DF_i}",
+      "symbols": [
+        { "tex": "s_N", "meaning": "fixed swap rate per period for N periods" },
+        { "tex": "DF_i", "meaning": "discount factor for payment date i" }
+      ]
+    },
+    {
+      "name": "Net settlement for the fixed-rate payer",
+      "tex": "\\text{Net payment received} = (\\text{Floating rate} - \\text{Fixed rate}) \\times \\text{Notional} \\times \\text{Period}",
+      "note": "A negative result means the fixed-rate payer pays the difference."
+    }
+  ],
+  "example": {
+    "title": "Pricing a three-year swap",
+    "problem": "Discount factors are 0.97 (1 year), 0.94 (2 years) and 0.91 (3 years). Annual payments. What is the three-year par swap rate?",
+    "steps": [
+      { "text": "Sum of the discount factors:", "tex": "0.97 + 0.94 + 0.91 = 2.82" },
+      { "text": "Apply the formula:", "tex": "s_3 = \\frac{1 - 0.91}{2.82} = \\frac{0.09}{2.82} = 3.19\\%" },
+      { "text": "At 3.19%, the fixed leg and the floating leg have the same present value, so neither party pays anything to enter the swap." }
+    ],
+    "answer": "The three-year par swap rate is about 3.19%."
+  },
+  "checks": [
+    {
+      "objective": "DER-07.c",
+      "question": "On a notional of 10 million, the fixed rate is 3.0% and this year's floating rate is 3.5%, with annual net settlement. The fixed-rate payer will:",
+      "options": [
+        { "key": "A", "text": "pay 50,000" },
+        { "key": "B", "text": "receive 50,000" },
+        { "key": "C", "text": "receive 350,000" }
+      ],
+      "answer": "B",
+      "reasoning": "The fixed-rate payer receives floating: \\((3.5\\% - 3.0\\%) \\times 10{,}000{,}000 = 50{,}000\\). Only the net amount is exchanged, so C (the full floating payment) is wrong."
+    },
+    {
+      "objective": "DER-07.c",
+      "question": "A company has floating-rate debt and wants to fix its interest cost. In an interest rate swap it should:",
+      "options": [
+        { "key": "A", "text": "pay fixed and receive floating." },
+        { "key": "B", "text": "receive fixed and pay floating." },
+        { "key": "C", "text": "exchange the notional amounts." }
+      ],
+      "answer": "A",
+      "reasoning": "The floating receipts from the swap offset the floating payments on its debt, leaving a net fixed payment. Notional amounts are not exchanged in an interest rate swap."
+    },
+    {
+      "objective": "DER-07.a",
+      "question": "An interest rate swap is best described as:",
+      "options": [
+        { "key": "A", "text": "a single forward contract on an interest rate." },
+        { "key": "B", "text": "a series of forward contracts, one per settlement date." },
+        { "key": "C", "text": "an option to borrow at a fixed rate." }
+      ],
+      "answer": "B",
+      "reasoning": "Each settlement is like a separate forward on the floating rate. Unlike an option, both sides are committed."
+    }
+  ],
+  "mistakes": [
+    "Thinking the notional is exchanged in an interest rate swap.",
+    "Getting the direction wrong: the fixed-rate payer gains when rates rise.",
+    "Using only the last discount factor in the denominator of the swap rate formula.",
+    "Calling a swap an option. Both sides have obligations."
+  ],
+  "review": [
+    "Tomorrow: recompute the swap rate with a 3-year discount factor of 0.90.",
+    "In 3 days: do the CFA-style questions for DER-07.",
+    "In a week: explain to yourself why a pay-fixed swap is like issuing a fixed bond and buying a floating note."
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "module": "FI-02",
+  "overview": [
+    "Bonds differ in when they repay principal. A **bullet** bond repays everything at maturity. A **fully amortising** loan repays a bit of principal with every payment, so the balance reaches zero at maturity. A **partially amortising** loan repays some principal along the way and leaves a final **balloon** payment.",
+    "A **sinking fund** requires the issuer to retire part of the issue each year, which reduces credit risk but means investors may get money back early. In a **waterfall** structure, cash flows are paid to tranches in order of seniority.",
+    "Coupons need not be fixed. **Floating-rate notes** reset to a reference rate plus a margin. **Step-up** coupons rise over time; **payment-in-kind** bonds pay interest with more bonds; **index-linked** bonds adjust for inflation; **green bonds** fund environmental projects.",
+    "Embedded options change the value. A **callable** bond lets the issuer repay early, which hurts investors when rates fall, so it offers a higher yield. A **putable** bond lets the investor sell it back, so it offers a lower yield. A **convertible** bond can be exchanged for shares at a set **conversion price**.",
+    "By market, **domestic** bonds are issued at home in the local currency, **foreign** bonds by a foreign issuer in another country's market and currency, and **Eurobonds** outside any one country's jurisdiction."
+  ],
+  "formulas": [
+    {
+      "name": "Payment on a fully amortising loan",
+      "tex": "A = \\frac{r \\times \\text{Principal}}{1 - (1 + r)^{-N}}",
+      "symbols": [
+        { "tex": "r", "meaning": "interest rate per period" },
+        { "tex": "N", "meaning": "number of payments" }
+      ]
+    },
+    {
+      "name": "Conversion ratio and conversion value",
+      "tex": "\\text{Conversion ratio} = \\frac{\\text{Par value}}{\\text{Conversion price}} \\qquad \\text{Conversion value} = \\text{Conversion ratio} \\times \\text{Share price}"
+    }
+  ],
+  "example": {
+    "title": "An amortising loan and a convertible",
+    "problem": "(1) A 100,000 loan is repaid in 5 equal annual payments at 6%. What is each payment? (2) A convertible bond with a par value of 1,000 has a conversion price of 40. The share trades at 45. What are the conversion ratio and conversion value?",
+    "steps": [
+      { "text": "Payment on the loan:", "tex": "A = \\frac{0.06 \\times 100{,}000}{1 - 1.06^{-5}} = 23{,}739.64" },
+      { "text": "In year 1, interest is \\(6{,}000\\), so \\(17{,}739.64\\) of the payment repays principal. That share grows each year as the balance shrinks." },
+      { "text": "Conversion ratio:", "tex": "\\frac{1{,}000}{40} = 25 \\text{ shares}" },
+      { "text": "Conversion value:", "tex": "25 \\times 45 = 1{,}125" }
+    ],
+    "answer": "Annual payment 23,739.64; conversion ratio 25 shares; conversion value 1,125."
+  },
+  "checks": [
+    {
+      "objective": "FI-02.d",
+      "question": "Compared with an otherwise identical straight bond, a putable bond most likely offers:",
+      "options": [
+        { "key": "A", "text": "a higher yield, because the issuer holds the option." },
+        { "key": "B", "text": "a lower yield, because the investor holds the option." },
+        { "key": "C", "text": "the same yield." }
+      ],
+      "answer": "B",
+      "reasoning": "The put protects the investor, who can sell the bond back if rates rise or credit worsens. Investors pay for that protection by accepting a lower yield."
+    },
+    {
+      "objective": "FI-02.a",
+      "question": "A loan that repays part of its principal over its life and the remainder in one large final payment is:",
+      "options": [
+        { "key": "A", "text": "a bullet loan" },
+        { "key": "B", "text": "a fully amortising loan" },
+        { "key": "C", "text": "a partially amortising loan with a balloon payment" }
+      ],
+      "answer": "C",
+      "reasoning": "Partial amortisation leaves a balloon at maturity. A bullet repays nothing until maturity; a fully amortising loan has no balloon."
+    },
+    {
+      "objective": "FI-02.e",
+      "question": "A Dutch company issues bonds denominated in US dollars in the US market, under US rules. These bonds are best described as:",
+      "options": [
+        { "key": "A", "text": "foreign bonds" },
+        { "key": "B", "text": "Eurobonds" },
+        { "key": "C", "text": "domestic bonds" }
+      ],
+      "answer": "A",
+      "reasoning": "A foreign issuer in another country's national market and currency issues foreign bonds. Eurobonds are issued outside the jurisdiction of any single country."
+    }
+  ],
+  "mistakes": [
+    "Thinking a callable bond yields less than a straight bond. The issuer's option makes it yield more.",
+    "Dividing the share price by par instead of par by the conversion price for the conversion ratio.",
+    "Confusing a sinking fund (early partial retirement) with a balloon payment (large final repayment).",
+    "Mixing up foreign bonds and Eurobonds."
+  ],
+  "review": [
+    "Tomorrow: build the full amortisation table for the loan example.",
+    "In 3 days: do the CFA-style questions for FI-02.",
+    "In a week: list who benefits from each option: call, put, conversion."
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "module": "FSA-04",
+  "overview": [
+    "The four financial statements tell one connected story. Net income from the income statement flows into retained earnings in the statement of shareholders' equity. Changes in balance sheet accounts explain the gap between net income and cash. The cash flow statement reconciles opening and closing cash on the balance sheet.",
+    "**Accrual accounting** records revenue when it is earned and expenses when they are incurred, regardless of when cash moves. That is why profitable companies can run out of cash, and why the cash flow statement exists.",
+    "Most companies present operating cash flow with the **indirect method**: start from net income, add back non-cash charges (such as depreciation), remove gains and losses on investing activities, and adjust for changes in working capital. The **direct method** instead lists actual cash receipts and payments, such as cash collected from customers and cash paid to suppliers.",
+    "A simple rule for working capital: an **increase in an operating asset** (receivables, inventory) uses cash, so subtract it; an **increase in an operating liability** (payables, accrued expenses) provides cash, so add it.",
+    "IFRS gives more choice in classification than US GAAP. Under IFRS, interest and dividends received may be operating or investing, and interest and dividends paid may be operating or financing. US GAAP puts interest paid and received and dividends received in operating, and dividends paid in financing."
+  ],
+  "formulas": [
+    {
+      "name": "Operating cash flow, indirect method",
+      "tex": "CFO = NI + \\text{Non-cash charges} - \\text{Gains} + \\text{Losses} - \\Delta \\text{Operating assets} + \\Delta \\text{Operating liabilities}"
+    },
+    {
+      "name": "Cash collected from customers (direct method)",
+      "tex": "\\text{Cash collected} = \\text{Revenue} - \\Delta \\text{Accounts receivable}",
+      "note": "Similarly: cash paid to suppliers = COGS + Δ inventory − Δ accounts payable."
+    }
+  ],
+  "example": {
+    "title": "Operating cash flow with the indirect method",
+    "problem": "Net income is 200. Depreciation is 50, and the income statement includes a gain of 10 on selling equipment. During the year receivables rose by 30, inventory fell by 20 and accounts payable rose by 15. Calculate cash flow from operations.",
+    "steps": [
+      { "text": "Start with net income and add back the non-cash depreciation: \\(200 + 50 = 250\\)." },
+      { "text": "Remove the gain: the cash from the sale belongs in investing activities. \\(250 - 10 = 240\\)." },
+      { "text": "Working capital: the rise in receivables uses cash (−30), the fall in inventory releases cash (+20), the rise in payables provides cash (+15).", "tex": "240 - 30 + 20 + 15 = 245" }
+    ],
+    "answer": "Cash flow from operations is 245."
+  },
+  "checks": [
+    {
+      "objective": "FSA-04.c",
+      "question": "Using the indirect method, an increase in accounts receivable during the year is:",
+      "options": [
+        { "key": "A", "text": "added to net income." },
+        { "key": "B", "text": "subtracted from net income." },
+        { "key": "C", "text": "reported in investing activities." }
+      ],
+      "answer": "B",
+      "reasoning": "Revenue was recorded in net income, but part of it has not been collected in cash yet. Subtract the increase to get back to cash."
+    },
+    {
+      "objective": "FSA-04.d",
+      "question": "Revenue is 1,000 and accounts receivable increased by 40 during the year. Cash collected from customers is closest to:",
+      "options": [
+        { "key": "A", "text": "1,040" },
+        { "key": "B", "text": "1,000" },
+        { "key": "C", "text": "960" }
+      ],
+      "answer": "C",
+      "reasoning": "Receivables grew by 40, so 40 of the revenue was not yet collected: \\(1{,}000 - 40 = 960\\). A adds the increase instead of subtracting it."
+    },
+    {
+      "objective": "FSA-04.e",
+      "question": "A company reporting under US GAAP pays interest on its debt and dividends to its shareholders. These are classified as:",
+      "options": [
+        { "key": "A", "text": "interest in operating, dividends in financing." },
+        { "key": "B", "text": "both in financing." },
+        { "key": "C", "text": "interest in financing, dividends in operating." }
+      ],
+      "answer": "A",
+      "reasoning": "US GAAP requires interest paid in operating activities and dividends paid in financing activities. Under IFRS, either could be reported in operating or financing."
+    }
+  ],
+  "mistakes": [
+    "Getting the sign of working capital changes backwards. Asset up = cash down; liability up = cash up.",
+    "Forgetting to remove gains on sale of assets from net income.",
+    "Adding back depreciation in the direct method, where it never appears.",
+    "Assuming IFRS and US GAAP classify interest and dividends the same way."
+  ],
+  "review": [
+    "Tomorrow: redo the example with inventory rising by 20 instead of falling.",
+    "In 3 days: do the CFA-style questions for FSA-04.",
+    "In a week: write the IFRS and US GAAP classification table for interest and dividends from memory."
+  ]
+}
