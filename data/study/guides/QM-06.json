@@ -1,0 +1,91 @@
+{
+  "module": "QM-06",
+  "overview": [
+    "Asset prices cannot fall below zero, and their distribution is skewed to the right: a share can at most lose 100% but can gain far more. The **lognormal distribution** fits this: a variable is lognormal if its natural logarithm is normally distributed. It is bounded below by zero and positively skewed.",
+    "The link is the **continuously compounded return** \\(r = \\ln(1 + R)\\). If continuously compounded returns are normal, prices are lognormal. A big advantage: continuously compounded returns over several periods simply **add up**.",
+    "If returns are **i.i.d.** (independent and identically distributed) across periods, both the expected multi-period return and its variance grow in proportion to the number of periods. The standard deviation therefore grows with the square root of time.",
+    "**Monte Carlo simulation** generates thousands of random scenarios from assumed distributions, values the asset (for example, a contingent claim) in each, and averages the results. It handles complex problems but depends entirely on the assumed model.",
+    "**Bootstrapping** resamples, with replacement, from observed historical data instead of from an assumed distribution. It needs no distributional assumption, but it can only reproduce patterns that are in the sample."
+  ],
+  "formulas": [
+    {
+      "name": "Continuously compounded return",
+      "tex": "r_{0,T} = \\ln\\left(\\frac{P_T}{P_0}\\right) = \\ln(1 + R_{0,T}) = r_{0,1} + r_{1,2} + \\cdots + r_{T-1,T}",
+      "symbols": [
+        { "tex": "R_{0,T}", "meaning": "holding-period return from 0 to T" },
+        { "tex": "r_{t-1,t}", "meaning": "continuously compounded return in period t" }
+      ]
+    },
+    {
+      "name": "Multi-period return under i.i.d.",
+      "tex": "E(r_{0,T}) = T \\mu \\qquad \\sigma^2(r_{0,T}) = T \\sigma^2 \\qquad \\sigma(r_{0,T}) = \\sigma \\sqrt{T}",
+      "symbols": [
+        { "tex": "\\mu, \\sigma", "meaning": "mean and standard deviation of the one-period continuously compounded return" }
+      ]
+    },
+    {
+      "name": "Mean of a lognormal variable",
+      "tex": "E(X) = e^{\\mu + \\sigma^2 / 2}",
+      "symbols": [
+        { "tex": "\\mu, \\sigma^2", "meaning": "mean and variance of the underlying normal distribution of ln X" }
+      ]
+    }
+  ],
+  "example": {
+    "title": "Adding continuously compounded returns",
+    "problem": "A share goes from 100 to 120 in year 1 and then to 108 in year 2. (1) Find the continuously compounded return for each year and for both years together. (2) If monthly continuously compounded returns are i.i.d. with a mean of 0.8% and a standard deviation of 4%, what are the mean and standard deviation for a year?",
+    "steps": [
+      { "text": "Year 1 and year 2:", "tex": "\\ln(1.20) = 18.23\\% \\qquad \\ln(0.90) = -10.54\\%" },
+      { "text": "Their sum equals the two-year return directly:", "tex": "18.23\\% - 10.54\\% = 7.70\\% = \\ln(1.08)" },
+      { "text": "Annual mean under i.i.d.:", "tex": "12 \\times 0.8\\% = 9.6\\%" },
+      { "text": "Annual standard deviation:", "tex": "4\\% \\times \\sqrt{12} = 13.86\\%" }
+    ],
+    "answer": "18.23% and −10.54%, adding to 7.70% over two years; annual mean 9.6% and standard deviation 13.86%."
+  },
+  "checks": [
+    {
+      "objective": "QM-06.b",
+      "question": "A holding-period return of 10% corresponds to a continuously compounded return closest to:",
+      "options": [
+        { "key": "A", "text": "10.52%" },
+        { "key": "B", "text": "9.53%" },
+        { "key": "C", "text": "10.00%" }
+      ],
+      "answer": "B",
+      "reasoning": "\\(\\ln(1.10) = 9.53\\%\\). The continuously compounded return is always smaller than the positive holding-period return it produces. A is \\(e^{0.10} - 1\\), the reverse conversion."
+    },
+    {
+      "objective": "QM-06.a",
+      "question": "Which statement about the lognormal distribution is correct?",
+      "options": [
+        { "key": "A", "text": "It is symmetric around its mean." },
+        { "key": "B", "text": "It is bounded below by zero and skewed to the right." },
+        { "key": "C", "text": "It can take negative values." }
+      ],
+      "answer": "B",
+      "reasoning": "A lognormal variable is \\(e^Y\\) for a normal \\(Y\\), so it is always positive and has a long right tail. That is why it suits asset prices."
+    },
+    {
+      "objective": "QM-06.d",
+      "question": "Compared with Monte Carlo simulation, bootstrapping:",
+      "options": [
+        { "key": "A", "text": "requires an assumed probability distribution." },
+        { "key": "B", "text": "draws random samples with replacement from the observed data." },
+        { "key": "C", "text": "can generate scenarios more extreme than anything in the data." }
+      ],
+      "answer": "B",
+      "reasoning": "The bootstrap resamples the actual sample, so it needs no assumed distribution, but it cannot produce outcomes beyond what was observed. Monte Carlo draws from a specified distribution."
+    }
+  ],
+  "mistakes": [
+    "Adding holding-period returns across periods. Only continuously compounded returns add.",
+    "Scaling the standard deviation by T instead of √T.",
+    "Thinking prices are normally distributed. Returns can be close to normal; prices are lognormal.",
+    "Forgetting the \\(\\sigma^2/2\\) term in the mean of a lognormal variable."
+  ],
+  "review": [
+    "Tomorrow: convert the returns 5%, −5% and 20% to continuous returns.",
+    "In 3 days: do the CFA-style questions for QM-06.",
+    "In a week: list the steps of a Monte Carlo simulation from memory."
+  ]
+}

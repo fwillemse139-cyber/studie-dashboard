@@ -1,0 +1,77 @@
+{
+  "module": "CI-02",
+  "overview": [
+    "**Debt holders** have a fixed claim: interest and principal, with priority in bankruptcy. Their upside is capped, so they mainly care about the company's ability to pay. **Equity holders** have a residual claim: they are paid last but keep everything above what is owed, so they benefit from risk-taking. That difference creates tension: shareholders may prefer riskier strategies than lenders would like.",
+    "**Financial leverage** (using debt) magnifies shareholders' returns: when the business earns more than the cost of debt, return on equity rises; when it earns less, ROE falls faster.",
+    "**Stakeholders** include shareholders, creditors, the board, managers and employees, customers, suppliers and governments. **Shareholder theory** says the company should maximise shareholder value; **stakeholder theory** says it should balance the interests of all stakeholders. **Private debtholders** (banks) usually have more information and influence than dispersed **bondholders**.",
+    "The **board of directors** oversees management. **Independent directors** have no material ties to the company. A **one-tier board** combines executive and non-executive directors; a **two-tier board** (common in Germany and the Netherlands) separates a supervisory board from the management board.",
+    "**ESG** factors are environmental (emissions, resource use), social (labour, safety, community) and governance (board structure, ownership). Analysts focus on **material** factors that can affect value. Climate risk comes as **physical risk** (damage from extreme weather) and **transition risk** (costs of moving to a low-carbon economy, such as carbon taxes)."
+  ],
+  "formulas": [
+    {
+      "name": "Return on equity with leverage (no taxes)",
+      "tex": "ROE = \\frac{EBIT - r_D \\times D}{E}",
+      "symbols": [
+        { "tex": "r_D", "meaning": "interest rate on debt" },
+        { "tex": "D, E", "meaning": "amount of debt and equity" }
+      ]
+    }
+  ],
+  "example": {
+    "title": "How leverage changes shareholder returns",
+    "problem": "A company has assets of 1,000, financed with 600 of debt at 5% and 400 of equity. Ignore taxes. Compare ROE with an all-equity version of the same company when EBIT is 100 and when it is 40.",
+    "steps": [
+      { "text": "Interest is \\(5\\% \\times 600 = 30\\)." },
+      { "text": "EBIT 100, leveraged:", "tex": "ROE = \\frac{100 - 30}{400} = 17.5\\% \\quad \\text{versus} \\quad \\frac{100}{1{,}000} = 10\\% \\text{ unlevered}" },
+      { "text": "EBIT 40, leveraged:", "tex": "ROE = \\frac{40 - 30}{400} = 2.5\\% \\quad \\text{versus} \\quad \\frac{40}{1{,}000} = 4\\% \\text{ unlevered}" },
+      { "text": "When assets earn more than 5%, debt helps shareholders; when they earn less, it hurts. Debt holders receive 30 in both cases." }
+    ],
+    "answer": "Leveraged ROE is 17.5% or 2.5%, against 10% or 4% without debt."
+  },
+  "checks": [
+    {
+      "objective": "CI-02.a",
+      "question": "Compared with equity holders, debt holders of the same company most likely:",
+      "options": [
+        { "key": "A", "text": "have unlimited upside and prefer riskier projects." },
+        { "key": "B", "text": "have a fixed claim and prefer less risky projects." },
+        { "key": "C", "text": "have voting rights to elect the board." }
+      ],
+      "answer": "B",
+      "reasoning": "Debt holders receive at most their interest and principal, so extra risk only increases their chance of loss. Equity holders capture the upside and vote for the board."
+    },
+    {
+      "objective": "CI-02.e",
+      "question": "A board structure with a separate supervisory board overseeing a management board is:",
+      "options": [
+        { "key": "A", "text": "a one-tier board" },
+        { "key": "B", "text": "a two-tier board" },
+        { "key": "C", "text": "a staggered board" }
+      ],
+      "answer": "B",
+      "reasoning": "A two-tier board separates supervision from management. A one-tier board combines them; a staggered board is about elections in rotating groups."
+    },
+    {
+      "objective": "CI-02.f",
+      "question": "A new carbon tax that raises an airline's operating costs is an example of:",
+      "options": [
+        { "key": "A", "text": "physical risk" },
+        { "key": "B", "text": "transition risk" },
+        { "key": "C", "text": "a governance factor" }
+      ],
+      "answer": "B",
+      "reasoning": "Policy changes on the way to a low-carbon economy are transition risks. Physical risks come from climate effects such as floods or heatwaves."
+    }
+  ],
+  "mistakes": [
+    "Thinking leverage always raises ROE. It does only when assets earn more than the cost of debt.",
+    "Confusing shareholder theory with stakeholder theory.",
+    "Classifying climate policy changes as physical risk.",
+    "Assuming all directors are independent."
+  ],
+  "review": [
+    "Tomorrow: rework the example with EBIT of 50.",
+    "In 3 days: do the CFA-style questions for CI-02.",
+    "In a week: list each stakeholder group and what it mainly wants from the company."
+  ]
+}

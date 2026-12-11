@@ -1,0 +1,77 @@
+{
+  "module": "CI-07",
+  "overview": [
+    "A **business model** describes how a company makes money. It answers: who are the **customers** and what **market** does it serve; what does it **offer**; through which **channels** does it reach customers; how does it set **prices**; what is its **value proposition** (why customers choose it); and how does its **value chain** turn inputs into what customers pay for.",
+    "Channels can be **direct** (selling to end customers through its own stores, sales force or website), **traditional** (through wholesalers, distributors and retailers) or **omnichannel** (combining physical and online channels so customers can switch between them).",
+    "Pricing approaches differ. **Price discrimination** charges different customers different prices for the same product, based on what they are willing to pay. **Tiered pricing** offers versions or volume bands at different prices. **Dynamic pricing** changes prices with demand, as with airlines and hotels. **Value-based pricing** sets prices by the value the customer receives rather than by cost. **Auction pricing** lets buyers bid.",
+    "Common variants include **contract manufacturers** (making products for other brands), **value-added resellers** (adding services or integration to products they resell), **licensing** (letting others use intellectual property for a fee) and **franchising** (letting others run the business under the brand, for fees and royalties). Network effects, recurring revenue and low marginal costs make some models especially attractive."
+  ],
+  "formulas": [
+    {
+      "name": "Contribution per unit and break-even volume",
+      "tex": "\\text{Contribution per unit} = P - VC \\qquad Q_{BE} = \\frac{\\text{Fixed costs}}{P - VC}",
+      "symbols": [
+        { "tex": "P", "meaning": "price per unit" },
+        { "tex": "VC", "meaning": "variable cost per unit" }
+      ],
+      "note": "Useful for comparing pricing choices within a business model."
+    }
+  ],
+  "example": {
+    "title": "Tiered pricing for a software company",
+    "problem": "A software company sells a basic plan at 10 a month and a premium plan at 30 a month. The variable cost per user is 2 for basic and 6 for premium. It has 1,000 basic and 200 premium users. Fixed costs are 10,000 a month. Calculate the monthly contribution and profit.",
+    "steps": [
+      { "text": "Basic contribution:", "tex": "1{,}000 \\times (10 - 2) = 8{,}000" },
+      { "text": "Premium contribution:", "tex": "200 \\times (30 - 6) = 4{,}800" },
+      { "text": "Profit:", "tex": "8{,}000 + 4{,}800 - 10{,}000 = 2{,}800" },
+      { "text": "The premium tier has only a sixth of the users but brings in 37.5% of the contribution: tiered pricing captures more from customers willing to pay more." }
+    ],
+    "answer": "Total contribution is 12,800 and monthly profit 2,800."
+  },
+  "checks": [
+    {
+      "objective": "CI-07.c",
+      "question": "An airline raises fares as a flight fills up and as the departure date approaches. This is:",
+      "options": [
+        { "key": "A", "text": "value-based pricing" },
+        { "key": "B", "text": "dynamic pricing" },
+        { "key": "C", "text": "auction pricing" }
+      ],
+      "answer": "B",
+      "reasoning": "Prices change continuously with demand and timing. Value-based pricing reflects the customer's benefit; in an auction, buyers set the price by bidding."
+    },
+    {
+      "objective": "CI-07.d",
+      "question": "A company lets independent operators run restaurants under its brand in exchange for an upfront fee and ongoing royalties. Its business model is:",
+      "options": [
+        { "key": "A", "text": "franchising" },
+        { "key": "B", "text": "contract manufacturing" },
+        { "key": "C", "text": "value-added reselling" }
+      ],
+      "answer": "A",
+      "reasoning": "Franchisees operate the business under the franchisor's brand and system. Licensing is similar but usually covers only intellectual property, not the whole operating model."
+    },
+    {
+      "objective": "CI-07.b",
+      "question": "A retailer lets customers order online, pick up in store and return items through either channel. Its channel strategy is best described as:",
+      "options": [
+        { "key": "A", "text": "traditional" },
+        { "key": "B", "text": "direct only" },
+        { "key": "C", "text": "omnichannel" }
+      ],
+      "answer": "C",
+      "reasoning": "Omnichannel integrates physical and digital channels so the customer experience is seamless across them."
+    }
+  ],
+  "mistakes": [
+    "Describing only the product and forgetting channels, pricing and the value chain.",
+    "Confusing price discrimination with tiered pricing: discrimination charges different prices for the same product; tiers offer different versions or volumes.",
+    "Treating licensing and franchising as the same thing.",
+    "Ignoring whether revenue is recurring or one-off when comparing business models."
+  ],
+  "review": [
+    "Tomorrow: describe the business model of a company you use every day in six elements.",
+    "In 3 days: do the CFA-style questions for CI-07.",
+    "In a week: give one real example for each pricing approach."
+  ]
+}

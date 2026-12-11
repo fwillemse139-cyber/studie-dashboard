@@ -1,0 +1,69 @@
+{
+  "module": "FSA-01",
+  "overview": [
+    "Financial statement analysis follows a framework of six phases: (1) **define the purpose and context** of the analysis; (2) **collect data**; (3) **process the data** (adjust statements, compute ratios); (4) **analyse and interpret** the results; (5) **develop and communicate conclusions and recommendations**; and (6) **follow up**, updating the analysis as new information arrives.",
+    "The analysis supports many decisions: equity investors judge future earnings and value, credit analysts judge the ability to repay, and others use it for mergers, supplier and customer assessments.",
+    "**Standard setters** write the accounting rules: the **IASB** sets IFRS and the **FASB** sets US GAAP. **Regulators** such as the SEC enforce reporting for listed companies, and **IOSCO** brings securities regulators together internationally. Companies file **registration statements** when issuing securities and periodic reports afterwards.",
+    "IFRS is often described as more **principles-based** and US GAAP as more **rules-based**, with more detailed guidance for specific cases. Both share a conceptual framework built on relevance and faithful representation.",
+    "Information comes from the **issuer** (financial statements, notes, **MD&A**, proxy statements, interim reports), **public third parties** (news, industry data), **proprietary third parties** (paid research and data) and the analyst's **own primary research**. The **audit opinion** tells how reliable the statements are: **unqualified (clean)**, **qualified** (an exception), **adverse** (not fairly presented) or a **disclaimer** (the auditor could not form an opinion)."
+  ],
+  "example": {
+    "title": "Working through the framework",
+    "problem": "A bank asks an analyst whether to extend a five-year loan to a manufacturer. Describe what the analyst does in each phase of the framework.",
+    "steps": [
+      { "text": "**Purpose and context:** assess the borrower's ability to pay interest and principal over five years; the bank's credit policy sets the format and deadline." },
+      { "text": "**Collect data:** annual and interim reports with notes and MD&A, the audit opinion, industry data and meetings with management." },
+      { "text": "**Process data:** adjust for one-off items and leases, and compute coverage, leverage and cash flow ratios." },
+      { "text": "**Analyse and interpret:** compare the ratios with peers and covenants, and stress-test cash flows under a downturn." },
+      { "text": "**Conclude and communicate:** recommend approval or rejection, with suggested terms and covenants, in a credit report." },
+      { "text": "**Follow up:** monitor quarterly results and covenant compliance during the loan." }
+    ],
+    "answer": "The six phases turn the bank's question into a documented credit recommendation that is monitored afterwards."
+  },
+  "checks": [
+    {
+      "objective": "FSA-01.f",
+      "question": "An auditor concludes that the financial statements are fairly presented except for the valuation of inventory. The audit opinion is:",
+      "options": [
+        { "key": "A", "text": "unqualified" },
+        { "key": "B", "text": "qualified" },
+        { "key": "C", "text": "adverse" }
+      ],
+      "answer": "B",
+      "reasoning": "A qualified opinion is clean except for a specific exception. An adverse opinion says the statements as a whole are not fairly presented."
+    },
+    {
+      "objective": "FSA-01.c",
+      "question": "Which organisation sets International Financial Reporting Standards?",
+      "options": [
+        { "key": "A", "text": "The FASB" },
+        { "key": "B", "text": "IOSCO" },
+        { "key": "C", "text": "The IASB" }
+      ],
+      "answer": "C",
+      "reasoning": "The IASB sets IFRS; the FASB sets US GAAP. IOSCO is an association of securities regulators, not a standard setter."
+    },
+    {
+      "objective": "FSA-01.e",
+      "question": "Interviews an analyst conducts with a company's customers and suppliers are best classified as:",
+      "options": [
+        { "key": "A", "text": "issuer sources" },
+        { "key": "B", "text": "proprietary third-party sources" },
+        { "key": "C", "text": "the analyst's own primary research" }
+      ],
+      "answer": "C",
+      "reasoning": "Information the analyst gathers directly is primary research. Proprietary third-party sources are data or research bought from others."
+    }
+  ],
+  "mistakes": [
+    "Skipping the first phase: without a clear purpose the analysis has no focus.",
+    "Confusing standard setters (IASB, FASB) with regulators (SEC, IOSCO).",
+    "Thinking a qualified opinion is worse than an adverse one. Adverse is the most serious.",
+    "Relying only on the primary statements and skipping the notes and MD&A."
+  ],
+  "review": [
+    "Tomorrow: write the six phases of the framework from memory.",
+    "In 3 days: do the CFA-style questions for FSA-01.",
+    "In a week: rank the four types of audit opinion from best to worst and explain each."
+  ]
+}

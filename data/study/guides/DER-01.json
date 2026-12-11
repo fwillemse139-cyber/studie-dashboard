@@ -1,0 +1,77 @@
+{
+  "module": "DER-01",
+  "overview": [
+    "A **derivative** is a contract whose value depends on an **underlying**: a share, bond, currency, commodity, interest rate, index or even credit risk or weather. The contract specifies the **counterparties**, the **contract size**, the maturity and how it is **settled** (by delivering the underlying or by paying the cash difference). The **long** side buys or has the right to buy; the **short** side sells or has the obligation to deliver.",
+    "Derivatives fall into two groups. **Firm commitments** oblige both parties to act: **forwards**, **futures** and **swaps**. **Contingent claims** give one party a right but not an obligation: **options**, and also credit default swaps. Derivatives can be **embedded** in other securities, such as the call option in a callable bond or the conversion option in a convertible.",
+    "Issuers use derivatives mainly to hedge risks from their operations and financing, such as currency or interest rate exposure. Investors use them to hedge, to gain exposure cheaply or to change the risk of a portfolio.",
+    "**Exchange-traded** derivatives are standardised, transparent and liquid, and a **central counterparty (CCP)** guarantees them. **Over-the-counter (OTC)** derivatives are tailored contracts negotiated between parties: more flexible but less transparent, less liquid and historically more exposed to counterparty risk.",
+    "After the 2008 crisis, regulators required many standard OTC derivatives to be **centrally cleared**. Through **novation**, the CCP replaces the original contract with two contracts, becoming buyer to every seller and seller to every buyer. Trading takes place on **swap execution facilities (SEFs)** and trades are reported to repositories."
+  ],
+  "formulas": [
+    {
+      "name": "Payoff of firm commitments at maturity",
+      "tex": "\\text{Long forward: } S_T - F_0(T) \\qquad \\text{Short forward: } F_0(T) - S_T",
+      "symbols": [
+        { "tex": "S_T", "meaning": "price of the underlying at maturity" },
+        { "tex": "F_0(T)", "meaning": "forward price agreed at the start" }
+      ],
+      "note": "The two sides always add up to zero: a derivative is a zero-sum contract."
+    }
+  ],
+  "example": {
+    "title": "Settling a forward",
+    "problem": "A company agrees to buy 1,000 ounces of silver in six months at a forward price of 25 per ounce. At maturity the spot price is 28. What is the payoff to each side if the contract is cash-settled?",
+    "steps": [
+      { "text": "Long (the company):", "tex": "1{,}000 \\times (28 - 25) = 3{,}000" },
+      { "text": "Short (the counterparty):", "tex": "1{,}000 \\times (25 - 28) = -3{,}000" },
+      { "text": "With cash settlement only the 3,000 difference changes hands. With physical delivery the company would pay 25,000 for silver worth 28,000: the same result." }
+    ],
+    "answer": "The long gains 3,000 and the short loses 3,000."
+  },
+  "checks": [
+    {
+      "objective": "DER-01.b",
+      "question": "Which of the following is a contingent claim?",
+      "options": [
+        { "key": "A", "text": "An interest rate swap" },
+        { "key": "B", "text": "A futures contract" },
+        { "key": "C", "text": "A put option" }
+      ],
+      "answer": "C",
+      "reasoning": "An option gives its holder a right, not an obligation. Swaps and futures are firm commitments that bind both sides."
+    },
+    {
+      "objective": "DER-01.d",
+      "question": "Compared with exchange-traded derivatives, OTC derivatives are most likely:",
+      "options": [
+        { "key": "A", "text": "more customised and less transparent." },
+        { "key": "B", "text": "more standardised and more liquid." },
+        { "key": "C", "text": "guaranteed by the exchange." }
+      ],
+      "answer": "A",
+      "reasoning": "OTC contracts are negotiated to fit the parties' needs, at the cost of transparency and liquidity. Standardisation and an exchange guarantee belong to exchange-traded contracts."
+    },
+    {
+      "objective": "DER-01.e",
+      "question": "In central clearing, the process by which the CCP replaces one bilateral contract with two contracts is called:",
+      "options": [
+        { "key": "A", "text": "netting" },
+        { "key": "B", "text": "novation" },
+        { "key": "C", "text": "marking to market" }
+      ],
+      "answer": "B",
+      "reasoning": "Through novation the CCP becomes the counterparty to both sides, so each party faces the CCP rather than each other."
+    }
+  ],
+  "mistakes": [
+    "Calling a swap a contingent claim. Both sides are obliged to pay.",
+    "Forgetting that a derivative is zero-sum: one side's gain is the other's loss.",
+    "Thinking OTC derivatives are never cleared. Many standard OTC contracts must now be centrally cleared.",
+    "Overlooking embedded derivatives in bonds and other securities."
+  ],
+  "review": [
+    "Tomorrow: work out the payoffs in the example if the spot price ends at 23.",
+    "In 3 days: do the CFA-style questions for DER-01.",
+    "In a week: compare OTC and exchange-traded derivatives on four features from memory."
+  ]
+}

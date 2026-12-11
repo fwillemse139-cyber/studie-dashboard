@@ -1,0 +1,67 @@
+{
+  "module": "CI-03",
+  "overview": [
+    "In a **principal-agent relationship**, one party (the agent) acts on behalf of another (the principal). Managers are agents of shareholders, but they may pursue their own interests: empire building, excessive pay, avoiding risk to protect their jobs. The costs of monitoring managers and of the value lost to such behaviour are **agency costs**. Pay linked to long-term performance, share ownership and strong boards help align interests.",
+    "Ownership structure shapes the conflicts. With **dispersed ownership**, the main conflict is between shareholders and managers. With **concentrated ownership**, a controlling shareholder can act against **minority shareholders**, for example through related-party transactions or dual-class shares that give more votes than economic ownership.",
+    "Shareholders have several tools. They vote at the **annual general meeting (AGM)** or an **extraordinary general meeting (EGM)**, often by **proxy**. **Activist** investors push for change; a **proxy contest** tries to replace board members; a **derivative lawsuit** is brought by shareholders on behalf of the company against directors or managers. In a **tender offer**, a buyer offers to purchase shares directly from shareholders; a **hostile takeover** bypasses the board. Defences such as a **poison pill** (letting existing shareholders buy shares cheaply if someone crosses an ownership threshold) make takeovers more expensive.",
+    "Creditors are protected by the **bond indenture** and its covenants, and may form **ad hoc committees** to negotiate as a group when a company is in trouble.",
+    "Board **committees** carry out key oversight: the **audit committee** oversees financial reporting and auditors, the **nominating/governance committee** selects directors, and the **compensation committee** sets executive pay. **Employee stock ownership plans (ESOPs)** give employees shares and can align their interests with shareholders, but can also be used as a takeover defence."
+  ],
+  "example": {
+    "title": "Spotting governance red flags",
+    "problem": "A listed company has a founder who holds 25% of the shares but 70% of the votes through a dual-class structure. The founder is also chair and CEO. The compensation committee includes two of the founder's former business partners. The company recently bought a building from a firm owned by the founder's family. Which governance concerns should an analyst raise?",
+    "steps": [
+      { "text": "**Controlling versus minority shareholders:** with 70% of the votes but only 25% of the economics, the founder controls decisions while bearing only a quarter of the consequences." },
+      { "text": "**Board independence:** combining chair and CEO weakens the board's ability to oversee management." },
+      { "text": "**Compensation committee:** members with ties to the founder are not independent, so pay may not be set at arm's length." },
+      { "text": "**Related-party transaction:** the building purchase may transfer value from minority shareholders to the founder's family; the analyst should check the price and how it was approved." }
+    ],
+    "answer": "Concerns: control without matching ownership, no separation of chair and CEO, a non-independent compensation committee and a related-party transaction."
+  },
+  "checks": [
+    {
+      "objective": "CI-03.a",
+      "question": "Which arrangement most likely reduces agency costs between managers and shareholders?",
+      "options": [
+        { "key": "A", "text": "A fixed salary with no link to performance" },
+        { "key": "B", "text": "Equity-based pay that vests over several years" },
+        { "key": "C", "text": "A bonus based only on next quarter's revenue" }
+      ],
+      "answer": "B",
+      "reasoning": "Long-vesting equity ties managers' wealth to long-term shareholder value. A short-term revenue bonus can encourage growth at any cost; a fixed salary gives no incentive at all."
+    },
+    {
+      "objective": "CI-03.d",
+      "question": "A plan that lets existing shareholders buy new shares at a deep discount if an acquirer passes 15% ownership is:",
+      "options": [
+        { "key": "A", "text": "a poison pill" },
+        { "key": "B", "text": "a tender offer" },
+        { "key": "C", "text": "a proxy contest" }
+      ],
+      "answer": "A",
+      "reasoning": "The cheap share issue dilutes the acquirer and makes a hostile takeover much more expensive. A tender offer is how a bidder buys shares; a proxy contest is a fight over board seats."
+    },
+    {
+      "objective": "CI-03.f",
+      "question": "Which board committee oversees the external auditor and the financial reporting process?",
+      "options": [
+        { "key": "A", "text": "Compensation committee" },
+        { "key": "B", "text": "Nominating committee" },
+        { "key": "C", "text": "Audit committee" }
+      ],
+      "answer": "C",
+      "reasoning": "The audit committee monitors financial reporting, internal controls and the external auditor. It should consist of independent directors with financial expertise."
+    }
+  ],
+  "mistakes": [
+    "Assuming the main governance conflict is always between managers and shareholders; with concentrated ownership it is often between controlling and minority shareholders.",
+    "Confusing a derivative lawsuit (on behalf of the company) with a class action by shareholders for their own losses.",
+    "Mixing up takeover mechanisms (tender offer) and defences (poison pill).",
+    "Treating ESOPs only as a reward tool; they can also entrench management."
+  ],
+  "review": [
+    "Tomorrow: list three agency costs and one way to reduce each.",
+    "In 3 days: do the CFA-style questions for CI-03.",
+    "In a week: write the questions you would ask to assess a company's governance."
+  ]
+}

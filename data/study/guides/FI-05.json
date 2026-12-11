@@ -1,0 +1,77 @@
+{
+  "module": "FI-05",
+  "overview": [
+    "National governments borrow to fund deficits and refinance maturing debt. **Developed market** sovereigns usually borrow in their own currency, have deep and liquid markets and high ratings. **Emerging market** sovereigns often have less diversified economies, less stable institutions and more debt in foreign currency, which they cannot print, so they carry more credit risk.",
+    "Sovereign debt is issued across maturities: **bills** (one year or less, usually zero-coupon), **notes** (roughly 2 to 10 years) and **bonds** (longer). Because the market is large and liquid, regular issuance creates a **benchmark yield curve** that other borrowers are priced against.",
+    "Sovereigns sell debt mostly by **auction**. In a **single-price (uniform) auction**, all winning bidders pay the same price, set at the highest accepted yield (the stop-out yield). In a **multiple-price (discriminatory) auction**, each winner pays the yield it bid. **Primary dealers** are banks obliged to bid in auctions and make markets. The most recently issued bond of a maturity is **on-the-run** and the most liquid; older issues are **off-the-run** and usually trade at slightly higher yields.",
+    "Below the national level, local governments issue **general obligation (GO) bonds**, backed by their taxing power, and **revenue bonds**, repaid only from a specific project such as a toll road, so they are riskier. **Quasi-government** (agency) bonds are issued by entities created or backed by a government, such as development banks or mortgage agencies."
+  ],
+  "formulas": [
+    {
+      "name": "Yield paid in a multiple-price auction (on average)",
+      "tex": "\\bar{y} = \\frac{\\sum_i Q_i \\, y_i}{\\sum_i Q_i}",
+      "symbols": [
+        { "tex": "Q_i", "meaning": "amount allotted to winning bid i" },
+        { "tex": "y_i", "meaning": "yield of winning bid i" }
+      ],
+      "note": "In a single-price auction every winner gets the stop-out yield instead."
+    }
+  ],
+  "example": {
+    "title": "Single-price versus multiple-price auction",
+    "problem": "A government offers 80 million of bonds. Competitive bids are: 40 million at 3.00%, 30 million at 3.05%, 10 million at 3.10% and 20 million at 3.15%. Which bids win, and what yield does the government pay under each auction type?",
+    "steps": [
+      { "text": "Fill from the lowest yield up: \\(40 + 30 + 10 = 80\\) million. The stop-out yield is 3.10%; the bid at 3.15% gets nothing." },
+      { "text": "Single-price auction: every winner receives the stop-out yield of **3.10%**." },
+      { "text": "Multiple-price auction: each pays its own bid.", "tex": "\\bar{y} = \\frac{40 \\times 3.00\\% + 30 \\times 3.05\\% + 10 \\times 3.10\\%}{80} = 3.03\\%" },
+      { "text": "The multiple-price auction looks cheaper here, but bidders know they pay their own bid, so in practice they bid more cautiously." }
+    ],
+    "answer": "Stop-out yield 3.10%; the government pays 3.10% in a single-price auction and about 3.03% on average in a multiple-price auction."
+  },
+  "checks": [
+    {
+      "objective": "FI-05.d",
+      "question": "A city issues bonds that will be repaid only from tolls on a new bridge. These are:",
+      "options": [
+        { "key": "A", "text": "general obligation bonds" },
+        { "key": "B", "text": "revenue bonds" },
+        { "key": "C", "text": "sovereign bonds" }
+      ],
+      "answer": "B",
+      "reasoning": "Revenue bonds depend on the cash flows of a specific project. GO bonds are backed by the issuer's general taxing power, which makes them safer."
+    },
+    {
+      "objective": "FI-05.c",
+      "question": "Compared with an off-the-run government bond of similar maturity, the on-the-run bond most likely has:",
+      "options": [
+        { "key": "A", "text": "a slightly lower yield, because it is more liquid." },
+        { "key": "B", "text": "a slightly higher yield, because it is newer." },
+        { "key": "C", "text": "exactly the same yield." }
+      ],
+      "answer": "A",
+      "reasoning": "The newest issue trades most actively, and investors pay for that liquidity by accepting a slightly lower yield."
+    },
+    {
+      "objective": "FI-05.a",
+      "question": "Which factor most likely makes emerging market sovereign debt riskier than developed market sovereign debt?",
+      "options": [
+        { "key": "A", "text": "Borrowing mostly in the local currency" },
+        { "key": "B", "text": "A deep, liquid domestic bond market" },
+        { "key": "C", "text": "A large share of debt in foreign currency" }
+      ],
+      "answer": "C",
+      "reasoning": "A government cannot print foreign currency, so foreign-currency debt raises default risk, especially if the local currency weakens."
+    }
+  ],
+  "mistakes": [
+    "Thinking every winner in a single-price auction pays its own bid. They all get the stop-out yield.",
+    "Treating revenue bonds as safe as GO bonds.",
+    "Assuming on-the-run bonds yield more because they are newer.",
+    "Forgetting that local-currency sovereign debt has low default risk because the government can print money, but still carries inflation and currency risk for foreign investors."
+  ],
+  "review": [
+    "Tomorrow: rework the auction with 50 million offered.",
+    "In 3 days: do the CFA-style questions for FI-05.",
+    "In a week: explain to yourself why a benchmark curve matters for corporate bond pricing."
+  ]
+}

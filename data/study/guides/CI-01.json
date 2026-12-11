@@ -1,0 +1,71 @@
+{
+  "module": "CI-01",
+  "overview": [
+    "Businesses can take several legal forms. A **sole proprietorship** is owned by one person with unlimited liability. In a **general partnership** all partners share management and have unlimited liability. A **limited partnership** has at least one general partner with unlimited liability and limited partners whose liability is limited to their investment. A **limited company** (corporation) is a separate legal entity: owners' liability is limited, ownership is easy to transfer, and the company can raise capital from many investors, but profits may be taxed twice (once at company level, once as dividends).",
+    "Companies raise money with **equity** (ownership, residual claim, no fixed payments) and **debt** (fixed claim, priority over equity). Shares that are freely available to the public are the **free float**; shares held by insiders, governments or controlling owners are excluded.",
+    "Capital can be raised **privately** or **publicly**. A **private placement** sells securities directly to a limited group of qualified (accredited or sophisticated) investors, with less disclosure and lower costs. A **public offering** is open to all investors but requires registration and extensive disclosure.",
+    "There are three main routes to a public listing. In an **IPO**, the company issues new shares through underwriters who help set the price. In a **direct listing**, existing shares simply start trading, without new capital or underwriters. A **SPAC** is a listed shell company that raises cash first and then merges with a private company, taking it public."
+  ],
+  "formulas": [
+    {
+      "name": "Free float",
+      "tex": "\\text{Free float} = \\frac{\\text{Shares outstanding} - \\text{Restricted or closely held shares}}{\\text{Shares outstanding}}"
+    }
+  ],
+  "example": {
+    "title": "Choosing a route to the stock market",
+    "problem": "A fast-growing technology company needs 200 million of new capital and wants to be listed. A second company is profitable, needs no new capital and mainly wants its early investors to be able to sell. Which listing route suits each?",
+    "steps": [
+      { "text": "The first company needs new money, so it needs a route that issues shares: an **IPO** (with underwriters and price discovery through book building) or a merger with a **SPAC** that already holds cash." },
+      { "text": "The second company needs no capital. A **direct listing** lets existing shares trade without the cost of underwriting and without diluting current owners." },
+      { "text": "Trade-off: an IPO gives price support and new capital but is expensive; a SPAC can be faster but dilutes owners through sponsor shares; a direct listing is cheap but raises nothing and offers no price stabilisation." }
+    ],
+    "answer": "IPO or SPAC for the company that needs capital; direct listing for the one that does not."
+  },
+  "checks": [
+    {
+      "objective": "CI-01.a",
+      "question": "Which business structure gives all owners limited liability and allows ownership to be transferred easily?",
+      "options": [
+        { "key": "A", "text": "General partnership" },
+        { "key": "B", "text": "Limited partnership" },
+        { "key": "C", "text": "Public limited company" }
+      ],
+      "answer": "C",
+      "reasoning": "In a public limited company all shareholders have limited liability and can sell their shares. A limited partnership still needs at least one general partner with unlimited liability."
+    },
+    {
+      "objective": "CI-01.b",
+      "question": "A company has 100 million shares outstanding. The founders hold 40 million and the government 10 million. The free float is closest to:",
+      "options": [
+        { "key": "A", "text": "50%" },
+        { "key": "B", "text": "60%" },
+        { "key": "C", "text": "90%" }
+      ],
+      "answer": "A",
+      "reasoning": "Shares held by founders and the government are not freely traded: \\((100 - 40 - 10) / 100 = 50\\%\\)."
+    },
+    {
+      "objective": "CI-01.c",
+      "question": "Compared with a public offering, a private placement most likely involves:",
+      "options": [
+        { "key": "A", "text": "more disclosure and a wider investor base." },
+        { "key": "B", "text": "lower costs and sale only to qualified investors." },
+        { "key": "C", "text": "registration with the securities regulator and a public prospectus." }
+      ],
+      "answer": "B",
+      "reasoning": "Private placements are sold to a limited group of accredited or sophisticated investors, with less disclosure and lower issuance costs."
+    }
+  ],
+  "mistakes": [
+    "Thinking limited partners manage the business. Only general partners do.",
+    "Assuming a direct listing raises new capital.",
+    "Counting insider and government holdings in the free float.",
+    "Forgetting the double taxation that can apply to corporations."
+  ],
+  "review": [
+    "Tomorrow: list one advantage and one drawback of each business structure.",
+    "In 3 days: do the CFA-style questions for CI-01.",
+    "In a week: compare an IPO, a direct listing and a SPAC on cost, speed and capital raised."
+  ]
+}

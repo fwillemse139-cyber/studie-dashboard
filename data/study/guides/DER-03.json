@@ -1,0 +1,65 @@
+{
+  "module": "DER-03",
+  "overview": [
+    "Derivatives bring real benefits. They let risk be **transferred** to those willing to bear it, and **allocated** more precisely than with the underlying alone. Their prices reveal information, such as expected future prices and volatility (**information discovery**). They have **operational advantages**: lower transaction costs, easy short exposure and leverage. Together these make markets more **efficient**.",
+    "They also carry risks. High leverage can encourage **speculation** that resembles gambling. Complex OTC contracts can lack **transparency**. A hedge may not move exactly with the exposure (**basis risk**). Positions can be hard to close or fund (**liquidity risk**), a counterparty can fail (**counterparty risk**), and losses can spread through interconnected institutions (**systemic risk**).",
+    "**Hedge accounting** lets a company report the hedge and the hedged item together, so that gains and losses offset in the same period. A **fair value hedge** protects the value of an existing asset or liability (for example, fixed-rate debt): changes in both the derivative and the hedged item go to profit or loss. A **cash flow hedge** protects future cash flows (for example, a forecast purchase in foreign currency): the effective part of the derivative's gain or loss goes to **other comprehensive income** and is moved to profit or loss when the hedged cash flow affects earnings. A **net investment hedge** protects the value of a foreign subsidiary; its effective part also goes to OCI.",
+    "Issuers use forward commitments to lock in prices, rates and exchange rates, and options to protect against bad outcomes while keeping good ones. Investors use them to adjust exposure quickly, hedge portfolios or add income."
+  ],
+  "example": {
+    "title": "A cash flow hedge",
+    "problem": "A eurozone company expects to pay 1 million US dollars for equipment in six months. It buys a forward to lock in the exchange rate. At year-end, before payment, the forward has gained 30,000 euros because the dollar strengthened. The hedge is fully effective. Where does the gain appear?",
+    "steps": [
+      { "text": "The hedged item is a **forecast cash flow**, so this is a cash flow hedge." },
+      { "text": "The effective gain of 30,000 goes to **other comprehensive income**, not net income, because the purchase has not yet affected earnings." },
+      { "text": "When the equipment is bought, the higher euro cost of the purchase is offset by the forward gain. The amount in OCI is then moved out of equity, typically by adjusting the cost of the equipment, so it reaches earnings through depreciation." }
+    ],
+    "answer": "The 30,000 gain is recorded in other comprehensive income until the hedged purchase affects profit or loss."
+  },
+  "checks": [
+    {
+      "objective": "DER-03.c",
+      "question": "A company uses an interest rate swap to convert its fixed-rate debt to floating, protecting the debt's fair value. This is most likely accounted for as:",
+      "options": [
+        { "key": "A", "text": "a fair value hedge" },
+        { "key": "B", "text": "a cash flow hedge" },
+        { "key": "C", "text": "a net investment hedge" }
+      ],
+      "answer": "A",
+      "reasoning": "The swap offsets changes in the fair value of an existing fixed-rate liability. Hedging the variable payments on floating-rate debt would be a cash flow hedge."
+    },
+    {
+      "objective": "DER-03.b",
+      "question": "An airline hedges its jet fuel costs with crude oil futures. The risk that jet fuel and crude prices do not move together is:",
+      "options": [
+        { "key": "A", "text": "counterparty risk" },
+        { "key": "B", "text": "basis risk" },
+        { "key": "C", "text": "systemic risk" }
+      ],
+      "answer": "B",
+      "reasoning": "Basis risk arises when the hedging instrument and the exposure are not perfectly correlated, so the hedge is imperfect."
+    },
+    {
+      "objective": "DER-03.a",
+      "question": "Derivative prices revealing market expectations about future prices and volatility is an example of:",
+      "options": [
+        { "key": "A", "text": "information discovery" },
+        { "key": "B", "text": "risk transfer" },
+        { "key": "C", "text": "systemic risk" }
+      ],
+      "answer": "A",
+      "reasoning": "Futures and option prices contain information that market participants and policymakers can use."
+    }
+  ],
+  "mistakes": [
+    "Putting the effective part of a cash flow hedge in net income straight away. It goes to OCI first.",
+    "Mixing up fair value hedges (existing items) and cash flow hedges (future cash flows).",
+    "Assuming a hedge removes all risk; basis risk remains.",
+    "Listing only the risks of derivatives and forgetting their benefits, or the other way round."
+  ],
+  "review": [
+    "Tomorrow: classify three hedges of your own invention as fair value, cash flow or net investment hedges.",
+    "In 3 days: do the CFA-style questions for DER-03.",
+    "In a week: list four benefits and six risks of derivatives from memory."
+  ]
+}
