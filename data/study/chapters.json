@@ -1,0 +1,77 @@
+{
+ "_note": "Course chapter id -> study code and exam weight range (% of the exam) as published for recent Level I exam cycles. Verify against the CFA Institute topic outline for your exam window.",
+ "quantitative-data": {
+  "code": "QM",
+  "weight": [
+   6,
+   9
+  ]
+ },
+ "economics": {
+  "code": "ECO",
+  "weight": [
+   6,
+   9
+  ]
+ },
+ "corporate-issuers": {
+  "code": "CI",
+  "weight": [
+   6,
+   9
+  ]
+ },
+ "financial-statement-analysis": {
+  "code": "FSA",
+  "weight": [
+   11,
+   14
+  ]
+ },
+ "alternative-investments": {
+  "code": "ALT",
+  "weight": [
+   7,
+   10
+  ]
+ },
+ "fixed-income": {
+  "code": "FI",
+  "weight": [
+   11,
+   14
+  ]
+ },
+ "portfolio-management": {
+  "code": "PM",
+  "weight": [
+   8,
+   12
+  ]
+ },
+ "equity": {
+  "code": "EQ",
+  "weight": [
+   11,
+   14
+  ]
+ },
+ "derivatives": {
+  "code": "DER",
+  "weight": [
+   5,
+   8
+  ]
+ },
+ "ethical-and-professional-standards": {
+  "code": "ETH",
+  "weight": [
+   15,
+   20
+  ]
+ },
+ "prerequisite-readings": {
+  "code": "PRE",
+  "weight": null
+ }
+}

@@ -27,7 +27,7 @@ export function SignOutButton({ email }: { email: string }) {
         className="flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-ink-soft hover:bg-surface-2 hover:text-ink disabled:opacity-60"
       >
         <LogOut className="size-4" aria-hidden />
-        Uitloggen
+        Sign out
       </button>
     </div>
   );

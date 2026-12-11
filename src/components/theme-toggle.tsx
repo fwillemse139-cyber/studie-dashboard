@@ -32,7 +32,7 @@ export function ThemeToggle() {
       className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-ink-soft hover:bg-surface-2 hover:text-ink"
     >
       {theme === "dark" ? <Sun className="size-4" aria-hidden /> : <Moon className="size-4" aria-hidden />}
-      {theme === "dark" ? "Lichte modus" : "Donkere modus"}
+      {theme === "dark" ? "Light mode" : "Dark mode"}
     </button>
   );
 }

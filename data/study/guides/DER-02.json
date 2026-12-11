@@ -1,0 +1,95 @@
+{
+  "module": "DER-02",
+  "overview": [
+    "Derivatives come in two families. **Forward commitments** (forwards, futures, swaps) oblige both sides to trade at a price fixed today; their payoff moves one for one with the underlying, so it is **linear**. **Contingent claims** (options) give the buyer a right but not an obligation, so the payoff is **non-linear**.",
+    "A **call** gives the right to buy at the exercise price \\(X\\); a **put** gives the right to sell at \\(X\\). The buyer pays a **premium** upfront. The seller (writer) receives that premium and takes the opposite side of whatever the buyer gains.",
+    "**Payoff** is what the option is worth at expiry. **Profit** subtracts (for the buyer) or adds (for the seller) the premium. An option's payoff is never negative for its holder, because a holder would simply not exercise.",
+    "**Moneyness** describes the option today: a call is in the money when the underlying price is above \\(X\\), a put when it is below. **Intrinsic value** is the payoff if exercised now; the rest of the premium is **time value**."
+  ],
+  "formulas": [
+    {
+      "name": "Call option at expiry",
+      "tex": "c_T = \\max(0,\\; S_T - X) \\qquad \\Pi_{\\text{long call}} = \\max(0,\\; S_T - X) - c_0",
+      "symbols": [
+        { "tex": "S_T", "meaning": "price of the underlying at expiry" },
+        { "tex": "X", "meaning": "exercise (strike) price" },
+        { "tex": "c_0", "meaning": "call premium paid at the start" },
+        { "tex": "\\Pi", "meaning": "profit" }
+      ],
+      "note": "Breakeven for the call buyer: \\(S_T = X + c_0\\)."
+    },
+    {
+      "name": "Put option at expiry",
+      "tex": "p_T = \\max(0,\\; X - S_T) \\qquad \\Pi_{\\text{long put}} = \\max(0,\\; X - S_T) - p_0",
+      "symbols": [
+        { "tex": "p_0", "meaning": "put premium paid at the start" }
+      ],
+      "note": "Breakeven for the put buyer: \\(S_T = X - p_0\\). A short position has exactly the opposite profit."
+    },
+    {
+      "name": "Long forward at maturity",
+      "tex": "\\text{Payoff} = S_T - F_0(T)",
+      "symbols": [
+        { "tex": "F_0(T)", "meaning": "forward price agreed at the start for delivery at time T" }
+      ]
+    }
+  ],
+  "example": {
+    "title": "Profit on a call and a put",
+    "problem": "A call with exercise price 50 costs 4. A put with exercise price 50 costs 3. At expiry the underlying is at 57. What is the profit for the call buyer, the call writer and the put buyer?",
+    "steps": [
+      { "text": "Call payoff:", "tex": "\\max(0,\\; 57 - 50) = 7" },
+      { "text": "Call buyer's profit subtracts the premium:", "tex": "7 - 4 = 3" },
+      { "text": "The call writer has the mirror image: \\(-3\\)." },
+      { "text": "Put payoff:", "tex": "\\max(0,\\; 50 - 57) = 0" },
+      { "text": "The put buyer lets the put expire and loses the premium: \\(-3\\)." }
+    ],
+    "answer": "Call buyer +3, call writer −3, put buyer −3."
+  },
+  "checks": [
+    {
+      "objective": "DER-02.e",
+      "question": "An investor buys a put with an exercise price of 80 for a premium of 5. At expiry the underlying trades at 72. The investor's profit is closest to:",
+      "options": [
+        { "key": "A", "text": "8" },
+        { "key": "B", "text": "3" },
+        { "key": "C", "text": "−5" }
+      ],
+      "answer": "B",
+      "reasoning": "Payoff is \\(\\max(0,\\; 80 - 72) = 8\\); profit is \\(8 - 5 = 3\\). A forgets the premium; C assumes the put expires worthless."
+    },
+    {
+      "objective": "DER-02.e",
+      "question": "A trader writes a call with an exercise price of 30 and receives a premium of 2. At expiry the underlying is at 36. The trader's profit is closest to:",
+      "options": [
+        { "key": "A", "text": "−4" },
+        { "key": "B", "text": "2" },
+        { "key": "C", "text": "−6" }
+      ],
+      "answer": "A",
+      "reasoning": "The buyer exercises and gains \\(36 - 30 = 6\\), which the writer pays. The writer keeps the premium of 2, so profit is \\(2 - 6 = -4\\). C ignores the premium."
+    },
+    {
+      "objective": "DER-02.d",
+      "question": "The underlying trades at 55. A put option has an exercise price of 50. The put is best described as:",
+      "options": [
+        { "key": "A", "text": "in the money, with intrinsic value of 5." },
+        { "key": "B", "text": "at the money." },
+        { "key": "C", "text": "out of the money, with zero intrinsic value." }
+      ],
+      "answer": "C",
+      "reasoning": "Nobody would exercise a right to sell at 50 when the market pays 55, so the put is out of the money. Intrinsic value cannot be negative: it is \\(\\max(0,\\; 50 - 55) = 0\\). Any premium is time value."
+    }
+  ],
+  "mistakes": [
+    "Forgetting the premium when asked for profit rather than payoff.",
+    "Giving a short position the same sign as the long position. Short profit is the long profit with the opposite sign.",
+    "Writing a negative intrinsic value. It is floored at zero.",
+    "Mixing up call and put moneyness: a call gains when the price rises, a put when it falls."
+  ],
+  "review": [
+    "Tomorrow: sketch the four profit diagrams (long and short call, long and short put) from memory and mark the breakevens.",
+    "In 3 days: do the CFA-style questions for DER-02.",
+    "In a week: rework the example with the underlying at 45 at expiry."
+  ]
+}

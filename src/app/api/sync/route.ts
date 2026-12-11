@@ -22,7 +22,7 @@ export async function POST() {
 
   const log = stdout.split("\n").map((l) => l.trimEnd()).filter(Boolean);
   if (code !== 0) {
-    return Response.json({ ok: false, log, error: log.at(-1) ?? stderr.split("\n")[0] ?? "Sync mislukt" }, { status: 500 });
+    return Response.json({ ok: false, log, error: log.at(-1) ?? stderr.split("\n")[0] ?? "Sync failed" }, { status: 500 });
   }
   return Response.json({ ok: true, log });
 }
@@ -34,7 +34,7 @@ async function dispatchWorkflow() {
     return Response.json({
       ok: true,
       log: [],
-      message: "De lesstof wordt automatisch elk uur gesynchroniseerd.",
+      message: "Your notes are synced automatically every hour.",
     });
   }
   const res = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/sync.yml/dispatches`, {
@@ -43,11 +43,11 @@ async function dispatchWorkflow() {
     body: JSON.stringify({ ref: "main" }),
   });
   if (!res.ok) {
-    return Response.json({ ok: false, log: [], error: `GitHub weigerde de sync (${res.status})` }, { status: 502 });
+    return Response.json({ ok: false, log: [], error: `GitHub refused the sync (${res.status})` }, { status: 502 });
   }
   return Response.json({
     ok: true,
     log: [],
-    message: "Sync gestart. Nieuwe lesstof staat er over een paar minuten; ververs dan de pagina.",
+    message: "Sync started. New notes will appear in a few minutes; then refresh the page.",
   });
 }

@@ -33,11 +33,11 @@ export function LoginForm() {
           body: JSON.stringify({ email, password }),
         });
         const body = (await res.json().catch(() => ({}))) as { error?: string };
-        if (!res.ok) throw new Error(body.error ?? "Account aanmaken mislukt");
+        if (!res.ok) throw new Error(body.error ?? "Could not create the account");
       }
       const { error } = await createClient().auth.signInWithPassword({ email: email.trim().toLowerCase(), password });
       if (error) {
-        throw new Error(/invalid/i.test(error.message) ? "E-mailadres of wachtwoord klopt niet." : error.message);
+        throw new Error(/invalid/i.test(error.message) ? "Email address or password is incorrect." : error.message);
       }
       router.replace(target);
       router.refresh();
@@ -62,18 +62,18 @@ export function LoginForm() {
             }}
             className={`rounded-lg px-3 py-2 ${mode === m ? "bg-surface text-ink shadow-sm" : "text-ink-soft hover:text-ink"}`}
           >
-            {m === "login" ? "Inloggen" : "Account aanmaken"}
+            {m === "login" ? "Sign in" : "Create account"}
           </button>
         ))}
       </div>
 
       <label className="block text-sm font-medium" htmlFor="email">
-        E-mailadres
+        Email address
       </label>
       <input id="email" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className={INPUT} />
 
       <label className="mt-4 block text-sm font-medium" htmlFor="password">
-        Wachtwoord
+        Password
       </label>
       <input
         id="password"
@@ -85,7 +85,7 @@ export function LoginForm() {
         onChange={(e) => setPassword(e.target.value)}
         className={INPUT}
       />
-      {mode === "signup" && <p className="mt-1.5 text-xs text-ink-faint">Minstens 8 tekens. Alleen uitgenodigde e-mailadressen kunnen een account maken.</p>}
+      {mode === "signup" && <p className="mt-1.5 text-xs text-ink-faint">At least 8 characters. Only invited email addresses can create an account.</p>}
 
       {error && (
         <p className="mt-4 rounded-lg bg-red/10 px-3 py-2 text-sm text-red" role="alert">
@@ -98,7 +98,7 @@ export function LoginForm() {
         disabled={busy}
         className="mt-5 w-full rounded-xl bg-pen px-4 py-2.5 font-medium text-white hover:brightness-110 disabled:opacity-60 dark:text-[#10172a]"
       >
-        {busy ? "Even geduld…" : mode === "login" ? "Inloggen" : "Account aanmaken"}
+        {busy ? "Please wait…" : mode === "login" ? "Sign in" : "Create account"}
       </button>
     </form>
   );

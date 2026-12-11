@@ -15,9 +15,9 @@ interface Props {
 }
 
 const RATINGS: { result: AttemptResult; label: string; key: string; cls: string }[] = [
-  { result: 0, label: "Wist ik niet", key: "1", cls: "border-red/40 hover:bg-red-soft text-red" },
-  { result: 0.5, label: "Twijfel", key: "2", cls: "border-amber/40 hover:bg-amber-soft text-amber" },
-  { result: 1, label: "Wist ik", key: "3", cls: "border-green/40 hover:bg-green-soft text-green" },
+  { result: 0, label: "Didn't know", key: "1", cls: "border-red/40 hover:bg-red-soft text-red" },
+  { result: 0.5, label: "Unsure", key: "2", cls: "border-amber/40 hover:bg-amber-soft text-amber" },
+  { result: 1, label: "Knew it", key: "3", cls: "border-green/40 hover:bg-green-soft text-green" },
 ];
 
 /**
@@ -98,24 +98,24 @@ export function Flashcards({ title, chapterId, cards: initialCards, subTitles, b
           <p className="text-sm text-ink-faint">Flashcards</p>
           <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">{title}</h1>
         </div>
-        <Link href={backHref} className="rounded-lg p-2 text-ink-faint hover:bg-surface-2 hover:text-ink" aria-label="Stoppen">
+        <Link href={backHref} className="rounded-lg p-2 text-ink-faint hover:bg-surface-2 hover:text-ink" aria-label="Stop">
           <X className="size-5" />
         </Link>
       </div>
 
       {cards.length === 0 ? (
-        <p className="mt-8 text-ink-soft">Nog geen flashcards voor deze selectie.</p>
+        <p className="mt-8 text-ink-soft">No flashcards for this selection yet.</p>
       ) : finished ? (
         <section className="mt-8 rounded-2xl border border-line bg-surface p-8 text-center">
-          <p className="text-sm text-ink-faint">Stapel afgerond</p>
+          <p className="text-sm text-ink-faint">Deck finished</p>
           <p className="mt-2 text-4xl font-semibold tabular-nums">
             {known} / {cards.length}
           </p>
-          <p className="mt-1 text-ink-soft">kaarten wist je in één keer.</p>
+          <p className="mt-1 text-ink-soft">cards you knew first time.</p>
           <p className="mt-3 text-sm text-ink-faint" aria-live="polite">
-            {saved === "saving" && "Voortgang opslaan…"}
-            {saved === "done" && "Beheersing bijgewerkt."}
-            {saved === "error" && <span className="text-red">Opslaan mislukt.</span>}
+            {saved === "saving" && "Saving progress…"}
+            {saved === "done" && "Mastery updated."}
+            {saved === "error" && <span className="text-red">Saving failed.</span>}
           </p>
           <div className="mt-6 flex justify-center gap-2">
             <button
@@ -128,10 +128,10 @@ export function Flashcards({ title, chapterId, cards: initialCards, subTitles, b
               }}
               className="inline-flex items-center gap-2 rounded-xl border border-line px-4 py-2 font-medium hover:bg-surface-2"
             >
-              <RotateCcw className="size-4" aria-hidden /> Opnieuw
+              <RotateCcw className="size-4" aria-hidden /> Again
             </button>
             <Link href={backHref} className="rounded-xl bg-pen px-4 py-2 font-medium text-white hover:brightness-110 dark:text-[#10172a]">
-              Klaar
+              Done
             </Link>
           </div>
         </section>
@@ -144,7 +144,7 @@ export function Flashcards({ title, chapterId, cards: initialCards, subTitles, b
             <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-2">
               <div className="h-full rounded-full bg-pen transition-[width]" style={{ width: `${(Object.keys(firstRating).length / cards.length) * 100}%` }} />
             </div>
-            {deck.length > cards.length && <span>{deck.length - pos} te gaan</span>}
+            {deck.length > cards.length && <span>{deck.length - pos} to go</span>}
           </div>
 
           <button
@@ -152,13 +152,13 @@ export function Flashcards({ title, chapterId, cards: initialCards, subTitles, b
             onClick={() => setFlipped((f) => !f)}
             className="flip mt-6 block w-full text-left"
             data-flipped={flipped}
-            aria-label={flipped ? "Kaart omdraaien naar vraag" : "Kaart omdraaien naar antwoord"}
+            aria-label={flipped ? "Flip card to question" : "Flip card to answer"}
           >
             <div className="flip-inner relative min-h-72">
               <div className="flip-face absolute inset-0 flex flex-col rounded-2xl border border-line bg-surface p-8 shadow-[0_1px_0_var(--line),0_12px_30px_-18px_rgba(24,35,61,0.35)]">
                 <p className="text-sm text-ink-faint">{subTitles[card.subchapterId]}</p>
                 <p className="my-auto py-6 text-center font-serif text-2xl leading-snug">{card.front}</p>
-                <p className="text-center text-sm text-ink-faint">Haal het antwoord eerst zelf op. Klik of druk op spatie om om te draaien.</p>
+                <p className="text-center text-sm text-ink-faint">Recall the answer yourself first. Click or press space to flip.</p>
               </div>
               <div className="flip-face flip-back absolute inset-0 flex flex-col rounded-2xl border border-pen/30 bg-pen-soft p-8">
                 <p className="text-sm text-ink-faint">{card.front}</p>
@@ -166,7 +166,7 @@ export function Flashcards({ title, chapterId, cards: initialCards, subTitles, b
                   {card.backImage && (
                     <div className="max-w-full overflow-x-auto rounded-xl bg-white p-2">
                       {/* eslint-disable-next-line @next/next/no-img-element -- statische afbeelding uit Notion */}
-                      <img src={card.backImage} alt={`Antwoord: ${card.front}`} className="max-h-44 max-w-full" />
+                      <img src={card.backImage} alt={`Answer: ${card.front}`} className="max-h-44 max-w-full" />
                     </div>
                   )}
                   {card.back && <p className="text-center font-serif text-xl leading-relaxed">{card.back}</p>}

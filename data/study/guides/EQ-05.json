@@ -1,0 +1,91 @@
+{
+  "module": "EQ-05",
+  "overview": [
+    "Company analysis connects what a business sells to the profit it earns. Start with **revenue drivers** (volume, price, market share), then ask how costs behave when revenue changes.",
+    "Costs that do not change with volume, such as rent or development spending, are **fixed**; costs that move with each unit sold are **variable**. The **contribution margin** is what each unit leaves after its variable costs, available to cover fixed costs and then generate profit.",
+    "The more of a company's costs are fixed, the more its operating profit swings when sales change. That is **operating leverage**, measured by the degree of operating leverage (DOL). Interest on debt adds a second, fixed layer: **financial leverage**, measured by the degree of financial leverage (DFL).",
+    "Leverage cuts both ways. High DOL and DFL magnify profit growth in good times and losses in bad times, which is why cyclical companies with high fixed costs look so volatile."
+  ],
+  "formulas": [
+    {
+      "name": "Degree of operating leverage",
+      "tex": "\\text{DOL} = \\frac{\\%\\Delta \\text{EBIT}}{\\%\\Delta \\text{Sales}} = \\frac{Q(P - V)}{Q(P - V) - F}",
+      "symbols": [
+        { "tex": "Q", "meaning": "units sold" },
+        { "tex": "P", "meaning": "price per unit" },
+        { "tex": "V", "meaning": "variable cost per unit" },
+        { "tex": "F", "meaning": "fixed operating costs" }
+      ],
+      "note": "The numerator is the total contribution margin; the denominator is EBIT."
+    },
+    {
+      "name": "Degree of financial leverage",
+      "tex": "\\text{DFL} = \\frac{\\%\\Delta \\text{Net income}}{\\%\\Delta \\text{EBIT}} = \\frac{\\text{EBIT}}{\\text{EBIT} - I}",
+      "symbols": [
+        { "tex": "I", "meaning": "interest expense" }
+      ]
+    },
+    {
+      "name": "Degree of total leverage",
+      "tex": "\\text{DTL} = \\text{DOL} \\times \\text{DFL}"
+    }
+  ],
+  "example": {
+    "title": "Leverage at a manufacturer",
+    "problem": "A company sells 10,000 units at 50 each. Variable cost is 30 per unit, fixed operating costs are 120,000 and interest expense is 30,000. What happens to EBIT and net income if sales rise by 10%?",
+    "steps": [
+      { "text": "Contribution margin:", "tex": "10{,}000 \\times (50 - 30) = 200{,}000" },
+      { "text": "EBIT:", "tex": "200{,}000 - 120{,}000 = 80{,}000" },
+      { "text": "Leverage measures:", "tex": "\\text{DOL} = \\frac{200{,}000}{80{,}000} = 2.5 \\qquad \\text{DFL} = \\frac{80{,}000}{80{,}000 - 30{,}000} = 1.6" },
+      { "text": "Total leverage:", "tex": "\\text{DTL} = 2.5 \\times 1.6 = 4.0" },
+      { "text": "A 10% rise in sales raises EBIT by \\(2.5 \\times 10\\% = 25\\%\\) and net income by \\(4.0 \\times 10\\% = 40\\%\\)." }
+    ],
+    "answer": "EBIT rises 25% and net income rises 40%."
+  },
+  "checks": [
+    {
+      "objective": "EQ-05.d",
+      "question": "A firm sells 5,000 units at 40 each. Variable cost is 25 per unit and fixed operating costs are 45,000. Its degree of operating leverage is closest to:",
+      "options": [
+        { "key": "A", "text": "1.67" },
+        { "key": "B", "text": "2.50" },
+        { "key": "C", "text": "0.40" }
+      ],
+      "answer": "B",
+      "reasoning": "Contribution margin is \\(5{,}000 \\times 15 = 75{,}000\\); EBIT is \\(75{,}000 - 45{,}000 = 30{,}000\\). DOL is \\(75{,}000 / 30{,}000 = 2.5\\). A divides by fixed costs; C is the ratio upside down."
+    },
+    {
+      "objective": "EQ-05.d",
+      "question": "EBIT is 60 and interest expense is 20. If EBIT rises by 10%, net income most likely rises by:",
+      "options": [
+        { "key": "A", "text": "15%" },
+        { "key": "B", "text": "10%" },
+        { "key": "C", "text": "6.7%" }
+      ],
+      "answer": "A",
+      "reasoning": "DFL is \\(60 / (60 - 20) = 1.5\\), so net income changes by \\(1.5 \\times 10\\% = 15\\%\\). Taxes do not change the percentage because they scale with pretax income."
+    },
+    {
+      "objective": "EQ-05.c",
+      "question": "Which company most likely has the highest operating leverage?",
+      "options": [
+        { "key": "A", "text": "A software company with large fixed development costs and very low cost per extra licence" },
+        { "key": "B", "text": "A retailer whose costs are mainly the goods it buys for resale" },
+        { "key": "C", "text": "A consultancy that pays its staff per project" }
+      ],
+      "answer": "A",
+      "reasoning": "Operating leverage comes from fixed costs. The software firm has mostly fixed costs, so each extra sale drops almost straight to EBIT. B and C have mainly variable costs."
+    }
+  ],
+  "mistakes": [
+    "Treating DOL as a fixed property of a company: it depends on the sales level it is measured at, and rises sharply near break-even.",
+    "Using EBIT in the numerator of DOL instead of the contribution margin.",
+    "Using total debt instead of interest expense in DFL.",
+    "Forgetting that leverage magnifies declines as much as increases."
+  ],
+  "review": [
+    "Tomorrow: rework the example with sales falling 10% and confirm net income falls 40%.",
+    "In 3 days: do the CFA-style questions for EQ-05.",
+    "In a week: pick two companies you know and argue which has higher operating leverage, and why."
+  ]
+}

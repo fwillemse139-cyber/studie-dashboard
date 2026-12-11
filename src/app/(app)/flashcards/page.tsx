@@ -22,7 +22,7 @@ async function Content() {
     <div className="mx-auto max-w-3xl px-5 py-8 lg:px-10 lg:py-10">
       <h1 className="text-3xl font-semibold tracking-tight">Flashcards</h1>
       <p className="mt-2 text-ink-soft">
-        Snelle active recall per hoofdstuk. Kaarten die je niet wist komen aan het eind van de stapel terug.
+        Quick active recall per chapter. Cards you did not know come back at the end of the deck.
       </p>
       <ul className="mt-6 space-y-3">
         {chapters.map((c, i) => {
@@ -33,7 +33,7 @@ async function Content() {
                 <Layers className="size-6 shrink-0 text-pen" aria-hidden />
                 <div className="min-w-0 flex-1">
                   <p className="font-semibold group-hover:text-pen">{i + 1}. {c.title}</p>
-                  <p className="text-sm text-ink-faint">{n} kaarten · beheersing {chapterMastery(c, progress)}%</p>
+                  <p className="text-sm text-ink-faint">{n} cards · mastery {chapterMastery(c, progress)}%</p>
                 </div>
                 <ArrowRight className="size-5 text-ink-faint group-hover:text-pen" aria-hidden />
               </Link>

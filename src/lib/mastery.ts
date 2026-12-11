@@ -18,16 +18,16 @@ import type {
 const ALPHA = 0.35;
 
 export const MASTERY_BANDS = [
-  { min: 85, label: "Beheerst", tone: "strong" },
-  { min: 65, label: "Op weg", tone: "ok" },
-  { min: 40, label: "Wankel", tone: "shaky" },
-  { min: 0, label: "Zwak", tone: "weak" },
+  { min: 85, label: "Mastered", tone: "strong" },
+  { min: 65, label: "On track", tone: "ok" },
+  { min: 40, label: "Shaky", tone: "shaky" },
+  { min: 0, label: "Weak", tone: "weak" },
 ] as const;
 
 export type MasteryTone = (typeof MASTERY_BANDS)[number]["tone"] | "new";
 
 export function masteryBand(m: SubchapterMastery | undefined) {
-  if (!m || m.attempts === 0) return { label: "Nog niet geoefend", tone: "new" as MasteryTone };
+  if (!m || m.attempts === 0) return { label: "Not practised yet", tone: "new" as MasteryTone };
   const band = MASTERY_BANDS.find((b) => m.score >= b.min)!;
   return { label: band.label, tone: band.tone as MasteryTone };
 }
@@ -49,7 +49,7 @@ export function daysSince(iso: string | null, now = new Date()): number | null {
   return Math.round((startOfDay(now) - startOfDay(new Date(iso))) / 86_400_000);
 }
 
-export const pluralDays = (n: number) => `${n} ${n === 1 ? "dag" : "dagen"}`;
+export const pluralDays = (n: number) => `${n} ${n === 1 ? "day" : "days"}`;
 
 /**
  * Herhaalinterval in dagen, op basis van beheersing (vereenvoudigde
@@ -122,15 +122,15 @@ export function reviewAdvice(course: Course, progress: UserProgress, now = new D
     const reasons: string[] = [];
     if (misses > 0) {
       priority += 20 + misses * 5;
-      reasons.push(`${misses} ${misses === 1 ? "vraag" : "vragen"} fout beantwoord`);
+      reasons.push(`${misses} ${misses === 1 ? "question" : "questions"} answered wrong`);
     }
     if (overdue >= 0 && since !== null) {
       priority += 10 + overdue * 3;
-      reasons.push(since === 0 ? "vandaag gepland" : `${pluralDays(since)} niet geoefend`);
+      reasons.push(since === 0 ? "due today" : `not practised for ${pluralDays(since)}`);
     }
     if (m.score < 50) {
       priority += (50 - m.score) / 2;
-      reasons.push(`beheersing ${m.score}%`);
+      reasons.push(`mastery ${m.score}%`);
     }
     if (priority > 0) {
       out.push({ subchapter: sub, chapterTitle: chapterTitle.get(sub.chapterId) ?? "", reason: reasons.join(", "), priority, mastery: m });

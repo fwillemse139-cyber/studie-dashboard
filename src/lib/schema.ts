@@ -83,6 +83,11 @@ export const TheoryBlockSchema = z.discriminatedUnion("type", [
     diagramDescription: z.string().optional(),
   }),
   z.object({
+    /** Formule uit een Notion-vergelijkingsblok (LaTeX), weergegeven met KaTeX. */
+    type: z.literal("equation"),
+    latex: z.string(),
+  }),
+  z.object({
     /** Afbeelding uit Notion (bv. een formule), lokaal opgeslagen in public/. */
     type: z.literal("image"),
     src: z.string(),

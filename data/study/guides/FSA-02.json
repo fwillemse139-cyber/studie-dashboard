@@ -1,0 +1,90 @@
+{
+  "module": "FSA-02",
+  "overview": [
+    "The income statement shows performance over a period: revenue, the expenses incurred to earn it, and the resulting profit. Revenue is recognised when the company satisfies a performance obligation to a customer, not necessarily when cash is received. Cash received in advance is a liability, **unearned revenue**, until the service is delivered.",
+    "Some costs are **capitalised** (recorded as an asset and spread over future periods through depreciation or amortisation); others are **expensed** straight away. That choice shifts profit between periods without changing total cash.",
+    "**Earnings per share** puts profit on a per-share basis. Basic EPS uses the shares actually outstanding. Diluted EPS asks: what if every option, warrant and convertible that would lower EPS were turned into shares? Securities that would raise EPS (**antidilutive**) are left out.",
+    "**Common-size analysis** expresses every line as a percentage of revenue, so companies of different sizes, or the same company over time, can be compared at a glance."
+  ],
+  "formulas": [
+    {
+      "name": "Basic EPS",
+      "tex": "\\text{Basic EPS} = \\frac{\\text{Net income} - \\text{Preferred dividends}}{\\text{Weighted average common shares}}"
+    },
+    {
+      "name": "Treasury stock method (options and warrants)",
+      "tex": "\\text{New shares} = n - \\frac{n \\times X}{\\bar{P}}",
+      "symbols": [
+        { "tex": "n", "meaning": "number of shares the options convert into" },
+        { "tex": "X", "meaning": "exercise price" },
+        { "tex": "\\bar{P}", "meaning": "average market price over the period" }
+      ],
+      "note": "Only options that are in the money (\\(\\bar{P} > X\\)) are dilutive."
+    },
+    {
+      "name": "If-converted method (convertible debt)",
+      "tex": "\\text{Diluted EPS} = \\frac{\\text{NI} - \\text{Pref. div.} + \\text{Interest} \\times (1 - t)}{\\text{Weighted avg. shares} + \\text{Shares from conversion}}",
+      "symbols": [
+        { "tex": "t", "meaning": "tax rate: interest saved on conversion is after tax" }
+      ],
+      "note": "For convertible preferred shares, add back the preferred dividends instead (no tax adjustment)."
+    }
+  ],
+  "example": {
+    "title": "Diluted EPS with convertible bonds",
+    "problem": "Net income is 5,000,000 and there are no preferred shares. The weighted average share count is 2,000,000. The company has convertible bonds with a par value of 4,000,000 and a 5% coupon, convertible into 200,000 shares. The tax rate is 25%. Calculate basic and diluted EPS.",
+    "steps": [
+      { "text": "Basic EPS:", "tex": "\\frac{5{,}000{,}000}{2{,}000{,}000} = 2.50" },
+      { "text": "If converted, the company saves the interest, after tax:", "tex": "4{,}000{,}000 \\times 5\\% \\times (1 - 0.25) = 150{,}000" },
+      { "text": "Diluted EPS adds the after-tax interest to the numerator and the new shares to the denominator:", "tex": "\\frac{5{,}000{,}000 + 150{,}000}{2{,}000{,}000 + 200{,}000} = 2.34" },
+      { "text": "2.34 is below basic EPS of 2.50, so the bonds are dilutive and are included." }
+    ],
+    "answer": "Basic EPS is 2.50 and diluted EPS is about 2.34."
+  },
+  "checks": [
+    {
+      "objective": "FSA-02.d",
+      "question": "Net income is 3,000,000. The company paid 600,000 in dividends on convertible preferred shares, which convert into 100,000 common shares. The weighted average common share count is 1,000,000. Diluted EPS is closest to:",
+      "options": [
+        { "key": "A", "text": "2.40" },
+        { "key": "B", "text": "2.73" },
+        { "key": "C", "text": "2.18" }
+      ],
+      "answer": "A",
+      "reasoning": "Basic EPS is \\((3{,}000{,}000 - 600{,}000) / 1{,}000{,}000 = 2.40\\). If converted, EPS would be \\(3{,}000{,}000 / 1{,}100{,}000 = 2.73\\), which is higher, so the preferred shares are antidilutive and excluded. Diluted EPS equals basic EPS."
+    },
+    {
+      "objective": "FSA-02.a",
+      "question": "On 1 October a customer pays 12,000 in advance for a 12-month service. At the 31 December year end, the company most likely reports:",
+      "options": [
+        { "key": "A", "text": "revenue of 12,000." },
+        { "key": "B", "text": "revenue of 3,000 and a liability of 9,000." },
+        { "key": "C", "text": "no revenue until the full service period ends." }
+      ],
+      "answer": "B",
+      "reasoning": "Three of the twelve months have been delivered, so 3,000 is earned. The remaining 9,000 is still owed to the customer as service and is shown as unearned revenue, a liability."
+    },
+    {
+      "objective": "FSA-02.f",
+      "question": "Revenue is 800, cost of sales is 520 and selling, general and administrative expenses are 150. The gross profit margin is closest to:",
+      "options": [
+        { "key": "A", "text": "65.0%" },
+        { "key": "B", "text": "16.3%" },
+        { "key": "C", "text": "35.0%" }
+      ],
+      "answer": "C",
+      "reasoning": "Gross profit is \\(800 - 520 = 280\\), and \\(280 / 800 = 35\\%\\). B is the operating margin (it also deducts SG&A); A is cost of sales as a share of revenue."
+    }
+  ],
+  "mistakes": [
+    "Forgetting to subtract preferred dividends in basic EPS.",
+    "Adding back the full interest on convertible debt instead of the after-tax interest.",
+    "Including antidilutive securities, which would raise EPS. Always compare with basic EPS first.",
+    "Using year-end shares instead of the weighted average for the period."
+  ],
+  "review": [
+    "Tomorrow: redo the convertible bond example, then change the tax rate to 30% and recalculate.",
+    "In 3 days: do the CFA-style questions for FSA-02 and check every EPS answer for dilution.",
+    "In a week: build a common-size income statement from any annual report and compare two years."
+  ]
+}

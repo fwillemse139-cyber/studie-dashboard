@@ -25,10 +25,15 @@ import type { AssetSink } from "./assets";
 
 type Log = (msg: string) => void;
 
-/** Rich text -> string met **vet** en ==markering== (ons inline-formaat). */
+/**
+ * Rich text -> string met **vet**, ==markering== en \(inline formules\)
+ * (ons inline-formaat). Inline Notion-vergelijkingen krijgen \( \) zodat ze als
+ * formule worden weergegeven en niet botsen met dollarbedragen in de tekst.
+ */
 export function richTextToString(rt: RichTextItemResponse[]): string {
   return rt
     .map((t) => {
+      if (t.type === "equation") return `\\(${t.equation.expression}\\)`;
       let s = t.plain_text;
       if (!s.trim()) return s;
       const { bold, color } = t.annotations;
@@ -118,7 +123,7 @@ async function toTheoryBlocks(client: Client, blocks: BlockObjectResponse[], log
         break;
       }
       case "equation":
-        out.push({ type: "paragraph", text: b.equation.expression });
+        out.push({ type: "equation", latex: b.equation.expression });
         break;
       case "code":
         out.push({ type: "callout", tone: "example", text: plain(b.code.rich_text) });

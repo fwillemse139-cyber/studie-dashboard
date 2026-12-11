@@ -57,3 +57,12 @@ test("CFA-structuur: onderwerpen -> modules, vette titels + formules worden kern
   assert.equal(terms["Continuous Compounding"].definition, "FV=PVe");
   assert.ok(logs.some((l) => l.includes("Pyhton codes") && l.includes("overgeslagen")));
 });
+
+test("inline Notion equations become \\( \\) formula markup", async () => {
+  const { richTextToString } = await import("./pipeline/notion");
+  const rt = [
+    { type: "text", plain_text: "Full price is ", annotations: { bold: false, color: "default" } },
+    { type: "equation", plain_text: "PV + AI", equation: { expression: "PV^{full} = PV + AI" }, annotations: { bold: false, color: "default" } },
+  ] as unknown as Parameters<typeof richTextToString>[0];
+  assert.equal(richTextToString(rt), "Full price is \\(PV^{full} = PV + AI\\)");
+});

@@ -21,7 +21,7 @@ interface Props {
 
 type Answer = { result: AttemptResult; selected?: string; text?: string };
 
-const RESULT_LABEL: Record<AttemptResult, string> = { 1: "Goed", 0.5: "Deels goed", 0: "Fout" };
+const RESULT_LABEL: Record<AttemptResult, string> = { 1: "Correct", 0.5: "Partly correct", 0: "Wrong" };
 const RESULT_ACTIVE: Record<AttemptResult, string> = {
   1: "border-green bg-green-soft text-green",
   0.5: "border-amber bg-amber-soft text-amber",
@@ -67,7 +67,7 @@ export function Quiz({ title, scope, targetId, questions: initial, subTitles, ba
   if (questions.length === 0) {
     return (
       <Shell title={title} backHref={backHref}>
-        <p className="mt-8 text-ink-soft">Voor deze selectie zijn nog geen toetsvragen. Draai een sync om vragen te genereren, of kies een ander onderdeel.</p>
+        <p className="mt-8 text-ink-soft">There are no quiz questions for this selection yet. Run a sync to generate questions, or choose another module.</p>
       </Shell>
     );
   }
@@ -79,7 +79,7 @@ export function Quiz({ title, scope, targetId, questions: initial, subTitles, ba
   return (
     <Shell title={title} backHref={backHref}>
       <div className="mt-6 flex items-center gap-3 text-sm text-ink-faint">
-        <span className="tabular-nums">Vraag {index + 1} van {questions.length}</span>
+        <span className="tabular-nums">Question {index + 1} of {questions.length}</span>
         <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-2">
           <div className="h-full rounded-full bg-pen transition-[width] duration-300" style={{ width: `${(index / questions.length) * 100}%` }} />
         </div>
@@ -87,7 +87,7 @@ export function Quiz({ title, scope, targetId, questions: initial, subTitles, ba
 
       <section key={q.id} className="mt-6 rounded-2xl border border-line bg-surface p-6 md:p-8" aria-live="polite">
         <p className="text-sm text-ink-faint">
-          {subTitles[q.subchapterId]} · {q.type === "mc" ? "Meerkeuze" : "Open vraag"} · {q.difficulty}
+          {subTitles[q.subchapterId]} · {q.type === "mc" ? "Multiple choice" : "Open question"} · {q.difficulty}
         </p>
         <h2 className="mt-2 font-serif text-xl leading-snug md:text-2xl">{q.prompt}</h2>
         {q.type === "mc" ? (
@@ -111,10 +111,10 @@ function Shell({ title, backHref, children }: { title: string; backHref: string;
     <div className="mx-auto max-w-3xl px-5 py-8 lg:py-10">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-sm text-ink-faint">Oefentoets</p>
+          <p className="text-sm text-ink-faint">Practice quiz</p>
           <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">{title}</h1>
         </div>
-        <Link href={backHref} className="rounded-lg p-2 text-ink-faint hover:bg-surface-2 hover:text-ink" aria-label="Toets stoppen">
+        <Link href={backHref} className="rounded-lg p-2 text-ink-faint hover:bg-surface-2 hover:text-ink" aria-label="Stop quiz">
           <X className="size-5" />
         </Link>
       </div>
@@ -128,7 +128,7 @@ function NextButton({ onClick, last }: { onClick: () => void; last: boolean }) {
   useEffect(() => ref.current?.focus(), []);
   return (
     <button ref={ref} onClick={onClick} className="inline-flex items-center gap-2 rounded-xl bg-pen px-5 py-2.5 font-medium text-white hover:brightness-110 dark:text-[#10172a]">
-      {last ? "Bekijk resultaat" : "Volgende vraag"} <ArrowRight className="size-4" aria-hidden />
+      {last ? "See result" : "Next question"} <ArrowRight className="size-4" aria-hidden />
     </button>
   );
 }
@@ -186,7 +186,7 @@ function McQuestion({ q, answer, onAnswer }: { q: MultipleChoiceQuestion; answer
       })}
       {done && (
         <li className={`pt-2 text-sm font-medium ${answer.result === 1 ? "text-green" : "text-red"}`}>
-          {answer.result === 1 ? "Goed beantwoord." : "Niet goed. Deze vraag komt terug in je herhaling."}
+          {answer.result === 1 ? "Correct." : "Not quite. This question will come back in your reviews."}
         </li>
       )}
     </ul>
@@ -204,14 +204,14 @@ function OpenQuestionView({ q, answer, onAnswer }: { q: OpenQuestion; answer?: A
 
   return (
     <div className="mt-6">
-      <label htmlFor={`a-${q.id}`} className="text-sm font-medium">Jouw antwoord</label>
+      <label htmlFor={`a-${q.id}`} className="text-sm font-medium">Your answer</label>
       <textarea
         id={`a-${q.id}`}
         value={text}
         onChange={(e) => setText(e.target.value)}
         disabled={revealed}
         rows={5}
-        placeholder="Schrijf je antwoord zoals je het op het tentamen zou doen…"
+        placeholder="Write your answer as you would in the exam…"
         className="mt-1.5 w-full rounded-xl border border-line bg-paper px-4 py-3 font-serif text-[1.05rem] leading-relaxed focus:border-pen focus:outline-none disabled:opacity-80"
       />
       {!revealed ? (
@@ -219,22 +219,22 @@ function OpenQuestionView({ q, answer, onAnswer }: { q: OpenQuestion; answer?: A
           onClick={() => setRevealed(true)}
           className="mt-3 inline-flex items-center gap-2 rounded-xl border border-line px-4 py-2 font-medium hover:bg-surface-2"
         >
-          <Eye className="size-4" aria-hidden /> {text.trim() ? "Vergelijk met modelantwoord" : "Toon modelantwoord"}
+          <Eye className="size-4" aria-hidden /> {text.trim() ? "Compare with model answer" : "Show model answer"}
         </button>
       ) : (
         <div className="mt-5 space-y-5">
           <div className="rounded-xl bg-surface-2 p-4">
-            <p className="text-sm font-semibold">Modelantwoord</p>
+            <p className="text-sm font-semibold">Model answer</p>
             {q.modelAnswer && <p className="mt-1.5 font-serif leading-relaxed">{q.modelAnswer}</p>}
             {q.modelImage && (
               <div className="mt-2 max-w-full overflow-x-auto rounded-lg border border-line bg-white p-2">
                 {/* eslint-disable-next-line @next/next/no-img-element -- statische afbeelding uit Notion */}
-                <img src={q.modelImage} alt="Modelantwoord" className="max-h-64 max-w-full" />
+                <img src={q.modelImage} alt="Model answer" className="max-h-64 max-w-full" />
               </div>
             )}
           </div>
           <fieldset>
-            <legend className="text-sm font-semibold">Kijk je eigen antwoord na: wat zat erin?</legend>
+            <legend className="text-sm font-semibold">Mark your own answer: what did it include?</legend>
             <ul className="mt-2 space-y-2">
               {q.rubric.map((r, i) => (
                 <li key={i}>
@@ -253,7 +253,7 @@ function OpenQuestionView({ q, answer, onAnswer }: { q: OpenQuestion; answer?: A
             </ul>
           </fieldset>
           <div>
-            <p className="text-sm font-semibold">Jouw oordeel</p>
+            <p className="text-sm font-semibold">Your verdict</p>
             <div className="mt-2 flex flex-wrap gap-2">
               {([1, 0.5, 0] as AttemptResult[]).map((r) => {
                 const active = answer?.result === r;
@@ -269,7 +269,7 @@ function OpenQuestionView({ q, answer, onAnswer }: { q: OpenQuestion; answer?: A
                 );
               })}
             </div>
-            {!answer && <p className="mt-2 text-xs text-ink-faint">Suggestie op basis van je vinkjes: {RESULT_LABEL[suggested].toLowerCase()}.</p>}
+            {!answer && <p className="mt-2 text-xs text-ink-faint">Suggestion based on your ticks: {RESULT_LABEL[suggested].toLowerCase()}.</p>}
           </div>
         </div>
       )}
@@ -297,15 +297,15 @@ function Results({
   return (
     <Shell title={title} backHref={backHref}>
       <section className="mt-8 rounded-2xl border border-line bg-surface p-6 md:p-8">
-        <p className="text-sm text-ink-faint">Resultaat</p>
+        <p className="text-sm text-ink-faint">Result</p>
         <p className="mt-1 text-5xl font-semibold tracking-tight tabular-nums">
           <span className={pct >= 70 ? "text-green" : pct >= 50 ? "text-amber" : "text-red"}>{pct}%</span>
         </p>
         <p className="mt-2 text-ink-soft">
-          {pct >= 85 ? "Uitstekend. Dit zit erin." : pct >= 70 ? "Goed bezig. Nog even de fouten doornemen." : pct >= 50 ? "Op de goede weg. Herlees de lesstof bij je fouten." : "Dit onderdeel vraagt nog aandacht. Lees de stof opnieuw en oefen morgen nog eens."}
+          {pct >= 85 ? "Excellent. You know this." : pct >= 70 ? "Good work. Go over your mistakes once more." : pct >= 50 ? "On the right track. Reread the material behind your mistakes." : "This module needs more attention. Study it again and practise again tomorrow."}
         </p>
 
-        <h2 className="mt-6 text-sm font-semibold">Beheersing bijgewerkt</h2>
+        <h2 className="mt-6 text-sm font-semibold">Mastery updated</h2>
         <ul className="mt-2 space-y-1.5" aria-live="polite">
           {subs.map((id) => {
             const before = saved?.before[id];
@@ -317,43 +317,43 @@ function Results({
                 <span className="shrink-0 tabular-nums text-ink-soft">
                   {saved ? (
                     <>
-                      {before ?? "nieuw"} → <strong className="text-ink">{after}%</strong>
+                      {before ?? "new"} → <strong className="text-ink">{after}%</strong>
                       {diff !== null && diff !== 0 && <span className={`ml-1.5 ${diff > 0 ? "text-green" : "text-red"}`}>{diff > 0 ? `+${diff}` : diff}</span>}
                     </>
-                  ) : saveError ? <span className="text-red">niet opgeslagen</span> : "opslaan…"}
+                  ) : saveError ? <span className="text-red">not saved</span> : "saving…"}
                 </span>
               </li>
             );
           })}
         </ul>
-        {saveError && <p className="mt-3 text-sm text-red">Opslaan mislukt: {saveError}. Je resultaat is niet verwerkt.</p>}
+        {saveError && <p className="mt-3 text-sm text-red">Saving failed: {saveError}. Your result was not recorded.</p>}
 
         <div className="mt-6 flex flex-wrap gap-2">
           <Link href={retryHref} className="inline-flex items-center gap-2 rounded-xl border border-line px-4 py-2 font-medium hover:bg-surface-2">
-            <RotateCcw className="size-4" aria-hidden /> Nieuwe ronde
+            <RotateCcw className="size-4" aria-hidden /> New round
           </Link>
           {wrong > 0 && (
             <Link href="/toets?scope=smart" className="inline-flex items-center gap-2 rounded-xl bg-pen px-4 py-2 font-medium text-white hover:brightness-110 dark:text-[#10172a]">
-              Herhaal je fouten
+              Review your mistakes
             </Link>
           )}
-          <Link href="/" className="inline-flex items-center gap-2 rounded-xl px-4 py-2 font-medium text-pen hover:bg-pen-soft">Naar overzicht</Link>
+          <Link href="/" className="inline-flex items-center gap-2 rounded-xl px-4 py-2 font-medium text-pen hover:bg-pen-soft">Back to overview</Link>
         </div>
       </section>
 
-      <h2 className="mt-8 font-semibold">Je antwoorden</h2>
+      <h2 className="mt-8 font-semibold">Your answers</h2>
       <ul className="mt-3 space-y-2">
         {questions.map((q) => {
           const a = answers[q.id];
           const r = a?.result ?? 0;
           return (
             <li key={q.id} className="flex items-start gap-3 rounded-xl border border-line bg-surface px-4 py-3">
-              {r === 1 ? <CircleCheck className="mt-0.5 size-5 shrink-0 text-green" aria-label="Goed" /> : <CircleX className={`mt-0.5 size-5 shrink-0 ${r === 0.5 ? "text-amber" : "text-red"}`} aria-label={RESULT_LABEL[r]} />}
+              {r === 1 ? <CircleCheck className="mt-0.5 size-5 shrink-0 text-green" aria-label="Correct" /> : <CircleX className={`mt-0.5 size-5 shrink-0 ${r === 0.5 ? "text-amber" : "text-red"}`} aria-label={RESULT_LABEL[r]} />}
               <div className="min-w-0">
                 <p className="text-[0.95rem]">{q.prompt}</p>
                 {q.type === "mc" && r < 1 && (
                   <p className="mt-1 text-sm text-ink-soft">
-                    Juist antwoord: {q.options.find((o) => o.id === q.correctOptionId)?.text}
+                    Correct answer: {q.options.find((o) => o.id === q.correctOptionId)?.text}
                   </p>
                 )}
               </div>

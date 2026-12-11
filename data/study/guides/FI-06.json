@@ -1,0 +1,91 @@
+{
+  "module": "FI-06",
+  "overview": [
+    "A bond is a set of promised cash flows: a coupon every period and the principal at maturity. Its price is simply the present value of those cash flows, discounted at the rate investors require for that risk, the **market discount rate**.",
+    "Turn this around and you get the **yield to maturity**: the single discount rate that makes the present value of the cash flows equal to today's price. YTM is the bond's internal rate of return, assuming every payment arrives on time and coupons can be reinvested at that same yield.",
+    "Compare the coupon rate with the market discount rate to see where the price lands. Coupon above the required yield means a **premium** (price above par); coupon below means a **discount**; equal means **par**. As maturity approaches, a premium or discount bond drifts towards par: **pull to par**.",
+    "Bonds usually trade between coupon dates. The buyer then pays the seller the coupon interest that has built up so far (**accrued interest**). Dealers quote the **flat price**; the buyer actually pays the **full price**, which is flat price plus accrued interest.",
+    "Price sensitivity follows a few patterns: lower coupons and longer maturities make a bond more sensitive to yield changes, and for the same change in yield the price rises more than it falls (**convexity**)."
+  ],
+  "formulas": [
+    {
+      "name": "Bond price",
+      "tex": "PV = \\frac{PMT}{(1+r)^1} + \\frac{PMT}{(1+r)^2} + \\cdots + \\frac{PMT + FV}{(1+r)^N}",
+      "symbols": [
+        { "tex": "PV", "meaning": "price of the bond today" },
+        { "tex": "PMT", "meaning": "coupon payment per period" },
+        { "tex": "FV", "meaning": "par value, repaid at maturity" },
+        { "tex": "r", "meaning": "market discount rate per period" },
+        { "tex": "N", "meaning": "number of periods to maturity" }
+      ],
+      "note": "For a semiannual bond, halve the annual coupon and the annual rate, and double the number of years."
+    },
+    {
+      "name": "Accrued interest and full price",
+      "tex": "AI = \\frac{t}{T} \\times PMT \\qquad PV^{\\text{full}} = PV^{\\text{flat}} + AI",
+      "symbols": [
+        { "tex": "t", "meaning": "days from the last coupon date to settlement" },
+        { "tex": "T", "meaning": "days in the coupon period" },
+        { "tex": "PMT", "meaning": "coupon for one period (not the annual coupon)" }
+      ]
+    }
+  ],
+  "example": {
+    "title": "Pricing a bond that trades at a discount",
+    "problem": "A 5-year bond with a par value of 100 pays a 4% coupon once a year. Investors require 5% for this bond. What is its price?",
+    "steps": [
+      { "text": "Identify the inputs: \\(PMT = 4\\), \\(FV = 100\\), \\(r = 5\\%\\), \\(N = 5\\)." },
+      { "text": "Value the five coupons as an annuity:", "tex": "4 \\times \\frac{1 - 1.05^{-5}}{0.05} = 4 \\times 4.3295 = 17.318" },
+      { "text": "Value the principal received in year 5:", "tex": "\\frac{100}{1.05^{5}} = 78.353" },
+      { "text": "Add the two parts.", "tex": "PV = 17.318 + 78.353 = 95.67" },
+      { "text": "Sense check: the coupon (4%) is below the required yield (5%), so the bond must trade below par. It does." }
+    ],
+    "answer": "The bond is worth about 95.67 per 100 of par."
+  },
+  "checks": [
+    {
+      "objective": "FI-06.b",
+      "question": "A bond pays a 6% annual coupon. Comparable bonds currently yield 4.5%. The bond most likely trades:",
+      "options": [
+        { "key": "A", "text": "at par." },
+        { "key": "B", "text": "at a discount." },
+        { "key": "C", "text": "at a premium." }
+      ],
+      "answer": "C",
+      "reasoning": "The coupon (6%) is higher than the required yield (4.5%). Investors pay more than par for the above-market coupons, so the price is above par: a premium."
+    },
+    {
+      "objective": "FI-06.c",
+      "question": "A bond with a 5% annual coupon rate pays coupons semiannually. Settlement is 45 days into a 180-day coupon period and the quoted (flat) price is 98.20 per 100 par. The full price is closest to:",
+      "options": [
+        { "key": "A", "text": "98.83" },
+        { "key": "B", "text": "99.45" },
+        { "key": "C", "text": "97.58" }
+      ],
+      "answer": "A",
+      "reasoning": "The semiannual coupon is 2.50. Accrued interest is \\(45/180 \\times 2.50 = 0.625\\), so the full price is \\(98.20 + 0.625 = 98.825\\). B uses the annual coupon of 5; C subtracts accrued interest instead of adding it."
+    },
+    {
+      "objective": "FI-06.f",
+      "question": "Market discount rates rise by 1 percentage point. Which bond's price most likely falls by the largest percentage?",
+      "options": [
+        { "key": "A", "text": "10-year bond with a 6% coupon" },
+        { "key": "B", "text": "10-year bond with a 2% coupon" },
+        { "key": "C", "text": "5-year bond with a 2% coupon" }
+      ],
+      "answer": "B",
+      "reasoning": "A lower coupon puts more of the value in the distant principal payment, and a longer maturity pushes that payment further out. B combines both, so it is the most sensitive."
+    }
+  ],
+  "mistakes": [
+    "Using the annual coupon in the accrued interest formula for a semiannual bond. Use the coupon for one period.",
+    "Mixing up flat and full price. The quoted price is the flat price; the buyer pays the full price.",
+    "Assuming a fixed coupon means a fixed price. The coupon is fixed, the price moves whenever required yields change.",
+    "Forgetting that the final cash flow is coupon plus principal."
+  ],
+  "review": [
+    "Tomorrow: redo the worked example on paper without looking, then check each step.",
+    "In 3 days: answer the CFA-style questions for FI-06 and note which mistake type caught you.",
+    "In a week: explain to yourself, out loud, why a premium bond's price falls towards par as it ages."
+  ]
+}

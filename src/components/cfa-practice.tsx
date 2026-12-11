@@ -11,17 +11,17 @@ type Answer = { selected: string; confidence: Confidence; correct: boolean; erro
 type SaveState = "idle" | "saving" | "saved" | "error";
 
 const CONFIDENCE: { value: Confidence; label: string }[] = [
-  { value: 1, label: "Gok" },
-  { value: 2, label: "Twijfel" },
-  { value: 3, label: "Zeker" },
+  { value: 1, label: "Guess" },
+  { value: 2, label: "Unsure" },
+  { value: 3, label: "Sure" },
 ];
 
 const ERRORS: { value: ErrorType; label: string }[] = [
-  { value: "concept", label: "Begrip" },
-  { value: "calculation", label: "Rekenfout" },
-  { value: "formula", label: "Formule" },
-  { value: "reading", label: "Verkeerd gelezen" },
-  { value: "other", label: "Anders" },
+  { value: "concept", label: "Concept" },
+  { value: "calculation", label: "Calculation" },
+  { value: "formula", label: "Formula" },
+  { value: "reading", label: "Misread" },
+  { value: "other", label: "Other" },
 ];
 
 export function CfaPractice({ title, questions, retryHref }: { title: string; questions: CfaQuestion[]; retryHref: string }) {
@@ -39,7 +39,7 @@ export function CfaPractice({ title, questions, retryHref }: { title: string; qu
   if (round.length === 0) {
     return (
       <Shell title={title}>
-        <p className="mt-8 text-ink-soft">Voor deze selectie zijn nog geen vragen.</p>
+        <p className="mt-8 text-ink-soft">There are no questions for this selection yet.</p>
       </Shell>
     );
   }
@@ -71,7 +71,7 @@ export function CfaPractice({ title, questions, retryHref }: { title: string; qu
   return (
     <Shell title={title}>
       <div className="mt-6 flex items-center gap-3 text-sm text-ink-faint">
-        <span className="tabular-nums">Vraag {index + 1} van {round.length}</span>
+        <span className="tabular-nums">Question {index + 1} of {round.length}</span>
         <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-2">
           <div className="h-full rounded-full bg-pen transition-[width] duration-300" style={{ width: `${(index / round.length) * 100}%` }} />
         </div>
@@ -80,7 +80,7 @@ export function CfaPractice({ title, questions, retryHref }: { title: string; qu
       <section key={q.id} className="mt-6 rounded-2xl border border-line bg-surface p-6 md:p-8" aria-live="polite">
         <p className="text-sm text-ink-faint">
           {q.losCode ?? q.moduleId} · {"●".repeat(q.difficulty)}
-          <span className="sr-only">moeilijkheid {q.difficulty} van 3</span>
+          <span className="sr-only">difficulty {q.difficulty} of 3</span>
         </p>
         <h2 className="mt-2 font-serif text-xl leading-snug md:text-2xl">{q.text}</h2>
 
@@ -122,7 +122,7 @@ export function CfaPractice({ title, questions, retryHref }: { title: string; qu
 
         {!answer && picked && (
           <div className="mt-5">
-            <p className="text-sm font-semibold">Hoe zeker ben je?</p>
+            <p className="text-sm font-semibold">How sure are you?</p>
             <div className="mt-2 flex flex-wrap gap-2">
               {CONFIDENCE.map((c) => (
                 <button key={c.value} onClick={() => confirm(c.value)} className="rounded-xl border-2 border-line px-4 py-2 font-medium hover:border-pen hover:bg-pen-soft/50">
@@ -138,24 +138,24 @@ export function CfaPractice({ title, questions, retryHref }: { title: string; qu
             <p className={`text-sm font-medium ${answer.correct ? "text-green" : "text-red"}`}>
               {answer.correct
                 ? answer.confidence === 1
-                  ? "Goed, maar gegokt. Deze komt nog eens terug."
-                  : "Goed beantwoord."
+                  ? "Correct, but guessed. This one will come back."
+                  : "Correct."
                 : answer.confidence === 3
-                  ? "Fout terwijl je zeker was: dit is een belangrijke om te herhalen."
-                  : "Niet goed. Deze vraag komt in je volgende ronde als eerste terug."}
+                  ? "Wrong while you were sure: an important one to review."
+                  : "Not quite. This question comes back first in your next round."}
             </p>
             <div className="rounded-xl bg-surface-2 p-4">
-              <p className="text-sm font-semibold">Uitleg</p>
+              <p className="text-sm font-semibold">Explanation</p>
               <p className="mt-1.5 leading-relaxed">{q.explanation}</p>
               {q.losSummary && (
                 <p className="mt-3 text-sm text-ink-soft">
-                  Leerdoel {q.losCode}: {q.losSummary}
+                  Objective {q.losCode}: {q.losSummary}
                 </p>
               )}
             </div>
             {!answer.correct && (
               <fieldset>
-                <legend className="text-sm font-semibold">Waar ging het mis? (optioneel)</legend>
+                <legend className="text-sm font-semibold">What went wrong? (optional)</legend>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {ERRORS.map((e) => {
                     const active = answer.errorType === e.value;
@@ -191,10 +191,10 @@ function Shell({ title, children }: { title: string; children: React.ReactNode }
     <div className="mx-auto max-w-3xl px-5 py-8 lg:py-10">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-sm text-ink-faint">CFA-oefenvragen</p>
+          <p className="text-sm text-ink-faint">CFA-style questions</p>
           <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">{title}</h1>
         </div>
-        <Link href="/oefenen" className="rounded-lg p-2 text-ink-faint hover:bg-surface-2 hover:text-ink" aria-label="Ronde stoppen">
+        <Link href="/oefenen" className="rounded-lg p-2 text-ink-faint hover:bg-surface-2 hover:text-ink" aria-label="Stop round">
           <X className="size-5" />
         </Link>
       </div>
@@ -208,7 +208,7 @@ function NextButton({ onClick, last }: { onClick: () => void; last: boolean }) {
   useEffect(() => ref.current?.focus(), []);
   return (
     <button ref={ref} onClick={onClick} className="inline-flex items-center gap-2 rounded-xl bg-pen px-5 py-2.5 font-medium text-white hover:brightness-110 dark:text-[#10172a]">
-      {last ? "Bekijk resultaat" : "Volgende vraag"} <ArrowRight className="size-4" aria-hidden />
+      {last ? "See result" : "Next question"} <ArrowRight className="size-4" aria-hidden />
     </button>
   );
 }
@@ -231,52 +231,52 @@ function Results({
   return (
     <Shell title={title}>
       <section className="mt-8 rounded-2xl border border-line bg-surface p-6 md:p-8">
-        <p className="text-sm text-ink-faint">Resultaat</p>
+        <p className="text-sm text-ink-faint">Result</p>
         <p className="mt-1 text-5xl font-semibold tracking-tight tabular-nums">
           <span className={pct >= 70 ? "text-green" : pct >= 50 ? "text-amber" : "text-red"}>{pct}%</span>
           <span className="ml-3 text-lg font-normal text-ink-soft">
-            {correct} van {round.length} goed
+            {correct} of {round.length} correct
           </span>
         </p>
         <p className="mt-2 text-ink-soft">
-          {pct >= 70 ? "Op examenniveau (rond 70% is een veilige marge)." : "Nog onder examenniveau. Lees de uitleg bij je fouten en doe morgen een nieuwe ronde."}
-          {lucky > 0 && ` ${lucky} goed ${lucky === 1 ? "antwoord was" : "antwoorden waren"} gegokt.`}
+          {pct >= 70 ? "At exam level (around 70% is a safe margin)." : "Below exam level for now. Read the explanations for your mistakes and do a new round tomorrow."}
+          {lucky > 0 && ` ${lucky} correct ${lucky === 1 ? "answer was" : "answers were"} guessed.`}
         </p>
         <p className="mt-3 text-sm" aria-live="polite">
           {pending ? (
-            <span className="text-ink-faint">Opslaan…</span>
+            <span className="text-ink-faint">Saving…</span>
           ) : failed > 0 ? (
-            <span className="text-red">{failed} {failed === 1 ? "antwoord is" : "antwoorden zijn"} niet opgeslagen.</span>
+            <span className="text-red">{failed} {failed === 1 ? "answer was" : "answers were"} not saved.</span>
           ) : (
-            <span className="text-ink-faint">Alle antwoorden zijn opgeslagen.</span>
+            <span className="text-ink-faint">All answers saved.</span>
           )}
         </p>
         <div className="mt-6 flex flex-wrap gap-2">
           <Link href={retryHref} className="inline-flex items-center gap-2 rounded-xl bg-pen px-4 py-2 font-medium text-white hover:brightness-110 dark:text-[#10172a]">
-            <RotateCcw className="size-4" aria-hidden /> Nieuwe ronde
+            <RotateCcw className="size-4" aria-hidden /> New round
           </Link>
           <Link href="/oefenen" className="inline-flex items-center gap-2 rounded-xl px-4 py-2 font-medium text-pen hover:bg-pen-soft">
-            Ander onderwerp
+            Other topic
           </Link>
         </div>
       </section>
 
-      <h2 className="mt-8 font-semibold">Je antwoorden</h2>
+      <h2 className="mt-8 font-semibold">Your answers</h2>
       <ul className="mt-3 space-y-2">
         {round.map((q) => {
           const a = answers[q.id];
           return (
             <li key={q.id} className="flex items-start gap-3 rounded-xl border border-line bg-surface px-4 py-3">
               {a?.correct ? (
-                <CircleCheck className="mt-0.5 size-5 shrink-0 text-green" aria-label="Goed" />
+                <CircleCheck className="mt-0.5 size-5 shrink-0 text-green" aria-label="Correct" />
               ) : (
-                <CircleX className="mt-0.5 size-5 shrink-0 text-red" aria-label="Fout" />
+                <CircleX className="mt-0.5 size-5 shrink-0 text-red" aria-label="Wrong" />
               )}
               <div className="min-w-0">
                 <p className="text-[0.95rem]">{q.text}</p>
                 {!a?.correct && (
                   <p className="mt-1 text-sm text-ink-soft">
-                    Juist antwoord: {q.correct}. {q.options.find((o) => o.key === q.correct)?.text}
+                    Correct answer: {q.correct}. {q.options.find((o) => o.key === q.correct)?.text}
                   </p>
                 )}
               </div>

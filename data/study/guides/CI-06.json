@@ -1,0 +1,96 @@
+{
+  "module": "CI-06",
+  "overview": [
+    "A company is financed by lenders and owners, and both expect a return. The **weighted average cost of capital (WACC)** blends those required returns, weighted by how much of each source the company uses. It is the minimum return a typical new project must earn.",
+    "Debt is usually cheaper than equity: lenders are paid first, and interest is tax deductible, so the after-tax cost of debt is \\(r_d(1-t)\\). The cost of equity is not observed directly; a common estimate is the **CAPM**, which adds a risk premium scaled by beta to the risk-free rate.",
+    "**Modigliani and Miller** show that, in a world without taxes and frictions, the mix of debt and equity does not change firm value: cheaper debt is exactly offset by equity becoming riskier. Add corporate taxes and debt gains value through the **interest tax shield**.",
+    "In practice, more debt also raises the risk and cost of financial distress. The **static trade-off theory** puts the optimal capital structure where the tax benefit of one more unit of debt equals its expected distress cost. The **pecking order theory** says managers prefer internal funds, then debt, then new equity."
+  ],
+  "formulas": [
+    {
+      "name": "WACC",
+      "tex": "\\text{WACC} = w_d\\, r_d (1 - t) + w_p\\, r_p + w_e\\, r_e",
+      "symbols": [
+        { "tex": "w_d, w_p, w_e", "meaning": "target weights of debt, preferred and common equity (sum to 1)" },
+        { "tex": "r_d", "meaning": "pre-tax cost of debt" },
+        { "tex": "r_p", "meaning": "cost of preferred stock" },
+        { "tex": "r_e", "meaning": "cost of common equity" },
+        { "tex": "t", "meaning": "marginal tax rate" }
+      ]
+    },
+    {
+      "name": "CAPM cost of equity",
+      "tex": "r_e = r_f + \\beta \\left[ E(R_m) - r_f \\right]",
+      "symbols": [
+        { "tex": "r_f", "meaning": "risk-free rate" },
+        { "tex": "\\beta", "meaning": "sensitivity of the share to market returns" },
+        { "tex": "E(R_m) - r_f", "meaning": "equity (market) risk premium" }
+      ]
+    },
+    {
+      "name": "MM with corporate taxes",
+      "tex": "V_L = V_U + t\\,D",
+      "symbols": [
+        { "tex": "V_L", "meaning": "value of the levered firm" },
+        { "tex": "V_U", "meaning": "value of the same firm without debt" },
+        { "tex": "D", "meaning": "value of debt" }
+      ]
+    }
+  ],
+  "example": {
+    "title": "Calculating WACC",
+    "problem": "A company targets 40% debt and 60% equity. Its pre-tax cost of debt is 6% and its tax rate is 25%. The risk-free rate is 3%, its beta is 1.2 and the equity risk premium is 5%. Calculate its WACC.",
+    "steps": [
+      { "text": "Cost of equity with the CAPM:", "tex": "r_e = 3\\% + 1.2 \\times 5\\% = 9.0\\%" },
+      { "text": "After-tax cost of debt:", "tex": "6\\% \\times (1 - 0.25) = 4.5\\%" },
+      { "text": "Weight and add:", "tex": "\\text{WACC} = 0.40 \\times 4.5\\% + 0.60 \\times 9.0\\% = 1.8\\% + 5.4\\% = 7.2\\%" }
+    ],
+    "answer": "WACC is 7.2%."
+  },
+  "checks": [
+    {
+      "objective": "CI-06.a",
+      "question": "The risk-free rate is 2.5%, the expected market return is 8.5% and a company's beta is 0.8. Its cost of equity is closest to:",
+      "options": [
+        { "key": "A", "text": "9.3%" },
+        { "key": "B", "text": "7.3%" },
+        { "key": "C", "text": "6.8%" }
+      ],
+      "answer": "B",
+      "reasoning": "The market risk premium is \\(8.5\\% - 2.5\\% = 6\\%\\), so \\(r_e = 2.5\\% + 0.8 \\times 6\\% = 7.3\\%\\). A multiplies beta by the full market return instead of the premium."
+    },
+    {
+      "objective": "CI-06.e",
+      "question": "Under MM with corporate taxes, a firm worth 500 million unlevered issues 200 million of perpetual debt to buy back shares. The tax rate is 25%. The value of the levered firm is closest to:",
+      "options": [
+        { "key": "A", "text": "550 million" },
+        { "key": "B", "text": "500 million" },
+        { "key": "C", "text": "700 million" }
+      ],
+      "answer": "A",
+      "reasoning": "\\(V_L = V_U + tD = 500 + 0.25 \\times 200 = 550\\). B is the no-tax result; C wrongly adds the full amount of debt."
+    },
+    {
+      "objective": "CI-06.f",
+      "question": "According to the pecking order theory, managers prefer to fund a new project first with:",
+      "options": [
+        { "key": "A", "text": "a new equity issue." },
+        { "key": "B", "text": "new debt." },
+        { "key": "C", "text": "internally generated funds." }
+      ],
+      "answer": "C",
+      "reasoning": "Internal funds send no signal to outside investors and have no issuance costs, so they come first; then debt; new equity is the last resort because it may signal that shares are overvalued."
+    }
+  ],
+  "mistakes": [
+    "Using the pre-tax cost of debt in WACC.",
+    "Using book weights when target or market-value weights are available.",
+    "Multiplying beta by the market return instead of the market risk premium.",
+    "Thinking more debt always lowers WACC: beyond some point distress costs raise both the cost of debt and of equity."
+  ],
+  "review": [
+    "Tomorrow: recalculate the WACC example with 50% debt and a beta of 1.4.",
+    "In 3 days: do the CFA-style questions for CI-06.",
+    "In a week: explain in three sentences why MM without taxes says capital structure is irrelevant."
+  ]
+}

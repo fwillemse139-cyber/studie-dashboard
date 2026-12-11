@@ -1,0 +1,352 @@
+{
+  "_note": "Learning objectives derived from the Notion notes (not official CFA LOS wording). One array per module, in order a, b, c, ...",
+  "QM-01": [
+    "Calculate and interpret the internal rate of return and the time-weighted return.",
+    "Calculate present and future values with non-annual and continuous compounding.",
+    "Decompose a return into the real risk-free rate, expected inflation and risk premiums.",
+    "Calculate a leveraged portfolio return from the portfolio return, the debt-to-equity ratio and the cost of borrowing."
+  ],
+  "QM-02": [
+    "Explain and calculate the relationship between present value and future value with discrete and continuous compounding.",
+    "Calculate the implied periodic return from a given PV and FV over t periods.",
+    "Calculate the present value of a discount bond, a coupon bond and a perpetual bond.",
+    "Calculate the periodic cash flow of an annuity from its present value, rate and number of periods.",
+    "Value shares with constant dividends and with constant dividend growth (r − g).",
+    "Value a share with a period of high short-term growth followed by lower long-term growth, including the terminal value.",
+    "Calculate a share's implied return and implied growth rate, and derive the P/E ratio from them."
+  ],
+  "QM-03": [
+    "Calculate and interpret measures of central tendency and location (mean, median, mode, trimmed and winsorized mean).",
+    "Determine and interpret quantiles (quartiles, quintiles, deciles, percentiles) and the interquartile range.",
+    "Measure absolute dispersion with the range, mean absolute deviation, sample variance and sample standard deviation.",
+    "Calculate target semideviation as a measure of downside risk.",
+    "Measure relative dispersion with the coefficient of variation.",
+    "Interpret skewness and excess kurtosis and classify distributions as fat-tailed, thin-tailed or mesokurtic.",
+    "Calculate sample covariance and the sample correlation coefficient, and recognise spurious correlation."
+  ],
+  "QM-04": [
+    "Calculate the expected value and variance of a random variable.",
+    "Calculate conditional expected values and apply the total probability rule for expected value to scenarios.",
+    "Set up and interpret a probability tree.",
+    "Apply Bayes' formula to update prior probabilities with new information into posterior probabilities."
+  ],
+  "QM-05": [
+    "Calculate a portfolio's expected return as the weighted average of its components.",
+    "Calculate covariance and correlation between two returns, including from a joint probability function.",
+    "Calculate portfolio variance from weights and covariances.",
+    "Calculate Roy's safety-first ratio and use it to choose the portfolio with the lowest shortfall risk.",
+    "Explain and distinguish stress testing, scenario analysis and value at risk (VaR)."
+  ],
+  "QM-06": [
+    "Explain the properties of the lognormal distribution, including the formulas for its mean and variance.",
+    "Add continuously compounded returns over several periods and calculate the expected return and variance under the i.i.d. assumption.",
+    "Describe the steps of a Monte Carlo simulation, for example to value a contingent claim.",
+    "Explain resampling with bootstrapping and name its strengths and weaknesses."
+  ],
+  "QM-07": [
+    "Distinguish probability sampling (simple random, systematic, stratified, cluster) from non-probability sampling.",
+    "Explain sampling error and the sampling distribution of a statistic.",
+    "Explain the central limit theorem and calculate the standard error of the sample mean.",
+    "Describe resampling with the bootstrap and the jackknife and use them to estimate a standard error.",
+    "Construct a confidence interval as a point estimate plus or minus a reliability factor times the standard error."
+  ],
+  "CI-01": [
+    "Compare business structures: sole proprietorship, general and limited partnership, private and public limited company.",
+    "Explain how corporate issuers raise capital with equity and debt, and interpret terms such as security and free float.",
+    "Distinguish private placements from public offerings, including the role of accredited and sophisticated investors.",
+    "Compare an IPO, a direct listing and a SPAC as routes to a public listing."
+  ],
+  "CI-02": [
+    "Compare the claims, rights and risks of debt holders and equity holders, including financial leverage.",
+    "Describe a company's primary stakeholder groups and their roles.",
+    "Compare shareholder theory and stakeholder theory of corporate governance, including their challenges.",
+    "Distinguish private debtholders from bondholders.",
+    "Explain board composition and structure: inside versus independent directors, one-tier and two-tier boards.",
+    "Classify ESG factors as environmental, social and governance, and explain materiality, physical risks and transition risks."
+  ],
+  "CI-03": [
+    "Explain the principal-agent relationship and agency costs, and the ways managers' and shareholders' interests can be aligned.",
+    "Recognise conflicts between controlling and minority shareholders under dispersed versus concentrated ownership.",
+    "Describe shareholder mechanisms: AGM and EGM, proxy voting, shareholder activism, derivative lawsuits and proxy contests.",
+    "Explain tender offers, hostile takeovers and poison pills as takeover mechanisms and defences.",
+    "Describe creditor mechanisms such as the bond indenture and ad hoc committees.",
+    "Explain the role of board committees (audit, nominating/governance, compensation) and ESOPs in governance.",
+    "List the questions an analyst asks when assessing governance and stakeholder management."
+  ],
+  "CI-04": [
+    "Calculate and interpret DOH, DSO, DPO and the cash conversion cycle.",
+    "Calculate and distinguish total working capital and net working capital.",
+    "Distinguish primary and secondary sources of liquidity, and calculate cash flow from operations and free cash flow.",
+    "Recognise drags and pulls on liquidity.",
+    "Assess liquidity with the current ratio, quick ratio and cash ratio.",
+    "Compare conservative, moderate and aggressive working capital approaches on risk and return."
+  ],
+  "CI-05": [
+    "Distinguish types of capital projects: maintenance, growth, regulatory/compliance and new lines of business.",
+    "Describe the steps of the capital allocation process and explain match funding.",
+    "Calculate a project's NPV and IRR and use them as decision rules.",
+    "Calculate ROIC and decompose it into profit margin and capital turnover.",
+    "Recognise cognitive errors and behavioural biases in capital allocation.",
+    "Explain real options (timing, sizing, flexibility, fundamental) and their effect on a project's NPV."
+  ],
+  "CI-06": [
+    "Calculate and interpret the cost of debt, the cost of equity and the WACC.",
+    "Distinguish capital-intensive and capital-light businesses and explain how this affects financing.",
+    "Explain how the financing mix changes over a company's life cycle (start-up, growth, maturity).",
+    "Identify top-down and issuer-specific factors that drive the cost of capital, including operating and financial leverage.",
+    "Apply the Modigliani-Miller assumptions and propositions without and with taxes, including the debt tax shield.",
+    "Explain the static trade-off theory, pecking order theory and free cash flow hypothesis, and the optimal capital structure."
+  ],
+  "CI-07": [
+    "Describe the elements of a business model: customers and market, offering, channels, pricing, value proposition and value chain.",
+    "Distinguish channel strategies: direct sales, omnichannel and the traditional channel.",
+    "Compare pricing approaches and models such as price discrimination, tiered, dynamic, value-based and auction pricing.",
+    "Recognise business model variants such as contract manufacturers, value-added resellers, licensing and franchising."
+  ],
+  "FSA-01": [
+    "Describe the phases of the financial statement analysis framework, with the sources and outputs of each phase.",
+    "Explain how financial statement analysis is used in investment, credit and other economic decisions.",
+    "Describe the role of standard setters (IASB, FASB) and regulators (IOSCO), including registration statements and filings.",
+    "Identify the main differences between IFRS and US GAAP, such as principles versus rules.",
+    "Classify an analyst's information sources: issuer, public third-party, proprietary third-party and own primary research.",
+    "Explain the role of MD&A, notes, proxy statements, interim reports and the types of audit opinion."
+  ],
+  "FSA-02": [
+    "Apply the five steps of revenue recognition and explain unearned revenue.",
+    "Distinguish capitalising from expensing, including depreciation versus amortisation and period costs.",
+    "Explain the presentation of unusual or infrequent items, discontinued operations and changes in accounting policy.",
+    "Calculate basic and diluted EPS with the treasury stock method and the if-converted method, and recognise antidilutive securities.",
+    "Distinguish a simple capital structure from a complex one.",
+    "Perform common-size analysis of the income statement and calculate gross, operating, pretax and net profit margins."
+  ],
+  "FSA-03": [
+    "Explain when intangible assets are capitalised or expensed, and which costs are always expensed.",
+    "Calculate goodwill and distinguish accounting goodwill from economic goodwill.",
+    "Compare the measurement categories for financial assets under IFRS and US GAAP: amortised cost, FVOCI and FVTPL.",
+    "Distinguish liquidity from solvency.",
+    "Calculate and interpret solvency ratios: long-term debt-to-equity, debt-to-equity, total debt ratio and financial leverage."
+  ],
+  "FSA-04": [
+    "Explain how the balance sheet, income statement, cash flow statement and statement of shareholders' equity link together.",
+    "Distinguish accrual accounting from cash accounting.",
+    "Prepare cash flow from operating activities with the indirect method, including non-cash and working capital adjustments.",
+    "Convert a cash flow statement from the indirect to the direct method.",
+    "Explain IFRS and US GAAP differences in classifying interest, dividends, bank overdrafts and taxes."
+  ],
+  "FSA-05": [
+    "Assess the main sources and uses of cash by category (operating, investing, financing).",
+    "Prepare and interpret a common-size cash flow statement.",
+    "Calculate FCFF and FCFE, both from net income and from CFO.",
+    "Calculate and interpret cash flow performance ratios such as cash flow to revenue and cash return on assets.",
+    "Calculate and interpret cash flow coverage ratios such as debt coverage, interest coverage and reinvestment."
+  ],
+  "FSA-06": [
+    "Apply inventory measurement: lower of cost and net realisable value, write-downs and reversals.",
+    "Explain the effects of LIFO versus FIFO on inventory and cost of sales when prices are rising.",
+    "List the required inventory disclosures under IFRS and US GAAP.",
+    "Calculate and interpret inventory turnover, days of inventory on hand and margins.",
+    "Distinguish a perpetual inventory system from a periodic one."
+  ],
+  "FSA-07": [
+    "Apply the IFRS criteria for capitalising identifiable intangible assets, including research and development.",
+    "Measure impairment of long-lived and intangible assets under IFRS and US GAAP, including assets held for sale.",
+    "Compare the rules for reversing impairments under IFRS and US GAAP.",
+    "Calculate fixed asset turnover and estimate the average age, remaining life and total useful life of assets."
+  ],
+  "FSA-08": [
+    "Determine whether a contract is a lease and explain the benefits of leasing versus buying.",
+    "Distinguish a finance lease from an operating lease with the five classification criteria, including the exemptions.",
+    "Compare lessee lease accounting under IFRS and US GAAP on the balance sheet, income statement and cash flows.",
+    "Distinguish defined contribution from defined benefit pension plans and the components of pension expense.",
+    "Account for share-based compensation (grant-date fair value over the vesting period) and its key terms.",
+    "Compare stock grants, stock options and stock appreciation rights (SARs).",
+    "List the required lease disclosures for lessees and lessors."
+  ],
+  "FSA-09": [
+    "Distinguish accounting profit, taxable income, income tax payable, income tax paid and tax expense.",
+    "Determine the tax base and carrying amount of assets and liabilities and the causes of differences.",
+    "Determine whether a temporary difference creates a deferred tax asset or a deferred tax liability.",
+    "Distinguish permanent from temporary differences and explain their effect on the effective tax rate.",
+    "Calculate and interpret the statutory, effective and cash tax rates, including the reconciliation between them."
+  ],
+  "EQ-01": [
+    "Describe the purposes and functions of the financial system, including allocational and operational efficiency.",
+    "Classify markets: spot versus forward, primary versus secondary, money versus capital, traditional versus alternative.",
+    "Describe the main types of financial intermediaries and their roles, such as brokers, dealers and exchanges.",
+    "Explain long and short positions and margin trading, and calculate a leveraged return and the margin call price.",
+    "Distinguish order types and their execution, validity and clearing instructions, such as market, limit and stop orders.",
+    "Describe primary market issuance: underwritten and best-efforts offerings, book building and private placements.",
+    "Compare market structures: call versus continuous markets and quote-driven, order-driven and brokered markets.",
+    "Describe the characteristics of a well-functioning financial system and the objectives of market regulation."
+  ],
+  "EQ-02": [
+    "Calculate a price return index and a total return index and explain the difference.",
+    "Describe the choices an index provider makes: target market, selection, weighting, rebalancing and reconstitution.",
+    "Compare and calculate index weighting methods: price, equal, market-cap, float-adjusted and fundamental weighting.",
+    "Describe how indexes are used, for example as benchmarks, asset class proxies and the basis for index funds.",
+    "Distinguish types of equity and fixed-income indexes, such as broad market, multi-market, sector and style indexes."
+  ],
+  "EQ-03": [
+    "Describe an informationally efficient market and distinguish market value from intrinsic value.",
+    "Identify factors that affect market efficiency, such as arbitrage, short selling and transaction and information costs.",
+    "Compare the weak, semi-strong and strong forms of market efficiency and their implications for technical and fundamental analysis.",
+    "Recognise time-series, cross-sectional and other market anomalies, and consider data mining as an explanation.",
+    "Explain behavioural finance explanations for market behaviour, such as loss aversion, herding and overconfidence."
+  ],
+  "EQ-04": [
+    "Describe the characteristics of common shares, including statutory, cumulative and proxy voting.",
+    "Compare types of preference shares: cumulative versus non-cumulative, participating versus non-participating, convertible.",
+    "Compare private equity securities (venture capital, LBO, MBO, PIPE) with public shares.",
+    "Distinguish depository receipts (sponsored and unsponsored, GDRs, ADR levels I to III, Rule 144A) and global registered shares.",
+    "Calculate a share's total return, including foreign exchange gains.",
+    "Calculate return on equity using average or beginning book value of equity."
+  ],
+  "EQ-05": [
+    "Describe the company and industry analysis framework and the structure of an initial and an update research report.",
+    "Analyse revenue drivers, including pricing power, cannibalisation, commoditisation, market size and market share.",
+    "Classify costs by behaviour (fixed and variable), nature and function, and calculate operating profit with the contribution margin.",
+    "Calculate and interpret the degree of operating leverage and the degree of financial leverage.",
+    "Calculate operating profitability measures (gross profit, EBITDA, EBIT and margins) and explain economies of scale."
+  ],
+  "EQ-06": [
+    "Identify the limitations of industry classification systems and alternative ways to group companies.",
+    "Distinguish cyclical and defensive sectors.",
+    "Measure market concentration with the Herfindahl-Hirschman Index and interpret the result.",
+    "Analyse an industry with Porter's Five Forces and a PESTLE analysis.",
+    "Compare the generic competitive strategies (cost leadership, differentiation, focus)."
+  ],
+  "FI-01": [
+    "Describe the basic features of a fixed-income instrument: issuer, maturity and tenor, par value, coupon rate and frequency, and currency.",
+    "Distinguish fixed-coupon bonds, floating-rate notes (MRR plus credit spread) and zero-coupon bonds.",
+    "Explain seniority (senior, junior, subordinated) and secured versus unsecured debt, including collateral.",
+    "Describe the role of the indenture and of affirmative and negative covenants, such as pari passu and cross-default clauses.",
+    "Calculate current yield and yield to maturity and interpret the yield curve."
+  ],
+  "FI-02": [
+    "Compare cash flow structures: bullet, fully amortising and partially amortising (balloon), and calculate the payment of an amortising loan.",
+    "Explain sinking funds and waterfall structures.",
+    "Distinguish variable-coupon structures such as FRNs, step-up bonds, credit-linked notes, PIK, green bonds and index-linked bonds.",
+    "Describe callable, putable and convertible bonds, calculate conversion ratio and conversion value, and explain warrants and CoCos.",
+    "Distinguish domestic bonds, foreign bonds and Eurobonds, and bearer bonds from registered bonds."
+  ],
+  "FI-03": [
+    "Classify fixed-income markets by issuer type, credit quality and maturity, plus geography, currency and ESG features.",
+    "Interpret S&P and Moody's credit ratings and distinguish investment grade, high yield and fallen angels.",
+    "Describe primary and secondary bond markets, including syndicates, credit facilities, debut issuers and reopenings.",
+    "Recognise distressed debt."
+  ],
+  "FI-04": [
+    "Compare short-term bank financing: uncommitted and committed lines of credit, revolvers, secured loans and factoring.",
+    "Explain commercial paper (including ABCP and backup lines) and rollover risk.",
+    "Describe bank deposits and the interbank and central bank funds markets.",
+    "Explain repurchase agreements and calculate initial margin, haircut and variation margin.",
+    "Identify the factors that drive the repo rate and the risks of repos, and distinguish bilateral from triparty repos."
+  ],
+  "FI-05": [
+    "Compare developed market and emerging market sovereign issuers.",
+    "Describe the types of sovereign debt (bills, notes, bonds) and the benefits of a benchmark curve.",
+    "Compare single-price and multiple-price auctions, and explain primary dealers and on-the-run versus off-the-run securities.",
+    "Distinguish non-sovereign government debt (GO bonds and revenue bonds) and quasi-government bonds."
+  ],
+  "FI-06": [
+    "Value a bond by discounting its coupons and principal at the market discount rate, and interpret yield to maturity as an IRR.",
+    "Tell when a bond trades at par, at a discount or at a premium from its coupon versus the market discount rate.",
+    "Calculate and distinguish flat price, accrued interest and full price.",
+    "Explain how matrix pricing estimates a price for a new or illiquid bond from comparable bonds.",
+    "Interpret the required yield spread over a government benchmark.",
+    "Explain the coupon effect, the maturity effect (with exceptions), the convexity effect and pull to par."
+  ],
+  "FI-07": [
+    "Convert rates between periodicities, including the effective annual rate and the semiannual bond-equivalent yield.",
+    "Distinguish yield conventions: street convention, true yield, government equivalent yield, current yield and simple yield.",
+    "Calculate and interpret yield to call, yield to worst and option-adjusted yield for callable bonds.",
+    "Split a yield into benchmark and spread, and calculate the G-spread by interpolation.",
+    "Distinguish and interpret the I-spread, Z-spread and option-adjusted spread (OAS)."
+  ],
+  "FI-08": [
+    "Value a floating-rate note using the market reference rate, the quoted margin and the discount margin.",
+    "Explain the differences between yield measures for money market instruments and for bonds.",
+    "Calculate prices and yields on a discount rate basis and on an add-on rate basis, and know which instruments use each.",
+    "Convert money market yields into a bond-equivalent yield."
+  ],
+  "FI-09": [
+    "Use spot rates to value a bond and interpret the spot curve.",
+    "Calculate and interpret par rates.",
+    "Calculate implied forward rates from spot rates.",
+    "Explain where the par and forward curves lie relative to the spot curve for upward-sloping, flat and inverted curves."
+  ],
+  "FI-10": [
+    "Describe the three sources of return on a fixed-rate bond and calculate the horizon yield.",
+    "Explain a bond's carrying value and how it differs from its market price.",
+    "Interpret Macaulay duration and use the duration gap between duration and investment horizon to weigh reinvestment risk against price risk."
+  ],
+  "DER-01": [
+    "Describe a derivative and its basic terms: underlying, counterparty, contract size, settlement, long and short.",
+    "Distinguish firm commitments (forwards, futures, swaps) from contingent claims (options), and recognise embedded derivatives.",
+    "Name the main underlyings by asset class and how issuers and investors use them.",
+    "Compare OTC and exchange-traded derivatives on flexibility, transparency, counterparty risk and liquidity.",
+    "Explain the role of central clearing, CCPs, swap execution facilities and novation."
+  ],
+  "DER-02": [
+    "Describe forward contracts and their linear payoff.",
+    "Distinguish futures from forwards, including mark-to-market, margin accounts, margin calls, price limits and open interest.",
+    "Describe interest rate swaps as a series of forwards, including the swap rate and the fixed-rate payer.",
+    "Apply option terms: premium, exercise price, European and American, moneyness, intrinsic value and time value.",
+    "Calculate the payoff and profit of long and short calls and puts, and compare a forward's profit with a call's.",
+    "Explain credit default swaps, including the CDS spread, credit events and the protection buyer and seller."
+  ],
+  "DER-03": [
+    "Describe the benefits of derivatives: risk allocation and transfer, information discovery, operational advantages and market efficiency.",
+    "Name the risks of derivatives, such as speculative use, lack of transparency, basis risk, liquidity risk, counterparty risk and systemic risk.",
+    "Apply hedge accounting and distinguish cash flow hedges, fair value hedges and net investment hedges.",
+    "Recognise examples of how issuers and investors use forward commitments and contingent claims."
+  ],
+  "DER-04": [
+    "Explain arbitrage and replication as the basis for pricing derivatives.",
+    "Calculate the forward price from the spot price and the risk-free rate, with discrete and continuous compounding.",
+    "Apply the cost of carry: adjust for the costs (C, c) and benefits (I, i) of owning the underlying, including convenience yield.",
+    "Calculate an FX forward rate from the interest rate differential and determine whether a currency trades at a premium or discount.",
+    "Name the cost-of-carry components by asset class."
+  ],
+  "DER-05": [
+    "Determine the value of a forward contract at inception, during its life and at maturity.",
+    "Value a forward when the underlying has income or costs.",
+    "Value an FX forward during its life using the interest rate differential.",
+    "Calculate discount factors and implied forward rates and explain forward rate agreements (FRAs)."
+  ],
+  "DER-06": [
+    "Calculate the futures price at inception, including for an underlying with income or costs.",
+    "Price interest rate futures as 100 minus the rate, and determine which futures or FRA position gains when rates rise or fall.",
+    "Calculate the basis point value of a futures contract.",
+    "Explain when futures and forward prices differ because of mark-to-market and correlation with interest rates, and describe convexity bias."
+  ],
+  "DER-07": [
+    "Distinguish a swap from a forward as a series of exchanges versus a single exchange.",
+    "Explain the par swap rate as the fixed rate at which the PV of fixed and expected floating cash flows are equal.",
+    "Translate long and short positions in the fixed and floating legs into receive-fixed or pay-fixed."
+  ],
+  "ALT-01": [
+    "Describe the features of alternative investments and their consequences for structure, fees and performance measurement.",
+    "Distinguish the categories of alternative investments: private capital, real assets, hedge funds and others.",
+    "Compare fund investing, co-investing and direct investing on cost, control and due diligence.",
+    "Describe the limited partnership structure, including the LPA, side letters and MLPs.",
+    "Explain fee structures: committed capital, hurdle rates (hard and soft), catch-up, high-water marks and clawbacks.",
+    "Compare deal-by-deal (American) and whole-of-fund (European) waterfalls."
+  ],
+  "ALT-02": [
+    "Explain why performance appraisal of alternative investments is complex.",
+    "Describe the phases of the investment life cycle and the J-curve effect, and calculate IRR and MOIC.",
+    "Calculate the leveraged rate of return and explain the role of prime brokers and margin financing.",
+    "Apply the fair value hierarchy (Level 1 to 3) to valuing alternative investments.",
+    "Explain liquidity terms: redemption fees, notice periods, lockup periods and gates.",
+    "Calculate the return to the GP and to the investor with management fees, performance fees and custom fee arrangements.",
+    "Recognise survivorship bias and backfill bias in hedge fund databases."
+  ],
+  "PRE-01": [
+    "Distinguish microeconomics from macroeconomics and explain the law of demand and the demand function.",
+    "Calculate and interpret own-price, income and cross-price elasticity of demand, including elastic, inelastic and unit elastic.",
+    "Distinguish substitutes from complements, and normal from inferior goods.",
+    "Explain the substitution effect and the income effect of a price change.",
+    "Calculate total cost, total revenue and marginal revenue."
+  ]
+}

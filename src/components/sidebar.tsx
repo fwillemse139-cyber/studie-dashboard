@@ -34,7 +34,7 @@ export function Sidebar({
   return (
     <>
       <div className="sticky top-0 z-30 flex items-center gap-3 border-b border-line bg-paper/90 px-4 py-3 backdrop-blur lg:hidden">
-        <button onClick={() => setOpen(true)} className="rounded-lg p-1.5 hover:bg-surface-2" aria-label="Menu openen">
+        <button onClick={() => setOpen(true)} className="rounded-lg p-1.5 hover:bg-surface-2" aria-label="Open menu">
           <Menu className="size-5" />
         </button>
         <span className="truncate font-semibold">{courseTitle}</span>
@@ -50,23 +50,23 @@ export function Sidebar({
       >
         <div className="flex items-start justify-between gap-2 px-5 pt-5 pb-4">
           <div className="min-w-0">
-            <p className="text-sm text-ink-faint">Studiedashboard</p>
+            <p className="text-sm text-ink-faint">Study dashboard</p>
             <p className="truncate text-lg leading-tight font-semibold tracking-tight">{courseTitle}</p>
           </div>
-          <button onClick={() => setOpen(false)} className="rounded-lg p-1.5 hover:bg-surface-2 lg:hidden" aria-label="Menu sluiten">
+          <button onClick={() => setOpen(false)} className="rounded-lg p-1.5 hover:bg-surface-2 lg:hidden" aria-label="Close menu">
             <X className="size-5" />
           </button>
         </div>
 
-        <nav className="flex-1 overflow-y-auto px-3 pb-4" aria-label="Hoofdnavigatie">
+        <nav className="flex-1 overflow-y-auto px-3 pb-4" aria-label="Main navigation">
           <ul className="space-y-0.5">
-            <NavItem href="/" icon={LayoutDashboard} label="Overzicht" active={pathname === "/"} />
-            <NavItem href="/toets" icon={Shuffle} label="Oefentoets" active={pathname.startsWith("/toets")} />
+            <NavItem href="/" icon={LayoutDashboard} label="Overview" active={pathname === "/"} />
+            <NavItem href="/toets" icon={Shuffle} label="Practice quiz" active={pathname.startsWith("/toets")} />
             <NavItem href="/flashcards" icon={Layers} label="Flashcards" active={pathname.startsWith("/flashcards")} />
-            <NavItem href="/oefenen" icon={Target} label="CFA-oefenvragen" active={pathname.startsWith("/oefenen")} />
+            <NavItem href="/oefenen" icon={Target} label="CFA-style questions" active={pathname.startsWith("/oefenen")} />
           </ul>
 
-          <p className="mt-6 mb-2 px-3 text-sm font-medium text-ink-faint">Lesstof</p>
+          <p className="mt-6 mb-2 px-3 text-sm font-medium text-ink-faint">Study material</p>
           <ul className="space-y-1">
             {chapters.map((ch, i) => (
               <ChapterNode key={ch.id} ch={ch} index={i + 1} pathname={pathname} />
@@ -118,7 +118,7 @@ function ChapterNode({ ch, index, pathname }: { ch: NavChapter; index: number; p
           onClick={() => setExpanded((e) => !e)}
           className="rounded-md p-1.5 text-ink-faint hover:bg-surface-2"
           aria-expanded={expanded}
-          aria-label={`${expanded ? "Inklappen" : "Uitklappen"}: ${ch.title}`}
+          aria-label={`${expanded ? "Collapse" : "Expand"}: ${ch.title}`}
         >
           <ChevronDown className={`size-4 transition-transform ${expanded ? "" : "-rotate-90"}`} />
         </button>

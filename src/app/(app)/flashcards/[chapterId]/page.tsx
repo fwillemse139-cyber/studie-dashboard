@@ -30,7 +30,7 @@ async function Content({ params, searchParams }: { params: Params; searchParams:
     .filter((q) => !subchapter || q.subchapterId === subchapter.id);
 
 
-  // Willekeurige volgorde per sessie
+  // Random order per session
   const shuffled = shuffle(cards, await requestSeed());
 
   return (

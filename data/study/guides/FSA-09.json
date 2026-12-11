@@ -1,0 +1,85 @@
+{
+  "module": "FSA-09",
+  "overview": [
+    "Companies keep two sets of rules side by side: accounting standards for the financial statements and tax law for the tax return. **Accounting profit** and **taxable income** therefore differ, and so do **tax expense** (income statement) and **taxes payable** (owed to the tax authority for this year).",
+    "Many differences only change the timing: an item is recognised in one set of books now and in the other later. These **temporary differences** create deferred tax. Compare an item's **carrying amount** (balance sheet) with its **tax base** (value for tax purposes).",
+    "For an **asset**, a carrying amount above the tax base means less tax now and more later: a **deferred tax liability**. For a **liability** the logic flips: a carrying amount above the tax base (for example a warranty provision that is deductible only when paid) creates a **deferred tax asset**.",
+    "**Permanent differences**, such as tax-exempt income or non-deductible fines, never reverse. They create no deferred tax, but they make the **effective tax rate** differ from the statutory rate."
+  ],
+  "formulas": [
+    {
+      "name": "Deferred tax from a temporary difference",
+      "tex": "\\text{DTL or DTA} = (\\text{Carrying amount} - \\text{Tax base}) \\times t",
+      "symbols": [
+        { "tex": "t", "meaning": "tax rate expected to apply when the difference reverses" }
+      ],
+      "note": "Assets: positive difference gives a DTL. Liabilities: positive difference gives a DTA."
+    },
+    {
+      "name": "Income tax expense",
+      "tex": "\\text{Tax expense} = \\text{Taxes payable} + \\Delta \\text{DTL} - \\Delta \\text{DTA}"
+    },
+    {
+      "name": "Effective tax rate",
+      "tex": "\\text{Effective rate} = \\frac{\\text{Income tax expense}}{\\text{Pretax income}}"
+    }
+  ],
+  "example": {
+    "title": "Faster depreciation for tax",
+    "problem": "Pretax accounting profit is 1,000. Book depreciation is 100, but tax depreciation is 160. The tax rate is 25% and there are no other differences. Find taxes payable, the change in deferred tax and tax expense.",
+    "steps": [
+      { "text": "Taxable income is lower because tax depreciation is 60 higher:", "tex": "1{,}000 - 60 = 940" },
+      { "text": "Taxes payable:", "tex": "940 \\times 25\\% = 235" },
+      { "text": "The asset's carrying amount is now 60 above its tax base, so a deferred tax liability builds up:", "tex": "60 \\times 25\\% = 15" },
+      { "text": "Tax expense adds the increase in the DTL:", "tex": "235 + 15 = 250" },
+      { "text": "Effective rate: \\(250 / 1{,}000 = 25\\%\\). A timing difference does not change the effective rate." }
+    ],
+    "answer": "Taxes payable 235, DTL up by 15, tax expense 250."
+  },
+  "checks": [
+    {
+      "objective": "FSA-09.c",
+      "question": "A company records a warranty provision with a carrying amount of 300. Warranty costs are deductible for tax only when paid, so the provision's tax base is 0. The tax rate is 25%. The company most likely recognises a:",
+      "options": [
+        { "key": "A", "text": "deferred tax liability of 75." },
+        { "key": "B", "text": "deferred tax asset of 75." },
+        { "key": "C", "text": "deferred tax asset of 300." }
+      ],
+      "answer": "B",
+      "reasoning": "This is a liability with a carrying amount above its tax base, so the company will get a tax deduction later: a deferred tax asset of \\(300 \\times 25\\% = 75\\). C forgets to apply the tax rate."
+    },
+    {
+      "objective": "FSA-09.d",
+      "question": "Pretax income of 1,000 includes 40 of tax-exempt interest. The statutory tax rate is 25% and there are no other differences. The effective tax rate is closest to:",
+      "options": [
+        { "key": "A", "text": "26.0%" },
+        { "key": "B", "text": "25.0%" },
+        { "key": "C", "text": "24.0%" }
+      ],
+      "answer": "C",
+      "reasoning": "Only 960 is taxed: \\(960 \\times 25\\% = 240\\). The exemption is permanent, so there is no deferred tax and tax expense is 240. Effective rate: \\(240 / 1{,}000 = 24\\%\\)."
+    },
+    {
+      "objective": "FSA-09.c",
+      "question": "A deferred tax liability of 200 was measured at a 25% tax rate. A new law lowers the rate to 20% for all future years. The most likely effect is that the DTL:",
+      "options": [
+        { "key": "A", "text": "falls to 160 and income tax expense decreases by 40." },
+        { "key": "B", "text": "stays at 200 until the difference reverses." },
+        { "key": "C", "text": "rises to 250 and income tax expense increases by 50." }
+      ],
+      "answer": "A",
+      "reasoning": "Deferred taxes are remeasured at the enacted rate for the reversal period: the underlying difference is \\(200 / 0.25 = 800\\), and \\(800 \\times 20\\% = 160\\). The 40 decrease in the liability reduces tax expense."
+    }
+  ],
+  "mistakes": [
+    "Applying the asset rule to a liability. For liabilities the direction flips.",
+    "Creating deferred tax for a permanent difference. Permanent differences only change the effective rate.",
+    "Using the current rate instead of the enacted rate expected when the difference reverses.",
+    "Confusing taxes payable (this year's bill) with tax expense (what the income statement shows)."
+  ],
+  "review": [
+    "Tomorrow: draw a two-by-two grid (asset or liability, carrying amount above or below tax base) and fill in DTA or DTL from memory.",
+    "In 3 days: do the CFA-style questions for FSA-09.",
+    "In a week: rework the depreciation example with a 30% tax rate."
+  ]
+}

@@ -51,7 +51,7 @@ export function MasteryStrip({
   size?: "lg" | "sm";
 }) {
   return (
-    <ol className={`flex w-full ${size === "lg" ? "gap-1.5" : "gap-1"}`} aria-label="Beheersing per subhoofdstuk">
+    <ol className={`flex w-full ${size === "lg" ? "gap-1.5" : "gap-1"}`} aria-label="Mastery per module">
       {subs.map((s, i) => {
         const m = mastery[s.id];
         const band = masteryBand(m);
@@ -61,7 +61,7 @@ export function MasteryStrip({
             <Link
               href={`/leren/${s.chapterId}/${s.id}`}
               className={`group relative block overflow-hidden rounded-[3px] bg-surface-2 ${size === "lg" ? "h-9" : "h-2.5"}`}
-              title={`${s.title}: ${band.tone === "new" ? "nog niet geoefend" : `${score}%`}`}
+              title={`${s.title}: ${band.tone === "new" ? "not practised yet" : `${score}%`}`}
             >
               <span
                 className={`absolute inset-y-0 left-0 ${toneClasses[band.tone].fill} ${animate ? "stroke-in" : ""} opacity-90 group-hover:opacity-100`}

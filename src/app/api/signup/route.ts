@@ -4,7 +4,7 @@ import { createAdmin } from "@/lib/supabase/server";
 
 const BodySchema = z.object({
   email: z.email().transform((e) => e.trim().toLowerCase()),
-  password: z.string().min(8, "Kies een wachtwoord van minstens 8 tekens").max(72),
+  password: z.string().min(8, "Choose a password of at least 8 characters").max(72),
 });
 
 /**
@@ -13,11 +13,11 @@ const BodySchema = z.object({
  * De database weigert niet-toegestane adressen ook nog via een trigger.
  */
 export async function POST(request: Request) {
-  if (!isHosted()) return Response.json({ error: "Accounts zijn alleen nodig in de online versie." }, { status: 404 });
+  if (!isHosted()) return Response.json({ error: "Accounts are only needed in the online version." }, { status: 404 });
 
   const parsed = BodySchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) {
-    return Response.json({ error: parsed.error.issues[0]?.message ?? "Ongeldige invoer" }, { status: 400 });
+    return Response.json({ error: parsed.error.issues[0]?.message ?? "Invalid input" }, { status: 400 });
   }
   const { email, password } = parsed.data;
 
@@ -25,19 +25,19 @@ export async function POST(request: Request) {
   try {
     admin = createAdmin();
   } catch {
-    return Response.json({ error: "De server mist SUPABASE_SECRET_KEY. Zet die in Vercel." }, { status: 500 });
+    return Response.json({ error: "The server is missing SUPABASE_SECRET_KEY. Set it in Vercel." }, { status: 500 });
   }
   const { data: allowed, error: lookupError } = await admin.from("allowed_emails").select("email").eq("email", email).maybeSingle();
-  if (lookupError) return Response.json({ error: "Toegangslijst kon niet worden gecontroleerd." }, { status: 500 });
+  if (lookupError) return Response.json({ error: "The access list could not be checked." }, { status: 500 });
   if (!allowed) {
-    return Response.json({ error: "Dit e-mailadres staat niet op de toegangslijst. Vraag de beheerder om je toe te voegen." }, { status: 403 });
+    return Response.json({ error: "This email address is not on the access list. Ask the administrator to add you." }, { status: 403 });
   }
 
   const { error } = await admin.auth.admin.createUser({ email, password, email_confirm: true });
   if (error) {
     const exists = /already|registered|exists/i.test(error.message);
     return Response.json(
-      { error: exists ? "Er bestaat al een account met dit e-mailadres. Log in." : `Account aanmaken mislukt: ${error.message}` },
+      { error: exists ? "An account with this email address already exists. Sign in instead." : `Could not create the account: ${error.message}` },
       { status: exists ? 409 : 500 },
     );
   }

@@ -1,0 +1,100 @@
+{
+  "module": "QM-02",
+  "overview": [
+    "Time value of money rests on one idea: money today is worth more than the same amount later, because it can earn a return in the meantime. **Compounding** moves a value forward in time; **discounting** moves it back.",
+    "Every valuation in this module is the same move: list the cash flows, discount each one at the required return, and add them up. A bond, a loan and a share differ only in the pattern of their cash flows.",
+    "Some patterns have shortcuts. A level series of payments is an **annuity**; a level series that never ends is a **perpetuity**; and a series that grows at a constant rate forever gives the **constant growth (Gordon) model** for shares.",
+    "Always match the rate to the period. A monthly payment needs a monthly rate and a number of months, not an annual rate and a number of years."
+  ],
+  "formulas": [
+    {
+      "name": "Future value and present value",
+      "tex": "FV_N = PV \\times (1+r)^N \\qquad PV = \\frac{FV_N}{(1+r)^N}",
+      "symbols": [
+        { "tex": "r", "meaning": "return per period" },
+        { "tex": "N", "meaning": "number of periods" }
+      ]
+    },
+    {
+      "name": "Continuous compounding",
+      "tex": "FV_N = PV \\times e^{r_s N}",
+      "symbols": [
+        { "tex": "r_s", "meaning": "stated annual rate, continuously compounded" },
+        { "tex": "e", "meaning": "base of the natural logarithm, about 2.71828" }
+      ]
+    },
+    {
+      "name": "Annuity payment from a present value",
+      "tex": "A = \\frac{r \\times PV}{1 - (1+r)^{-N}}",
+      "symbols": [
+        { "tex": "A", "meaning": "level payment per period" },
+        { "tex": "PV", "meaning": "amount borrowed or invested today" }
+      ]
+    },
+    {
+      "name": "Constant dividend growth",
+      "tex": "V_0 = \\frac{D_1}{r - g} = \\frac{D_0 (1+g)}{r - g}",
+      "symbols": [
+        { "tex": "D_0", "meaning": "dividend just paid" },
+        { "tex": "D_1", "meaning": "dividend expected one period from now" },
+        { "tex": "g", "meaning": "constant growth rate, must be below r" }
+      ]
+    }
+  ],
+  "example": {
+    "title": "Annual payment on a loan",
+    "problem": "You borrow 200,000 at 5% per year, repaid in 20 equal annual payments. What is each payment?",
+    "steps": [
+      { "text": "Inputs: \\(PV = 200{,}000\\), \\(r = 0.05\\), \\(N = 20\\)." },
+      { "text": "Discount factor for the last period:", "tex": "1.05^{-20} = 0.37689" },
+      { "text": "Apply the annuity payment formula:", "tex": "A = \\frac{0.05 \\times 200{,}000}{1 - 0.37689} = \\frac{10{,}000}{0.62311} = 16{,}048.52" }
+    ],
+    "answer": "Each annual payment is about 16,048.52."
+  },
+  "checks": [
+    {
+      "objective": "QM-02.b",
+      "question": "An investment grows from 1,000 to 1,500 over 6 years with annual compounding. The implied annual return is closest to:",
+      "options": [
+        { "key": "A", "text": "6.76%" },
+        { "key": "B", "text": "6.99%" },
+        { "key": "C", "text": "8.33%" }
+      ],
+      "answer": "B",
+      "reasoning": "Solve \\((1+r)^6 = 1.5\\), so \\(r = 1.5^{1/6} - 1 = 6.99\\%\\). A is the continuously compounded rate \\(\\ln(1.5)/6\\); C ignores compounding (50% divided by 6)."
+    },
+    {
+      "objective": "QM-02.c",
+      "question": "A perpetual bond pays 3 per year, with the first payment one year from now. The required return is 6%. Its value is closest to:",
+      "options": [
+        { "key": "A", "text": "50.00" },
+        { "key": "B", "text": "53.00" },
+        { "key": "C", "text": "18.00" }
+      ],
+      "answer": "A",
+      "reasoning": "A perpetuity is worth \\(PMT / r = 3 / 0.06 = 50\\). B adds an extra payment today, which this bond does not make."
+    },
+    {
+      "objective": "QM-02.e",
+      "question": "A company has just paid a dividend of 1.50. Dividends are expected to grow 3% a year forever, and investors require 8%. The share's value is closest to:",
+      "options": [
+        { "key": "A", "text": "30.00" },
+        { "key": "B", "text": "19.31" },
+        { "key": "C", "text": "30.90" }
+      ],
+      "answer": "C",
+      "reasoning": "Use next year's dividend: \\(D_1 = 1.50 \\times 1.03 = 1.545\\). Then \\(1.545 / (0.08 - 0.03) = 30.90\\). A uses \\(D_0\\); B divides by \\(r\\) instead of \\(r - g\\)."
+    }
+  ],
+  "mistakes": [
+    "Using the dividend just paid (D0) in the growth model instead of next year's dividend (D1).",
+    "Dividing by r instead of r − g, or applying the model when g is not below r.",
+    "Mixing periods: an annual rate with monthly payments, or years with semiannual coupons.",
+    "Entering cash flows with inconsistent signs on the calculator, which gives an error or a wrong answer."
+  ],
+  "review": [
+    "Tomorrow: rework the loan example and then change N to 15 years to see how the payment moves.",
+    "In 3 days: practise the CFA-style questions for QM-02, focusing on the dividend models.",
+    "In a week: write the four formulas from memory and check them against this page."
+  ]
+}

@@ -1,5 +1,6 @@
 import { AlertTriangle, Info, Lightbulb, NotebookPen, PenLine } from "lucide-react";
 import type { TheoryBlock } from "@/lib/schema";
+import { Math } from "./math";
 import { RichText } from "./rich-text";
 
 const calloutStyle = {
@@ -26,6 +27,12 @@ function Block({ block: b }: { block: TheoryBlock }) {
         <p>
           <RichText text={b.text} />
         </p>
+      );
+    case "equation":
+      return (
+        <div className="rounded-xl border border-line bg-surface px-4 py-2 font-sans">
+          <Math tex={b.latex} display />
+        </div>
       );
     case "heading":
       return <h3 className="pt-2 font-sans text-xl font-semibold tracking-tight">{b.text}</h3>;
@@ -89,8 +96,8 @@ function Block({ block: b }: { block: TheoryBlock }) {
       return (
         <figure className="font-sans">
           <div className="overflow-x-auto rounded-xl border border-line bg-white p-3">
-            {/* eslint-disable-next-line @next/next/no-img-element -- statische afbeelding uit Notion */}
-            <img src={b.src} alt={b.caption || "Afbeelding uit de aantekeningen"} className="mx-auto max-h-[28rem] max-w-full" loading="lazy" />
+            {/* eslint-disable-next-line @next/next/no-img-element -- static image from Notion */}
+            <img src={b.src} alt={b.caption || "Image from your Notion notes (often a formula). See the study guide above for a text version."} className="mx-auto max-h-[28rem] max-w-full" loading="lazy" />
           </div>
           {b.caption && <figcaption className="mt-1.5 text-sm text-ink-faint">{b.caption}</figcaption>}
         </figure>
@@ -106,7 +113,7 @@ function PhotoNote({ file, transcription, diagram }: { file: string; transcripti
     <figure className="overflow-hidden rounded-2xl border border-line bg-surface font-sans">
       <figcaption className="flex items-center gap-2 border-b border-line px-4 py-2.5 text-sm text-ink-soft">
         <NotebookPen className="size-4" aria-hidden />
-        Uitgeschreven aantekening
+        Transcribed handwritten note
         <span className="ml-auto truncate text-ink-faint">{name}</span>
       </figcaption>
       <div className="grid gap-0 md:grid-cols-[minmax(0,15rem)_1fr]">
@@ -115,12 +122,12 @@ function PhotoNote({ file, transcription, diagram }: { file: string; transcripti
           target="_blank"
           rel="noreferrer"
           className="block border-b border-line bg-surface-2 md:border-r md:border-b-0"
-          title="Open de originele foto"
+          title="Open the original photo"
         >
-          {/* eslint-disable-next-line @next/next/no-img-element -- lokale, dynamische foto via API-route */}
+          {/* eslint-disable-next-line @next/next/no-img-element -- local, dynamic photo via API route */}
           <img
             src={`/api/photo?file=${encodeURIComponent(file)}`}
-            alt={`Foto van handgeschreven aantekening: ${name}`}
+            alt={`Photo of handwritten note: ${name}`}
             className="h-56 w-full object-cover object-top md:h-full"
             loading="lazy"
           />
@@ -129,7 +136,7 @@ function PhotoNote({ file, transcription, diagram }: { file: string; transcripti
           <p className="whitespace-pre-line font-serif text-[1.05rem] leading-relaxed">{transcription}</p>
           {diagram && (
             <p className="rounded-lg bg-surface-2 px-3 py-2 text-sm text-ink-soft">
-              <span className="font-medium text-ink">Schema op de foto: </span>
+              <span className="font-medium text-ink">Diagram in the photo: </span>
               {diagram}
             </p>
           )}
