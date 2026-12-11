@@ -1,0 +1,94 @@
+{
+  "module": "QM-05",
+  "overview": [
+    "A portfolio's **expected return** is simply the weighted average of the expected returns of its holdings. Its **risk** is not: how much the holdings move together matters as much as how risky each one is on its own.",
+    "**Covariance** measures how two returns move together, but its size is hard to interpret. Dividing by both standard deviations gives the **correlation**, which always lies between −1 and +1.",
+    "Portfolio variance adds each asset's own variance (weighted by the squared weight) plus a covariance term for every pair. As long as correlation is below +1, the portfolio's standard deviation is lower than the weighted average of the individual standard deviations. That gap is the benefit of **diversification**.",
+    "**Roy's safety-first ratio** helps choose between portfolios when the goal is to avoid falling below a minimum return \\(R_L\\). It measures how many standard deviations the expected return lies above that threshold: the higher the ratio, the lower the chance of a shortfall (assuming normal returns)."
+  ],
+  "formulas": [
+    {
+      "name": "Expected portfolio return",
+      "tex": "E(R_p) = \\sum_{i=1}^{n} w_i \\, E(R_i)",
+      "symbols": [
+        { "tex": "w_i", "meaning": "weight of asset i (weights sum to 1)" },
+        { "tex": "E(R_i)", "meaning": "expected return of asset i" }
+      ]
+    },
+    {
+      "name": "Two-asset portfolio variance",
+      "tex": "\\sigma_p^2 = w_1^2 \\sigma_1^2 + w_2^2 \\sigma_2^2 + 2 w_1 w_2 \\, \\rho_{12} \\, \\sigma_1 \\sigma_2",
+      "symbols": [
+        { "tex": "\\sigma_i", "meaning": "standard deviation of asset i" },
+        { "tex": "\\rho_{12}", "meaning": "correlation between the two assets" }
+      ],
+      "note": "The last term equals \\(2 w_1 w_2 \\, \\text{Cov}(R_1, R_2)\\), because \\(\\text{Cov} = \\rho \\sigma_1 \\sigma_2\\)."
+    },
+    {
+      "name": "Roy's safety-first ratio",
+      "tex": "SFRatio = \\frac{E(R_p) - R_L}{\\sigma_p}",
+      "symbols": [
+        { "tex": "R_L", "meaning": "minimum acceptable (threshold) return" },
+        { "tex": "\\sigma_p", "meaning": "portfolio standard deviation" }
+      ],
+      "note": "Choose the portfolio with the highest ratio."
+    }
+  ],
+  "example": {
+    "title": "Return and risk of a stock-bond mix",
+    "problem": "A portfolio holds 60% stocks (expected return 10%, standard deviation 20%) and 40% bonds (expected return 4%, standard deviation 8%). The correlation is 0.2. Find the expected return and standard deviation.",
+    "steps": [
+      { "text": "Expected return:", "tex": "E(R_p) = 0.6 \\times 10\\% + 0.4 \\times 4\\% = 7.6\\%" },
+      { "text": "Variance, term by term:", "tex": "0.36 \\times 0.04 + 0.16 \\times 0.0064 + 2 \\times 0.6 \\times 0.4 \\times 0.2 \\times 0.20 \\times 0.08" },
+      { "text": "That is \\(0.0144 + 0.001024 + 0.001536\\):", "tex": "\\sigma_p^2 = 0.01696 \\qquad \\sigma_p = 13.0\\%" },
+      { "text": "Compare with the weighted average of the standard deviations, \\(0.6 \\times 20\\% + 0.4 \\times 8\\% = 15.2\\%\\). Diversification removes about 2.2 percentage points of risk." }
+    ],
+    "answer": "Expected return 7.6%, standard deviation about 13.0%."
+  },
+  "checks": [
+    {
+      "objective": "QM-05.b",
+      "question": "Two assets have standard deviations of 10% and 15% and a correlation of 0.5. Their covariance is closest to:",
+      "options": [
+        { "key": "A", "text": "0.0150" },
+        { "key": "B", "text": "0.0075" },
+        { "key": "C", "text": "0.0125" }
+      ],
+      "answer": "B",
+      "reasoning": "\\(\\text{Cov} = \\rho \\sigma_1 \\sigma_2 = 0.5 \\times 0.10 \\times 0.15 = 0.0075\\). A forgets the correlation."
+    },
+    {
+      "objective": "QM-05.d",
+      "question": "An investor wants to minimise the probability of a return below 3%. Portfolio A: expected return 9%, standard deviation 12%. Portfolio B: expected return 7%, standard deviation 6%. Using Roy's safety-first criterion, the investor should choose:",
+      "options": [
+        { "key": "A", "text": "Portfolio A, because it has the higher expected return." },
+        { "key": "B", "text": "Portfolio B, because its safety-first ratio is higher." },
+        { "key": "C", "text": "Either, because the ratios are equal." }
+      ],
+      "answer": "B",
+      "reasoning": "\\(SFR_A = (9 - 3)/12 = 0.50\\) and \\(SFR_B = (7 - 3)/6 = 0.67\\). B's expected return lies more standard deviations above the threshold."
+    },
+    {
+      "objective": "QM-05.c",
+      "question": "Two assets each have a standard deviation of 20% and are combined 50/50. The portfolio's standard deviation is 20% only if the correlation is:",
+      "options": [
+        { "key": "A", "text": "+1" },
+        { "key": "B", "text": "0" },
+        { "key": "C", "text": "−1" }
+      ],
+      "answer": "A",
+      "reasoning": "Only with perfect positive correlation is portfolio risk the weighted average of the individual risks. Any correlation below +1 brings it lower; at −1 it would fall to zero here."
+    }
+  ],
+  "mistakes": [
+    "Taking the weighted average of standard deviations as the portfolio standard deviation.",
+    "Forgetting the factor 2 in the covariance term, or squaring the weights in it.",
+    "Mixing percentages and decimals inside the variance formula. Use decimals throughout.",
+    "Choosing the portfolio with the highest expected return instead of the highest safety-first ratio."
+  ],
+  "review": [
+    "Tomorrow: rework the example with a correlation of −0.2 and see how much risk falls.",
+    "In 3 days: do the CFA-style questions for QM-05.",
+    "In a week: explain in your own words why diversification works only when correlation is below +1."
+  ]
+}

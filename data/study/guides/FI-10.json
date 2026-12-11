@@ -1,0 +1,90 @@
+{
+  "module": "FI-10",
+  "overview": [
+    "A fixed-rate bond earns its return from three sources: the **coupons**, the **interest on reinvested coupons**, and the **gain or loss** when it is sold or redeemed. If yields never change and you hold to maturity, the realised return equals the yield to maturity at purchase.",
+    "When yields change, the two risks pull in opposite directions. Higher yields lower the bond's price (**market price risk**) but let you reinvest coupons at a higher rate (**coupon reinvestment risk** works in your favour). Lower yields do the reverse.",
+    "**Macaulay duration** is the weighted average time until you receive the bond's cash flows, each weighted by its share of the price. It also marks the investment horizon at which those two effects roughly cancel out.",
+    "The **duration gap** compares Macaulay duration with your investment horizon. A positive gap (duration longer than the horizon) means price risk dominates: you lose when yields rise. A negative gap means reinvestment risk dominates: you lose when yields fall.",
+    "The **carrying value** is the price you would get by amortising any discount or premium along the original yield. It differs from the market price when yields have moved, and that difference is the capital gain or loss."
+  ],
+  "formulas": [
+    {
+      "name": "Macaulay duration",
+      "tex": "\\text{MacDur} = \\sum_{t=1}^{N} t \\times \\frac{PV(CF_t)}{PV}",
+      "symbols": [
+        { "tex": "PV(CF_t)", "meaning": "present value of the cash flow at time t, discounted at the YTM" },
+        { "tex": "PV", "meaning": "bond price (sum of all present values)" },
+        { "tex": "t", "meaning": "time of the cash flow, in periods" }
+      ]
+    },
+    {
+      "name": "Duration gap",
+      "tex": "\\text{Duration gap} = \\text{MacDur} - \\text{Investment horizon}"
+    },
+    {
+      "name": "Horizon yield",
+      "tex": "\\text{Horizon yield} = \\left( \\frac{\\text{Total value at horizon}}{\\text{Purchase price}} \\right)^{1/H} - 1",
+      "symbols": [
+        { "tex": "H", "meaning": "investment horizon in periods" }
+      ],
+      "note": "Total value at the horizon = coupons + reinvestment income + sale price."
+    }
+  ],
+  "example": {
+    "title": "Macaulay duration of a 3-year bond",
+    "problem": "A 3-year bond pays a 5% annual coupon and yields 5%, so it trades at 100. Calculate its Macaulay duration.",
+    "steps": [
+      { "text": "Present value of each cash flow at 5%:", "tex": "\\frac{5}{1.05} = 4.762 \\qquad \\frac{5}{1.05^2} = 4.535 \\qquad \\frac{105}{1.05^3} = 90.703" },
+      { "text": "Weight each time by its present value:", "tex": "1 \\times 4.762 + 2 \\times 4.535 + 3 \\times 90.703 = 285.94" },
+      { "text": "Divide by the price:", "tex": "\\text{MacDur} = \\frac{285.94}{100} = 2.86 \\text{ years}" },
+      { "text": "Duration is shorter than the 3-year maturity because the coupons arrive earlier. Only a zero-coupon bond has a duration equal to its maturity." }
+    ],
+    "answer": "Macaulay duration is about 2.86 years."
+  },
+  "checks": [
+    {
+      "objective": "FI-10.c",
+      "question": "An investor with a 5-year horizon holds a bond with a Macaulay duration of 7 years. If yields rise immediately after purchase, the investor's realised return over the horizon will most likely be:",
+      "options": [
+        { "key": "A", "text": "higher than the original yield, because reinvestment income rises." },
+        { "key": "B", "text": "lower than the original yield, because the price loss dominates." },
+        { "key": "C", "text": "equal to the original yield." }
+      ],
+      "answer": "B",
+      "reasoning": "The duration gap is \\(7 - 5 = +2\\): positive, so market price risk dominates. The lower sale price outweighs the extra reinvestment income."
+    },
+    {
+      "objective": "FI-10.a",
+      "question": "A bond is bought for 95.00. After 2 years the coupons, the interest earned on them and the sale price add up to 108.00. The horizon yield is closest to:",
+      "options": [
+        { "key": "A", "text": "6.84%" },
+        { "key": "B", "text": "13.68%" },
+        { "key": "C", "text": "6.62%" }
+      ],
+      "answer": "C",
+      "reasoning": "\\((108 / 95)^{1/2} - 1 = 6.62\\%\\). B is the total two-year return; A divides that total by two, ignoring compounding."
+    },
+    {
+      "objective": "FI-10.a",
+      "question": "Which of the following is NOT one of the sources of return on a fixed-rate bond?",
+      "options": [
+        { "key": "A", "text": "Interest earned on reinvested coupons" },
+        { "key": "B", "text": "Changes in the issuer's share price" },
+        { "key": "C", "text": "A capital gain or loss when the bond is sold before maturity" }
+      ],
+      "answer": "B",
+      "reasoning": "The three sources are coupons, reinvestment income and the gain or loss on sale or redemption. The share price is not part of a straight bond's return."
+    }
+  ],
+  "mistakes": [
+    "Reading duration as the bond's maturity. With coupons, it is always shorter.",
+    "Getting the sign of the duration gap backwards: duration minus horizon, not horizon minus duration.",
+    "Dividing the total return by the number of years instead of taking the root for the horizon yield.",
+    "Thinking that rising yields always hurt. With a negative duration gap, higher reinvestment income dominates."
+  ],
+  "review": [
+    "Tomorrow: calculate the Macaulay duration of a 3-year zero-coupon bond and explain why it is exactly 3.",
+    "In 3 days: do the CFA-style questions for FI-10.",
+    "In a week: explain to yourself which risk dominates for a horizon shorter than duration, and why."
+  ]
+}

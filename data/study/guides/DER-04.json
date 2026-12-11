@@ -1,0 +1,94 @@
+{
+  "module": "DER-04",
+  "overview": [
+    "Derivatives are priced by **replication**: if a portfolio of the underlying and a risk-free loan produces the same payoff as the derivative, the two must cost the same. Otherwise someone could buy the cheaper one, sell the dearer one and lock in a riskless profit. This is the **no-arbitrage** principle.",
+    "For a forward, the replicating strategy is to borrow money, buy the underlying today and hold it until delivery. The forward price must therefore equal today's spot price grown at the risk-free rate.",
+    "Holding the underlying can cost money (storage, insurance) or pay you something (dividends, coupons, a **convenience yield** from having the physical good). This is the **cost of carry**. Costs raise the forward price; benefits lower it.",
+    "For currencies, the 'benefit' of holding a currency is the interest it earns. The forward exchange rate follows from the interest rate differential (**covered interest parity**). The currency with the lower interest rate trades at a **forward premium**; the one with the higher rate at a forward discount."
+  ],
+  "formulas": [
+    {
+      "name": "Forward price with no costs or benefits",
+      "tex": "F_0(T) = S_0 (1 + r)^T \\qquad F_0(T) = S_0 \\, e^{r_c T}",
+      "symbols": [
+        { "tex": "S_0", "meaning": "spot price of the underlying today" },
+        { "tex": "r", "meaning": "annual risk-free rate (discrete compounding)" },
+        { "tex": "r_c", "meaning": "continuously compounded risk-free rate" },
+        { "tex": "T", "meaning": "time to delivery in years" }
+      ]
+    },
+    {
+      "name": "Forward price with carry costs and benefits",
+      "tex": "F_0(T) = \\left[ S_0 - PV_0(I) + PV_0(C) \\right] (1 + r)^T",
+      "symbols": [
+        { "tex": "PV_0(I)", "meaning": "present value of income or benefits from the underlying" },
+        { "tex": "PV_0(C)", "meaning": "present value of costs of holding the underlying" }
+      ],
+      "note": "With continuous compounding: \\(F_0(T) = S_0 \\, e^{(r_c + c - i)T}\\)."
+    },
+    {
+      "name": "FX forward rate",
+      "tex": "F_{f/d} = S_{f/d} \\times \\frac{(1 + r_f)^T}{(1 + r_d)^T}",
+      "symbols": [
+        { "tex": "S_{f/d}", "meaning": "spot rate: units of price currency f per unit of base currency d" },
+        { "tex": "r_f, r_d", "meaning": "interest rates of the price and base currency" }
+      ]
+    }
+  ],
+  "example": {
+    "title": "Forward price on a dividend-paying share",
+    "problem": "A share trades at 50. It will pay a dividend of 1.00 in six months. The risk-free rate is 4% a year. What is the one-year forward price?",
+    "steps": [
+      { "text": "Present value of the dividend, discounted for half a year:", "tex": "PV_0(I) = \\frac{1.00}{1.04^{0.5}} = 0.981" },
+      { "text": "The forward buyer will not receive the dividend, so subtract it from the spot price:", "tex": "S_0 - PV_0(I) = 50 - 0.981 = 49.019" },
+      { "text": "Grow at the risk-free rate for one year:", "tex": "F_0(1) = 49.019 \\times 1.04 = 50.98" }
+    ],
+    "answer": "The one-year forward price is about 50.98."
+  },
+  "checks": [
+    {
+      "objective": "DER-04.b",
+      "question": "An asset with no income or carrying costs trades at 100. The risk-free rate is 3% a year. The six-month forward price is closest to:",
+      "options": [
+        { "key": "A", "text": "103.00" },
+        { "key": "B", "text": "101.50" },
+        { "key": "C", "text": "101.49" }
+      ],
+      "answer": "C",
+      "reasoning": "\\(100 \\times 1.03^{0.5} = 101.49\\). A uses a full year; B uses simple interest (half of 3%) instead of compounding."
+    },
+    {
+      "objective": "DER-04.d",
+      "question": "The spot rate is 1.1000 USD per EUR. One-year rates are 4% in USD and 2% in EUR. The one-year forward rate (USD per EUR) and the status of the EUR are closest to:",
+      "options": [
+        { "key": "A", "text": "1.1216; the EUR trades at a forward premium." },
+        { "key": "B", "text": "1.0788; the EUR trades at a forward discount." },
+        { "key": "C", "text": "1.1216; the EUR trades at a forward discount." }
+      ],
+      "answer": "A",
+      "reasoning": "USD is the price currency, so \\(F = 1.10 \\times 1.04 / 1.02 = 1.1216\\). More USD per EUR forward than spot means the EUR, the lower-rate currency, is at a forward premium. B inverts the interest rates."
+    },
+    {
+      "objective": "DER-04.a",
+      "question": "A forward contract is quoted above its no-arbitrage price. An arbitrageur would most likely:",
+      "options": [
+        { "key": "A", "text": "buy the forward and short the underlying." },
+        { "key": "B", "text": "borrow, buy the underlying and sell the forward." },
+        { "key": "C", "text": "do nothing, because forward prices are only estimates of future spot prices." }
+      ],
+      "answer": "B",
+      "reasoning": "The forward is too expensive, so sell it and create the cheaper replica: borrow at the risk-free rate, buy the underlying, and deliver it at the high forward price (cash-and-carry arbitrage)."
+    }
+  ],
+  "mistakes": [
+    "Using simple interest for fractions of a year instead of compounding.",
+    "Adding income to the spot price instead of subtracting its present value.",
+    "Inverting the interest rates in the FX formula. The price-currency rate goes in the numerator.",
+    "Treating the forward price as a forecast of the future spot price. It is set by no-arbitrage."
+  ],
+  "review": [
+    "Tomorrow: rework the example with a storage cost of 0.50 paid today instead of the dividend.",
+    "In 3 days: do the CFA-style questions for DER-04.",
+    "In a week: explain cash-and-carry and reverse cash-and-carry arbitrage in your own words."
+  ]
+}

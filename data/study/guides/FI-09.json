@@ -1,0 +1,92 @@
+{
+  "module": "FI-09",
+  "overview": [
+    "Pricing a bond with one yield to maturity assumes every cash flow deserves the same discount rate. In reality, money due in one year and money due in five years carry different rates. **Spot rates** are the yields on zero-coupon bonds for each maturity, and discounting each cash flow at its own spot rate gives a price that leaves no room for arbitrage.",
+    "A **par rate** is the coupon rate that would make a bond priced with those spot rates trade exactly at par. The par curve is what you see when you look at newly issued bonds.",
+    "A **forward rate** is the rate, agreed today, for borrowing or lending between two future dates. It follows from spot rates: investing for two years at the 2-year spot rate must give the same result as investing for one year and then rolling over at the 1-year rate one year forward.",
+    "The three curves are linked. When the spot curve slopes upward, forward rates lie above it and par rates lie just below it. When the spot curve is inverted, the order flips. When it is flat, all three are equal."
+  ],
+  "formulas": [
+    {
+      "name": "Bond price with spot rates",
+      "tex": "PV = \\frac{PMT}{(1+z_1)^1} + \\frac{PMT}{(1+z_2)^2} + \\cdots + \\frac{PMT + FV}{(1+z_N)^N}",
+      "symbols": [
+        { "tex": "z_t", "meaning": "spot rate for maturity t" },
+        { "tex": "PMT", "meaning": "coupon payment" },
+        { "tex": "FV", "meaning": "par value" }
+      ]
+    },
+    {
+      "name": "Implied forward rate",
+      "tex": "(1+z_A)^A \\times (1 + IFR_{A,B-A})^{B-A} = (1+z_B)^B",
+      "symbols": [
+        { "tex": "IFR_{A,B-A}", "meaning": "forward rate starting in year A, for B − A years" },
+        { "tex": "z_A, z_B", "meaning": "spot rates for the shorter and longer maturity" }
+      ]
+    },
+    {
+      "name": "Par rate",
+      "tex": "\\frac{c}{(1+z_1)} + \\frac{c}{(1+z_2)^2} + \\cdots + \\frac{c + 1}{(1+z_N)^N} = 1",
+      "symbols": [
+        { "tex": "c", "meaning": "par rate: the coupon that prices the bond at par (per 1 of par)" }
+      ]
+    }
+  ],
+  "example": {
+    "title": "Spot, forward and par rates from one curve",
+    "problem": "Spot rates are 2.0% (1 year), 3.0% (2 years) and 3.5% (3 years), annual compounding. Price a 3-year bond with a 4% annual coupon, find the 1-year rate one year forward, and find the 3-year par rate.",
+    "steps": [
+      { "text": "Discount each cash flow at its own spot rate:", "tex": "\\frac{4}{1.02} + \\frac{4}{1.03^2} + \\frac{104}{1.035^3} = 3.922 + 3.770 + 93.802 = 101.49" },
+      { "text": "Forward rate from the 1- and 2-year spot rates:", "tex": "IFR_{1,1} = \\frac{1.03^2}{1.02} - 1 = 4.01\\%" },
+      { "text": "Par rate: solve for the coupon that gives a price of 1 per 1 of par.", "tex": "c = \\frac{1 - 1.035^{-3}}{1.02^{-1} + 1.03^{-2} + 1.035^{-3}} = 3.47\\%" },
+      { "text": "Check the order for an upward-sloping curve: forward rates sit above the spot rates, and the 3-year par rate (3.47%) is just below the 3-year spot rate (3.5%)." }
+    ],
+    "answer": "Price 101.49; 1y1y forward rate 4.01%; 3-year par rate 3.47%."
+  },
+  "checks": [
+    {
+      "objective": "FI-09.c",
+      "question": "The 2-year spot rate is 3.0% and the 3-year spot rate is 3.5%. The implied 1-year rate two years from now (2y1y) is closest to:",
+      "options": [
+        { "key": "A", "text": "4.51%" },
+        { "key": "B", "text": "3.25%" },
+        { "key": "C", "text": "0.50%" }
+      ],
+      "answer": "A",
+      "reasoning": "\\(1.035^3 / 1.03^2 - 1 = 4.51\\%\\). B averages the two spot rates; C simply subtracts them."
+    },
+    {
+      "objective": "FI-09.a",
+      "question": "The 2-year spot rate is 3.0%. The price of a 2-year zero-coupon bond with a par value of 100 is closest to:",
+      "options": [
+        { "key": "A", "text": "97.09" },
+        { "key": "B", "text": "94.26" },
+        { "key": "C", "text": "94.00" }
+      ],
+      "answer": "B",
+      "reasoning": "\\(100 / 1.03^2 = 94.26\\). A discounts for one year only; C subtracts 2 × 3% without compounding."
+    },
+    {
+      "objective": "FI-09.d",
+      "question": "When the spot curve is inverted (downward sloping), forward rates most likely lie:",
+      "options": [
+        { "key": "A", "text": "above the spot curve." },
+        { "key": "B", "text": "on the spot curve." },
+        { "key": "C", "text": "below the spot curve." }
+      ],
+      "answer": "C",
+      "reasoning": "Forward rates are the marginal rates that bring the spot curve from one maturity to the next. If longer spot rates are lower, the marginal rates must be lower still."
+    }
+  ],
+  "mistakes": [
+    "Discounting every cash flow at the longest spot rate instead of at its own spot rate.",
+    "Averaging spot rates to get a forward rate instead of using the compounding relationship.",
+    "Forgetting to raise the spot rates to the power of their maturity.",
+    "Assuming par rates equal spot rates. They are only equal when the curve is flat."
+  ],
+  "review": [
+    "Tomorrow: recompute the bond price and forward rate in the example without looking.",
+    "In 3 days: do the CFA-style questions for FI-09.",
+    "In a week: draw an upward-sloping spot curve and sketch where the par and forward curves lie."
+  ]
+}

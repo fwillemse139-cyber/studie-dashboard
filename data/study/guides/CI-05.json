@@ -1,0 +1,87 @@
+{
+  "module": "CI-05",
+  "overview": [
+    "Capital allocation is how a company decides which long-term projects to fund. Projects range from **maintenance** (keeping existing operations running) to **growth**, **regulatory** projects and entirely **new lines of business**. The process runs from generating ideas, through analysis and planning, to monitoring and a post-audit that compares results with forecasts.",
+    "**Net present value (NPV)** discounts a project's expected cash flows at the required return and subtracts the initial investment. A positive NPV means the project is expected to add value for shareholders, so accept it.",
+    "The **internal rate of return (IRR)** is the discount rate at which NPV equals zero. Accept the project if the IRR exceeds the required return. For independent projects NPV and IRR agree; for mutually exclusive projects of different size or timing they can rank differently, and then **NPV wins** because it measures value added directly.",
+    "Afterwards, **return on invested capital (ROIC)** shows how well the company turns capital into after-tax operating profit. If ROIC stays above the cost of capital, the company is creating value.",
+    "**Real options**, such as the option to delay, expand, or abandon a project, add flexibility that a simple NPV ignores. Their value is added to the project's NPV."
+  ],
+  "formulas": [
+    {
+      "name": "Net present value",
+      "tex": "NPV = \\sum_{t=1}^{n} \\frac{CF_t}{(1+r)^t} - \\text{Outlay}",
+      "symbols": [
+        { "tex": "CF_t", "meaning": "after-tax cash flow in year t" },
+        { "tex": "r", "meaning": "required rate of return (cost of capital)" },
+        { "tex": "\\text{Outlay}", "meaning": "initial investment" }
+      ]
+    },
+    {
+      "name": "Internal rate of return",
+      "tex": "0 = \\sum_{t=1}^{n} \\frac{CF_t}{(1+IRR)^t} - \\text{Outlay}"
+    },
+    {
+      "name": "Return on invested capital",
+      "tex": "ROIC = \\frac{\\text{After-tax operating profit}}{\\text{Average invested capital}} = \\text{Profit margin} \\times \\text{Capital turnover}",
+      "note": "Profit margin = after-tax operating profit ÷ revenue; capital turnover = revenue ÷ average invested capital."
+    }
+  ],
+  "example": {
+    "title": "NPV and IRR of a three-year project",
+    "problem": "A project costs 1,000 today and returns 400 at the end of each of the next three years. The required return is 8%. Should the company accept it?",
+    "steps": [
+      { "text": "The three equal cash flows form an annuity:", "tex": "400 \\times \\frac{1 - 1.08^{-3}}{0.08} = 400 \\times 2.5771 = 1{,}030.84" },
+      { "text": "Subtract the outlay:", "tex": "NPV = 1{,}030.84 - 1{,}000 = 30.84" },
+      { "text": "The IRR is the rate that brings NPV to zero. Trial and error (or a calculator) gives about 9.70%." },
+      { "text": "NPV is positive and the IRR (9.70%) exceeds the 8% required return: both rules say accept." }
+    ],
+    "answer": "NPV ≈ 30.84 and IRR ≈ 9.70%: accept the project."
+  },
+  "checks": [
+    {
+      "objective": "CI-05.c",
+      "question": "The project in the worked example (outlay 1,000; 400 per year for three years) is evaluated at a required return of 10% instead. The best decision is to:",
+      "options": [
+        { "key": "A", "text": "accept, because the cash flows total 1,200." },
+        { "key": "B", "text": "reject, because the NPV is about −5." },
+        { "key": "C", "text": "accept, because the IRR is positive." }
+      ],
+      "answer": "B",
+      "reasoning": "\\(400 \\times 2.4869 - 1{,}000 = -5.26\\). The IRR of 9.70% is below the 10% hurdle, so both rules reject. A ignores the time value of money; C compares the IRR with zero instead of the required return."
+    },
+    {
+      "objective": "CI-05.c",
+      "question": "Two mutually exclusive projects rank differently: Project P has the higher NPV, Project Q the higher IRR. The company should choose:",
+      "options": [
+        { "key": "A", "text": "Project P" },
+        { "key": "B", "text": "Project Q" },
+        { "key": "C", "text": "Neither, until the rankings agree" }
+      ],
+      "answer": "A",
+      "reasoning": "NPV measures the value added in currency and assumes reinvestment at the cost of capital, which is more realistic than IRR's assumption of reinvestment at the IRR. When rankings conflict, follow NPV."
+    },
+    {
+      "objective": "CI-05.d",
+      "question": "A company has after-tax operating profit of 60, revenue of 500 and average invested capital of 400. Its ROIC is closest to:",
+      "options": [
+        { "key": "A", "text": "12%" },
+        { "key": "B", "text": "15%" },
+        { "key": "C", "text": "125%" }
+      ],
+      "answer": "B",
+      "reasoning": "\\(60 / 400 = 15\\%\\), which equals a margin of \\(60/500 = 12\\%\\) times capital turnover of \\(500/400 = 1.25\\). A is the margin only; C is the turnover."
+    }
+  ],
+  "mistakes": [
+    "Comparing the IRR with zero instead of with the required return.",
+    "Following IRR when mutually exclusive projects rank differently. Use NPV.",
+    "Including sunk costs or financing costs in the project cash flows. Financing is already in the discount rate.",
+    "Ignoring real options, which can turn a slightly negative NPV into an acceptable project."
+  ],
+  "review": [
+    "Tomorrow: rework the example with cash flows of 300, 400 and 500.",
+    "In 3 days: do the CFA-style questions for CI-05.",
+    "In a week: list the four types of real options and give one example of each."
+  ]
+}

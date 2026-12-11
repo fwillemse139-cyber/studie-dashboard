@@ -1,0 +1,91 @@
+{
+  "module": "FSA-05",
+  "overview": [
+    "Profit can be shaped by accounting choices; cash is harder to disguise. Analysing the cash flow statement shows where cash came from and where it went: **operating** (the core business), **investing** (buying and selling long-term assets) and **financing** (borrowing, repaying, issuing shares, paying dividends).",
+    "A healthy mature company usually generates cash from operations and uses it to invest and to pay lenders and shareholders. A company that relies on borrowing or asset sales to cover operating outflows deserves a closer look.",
+    "**Free cash flow** is the cash left after the investments needed to keep the business running and growing. **FCFF** (free cash flow to the firm) is available to all capital providers, lenders and shareholders alike. **FCFE** (free cash flow to equity) is what is left for shareholders after paying lenders and adding net new borrowing.",
+    "Ratios put cash flows in context. **Performance ratios** relate operating cash flow to revenue, assets or equity. **Coverage ratios** show how easily cash flow covers interest, debt repayments, dividends or reinvestment."
+  ],
+  "formulas": [
+    {
+      "name": "FCFF from net income",
+      "tex": "\\text{FCFF} = NI + NCC + Int(1 - t) - FCInv - WCInv",
+      "symbols": [
+        { "tex": "NI", "meaning": "net income" },
+        { "tex": "NCC", "meaning": "non-cash charges, such as depreciation" },
+        { "tex": "Int(1-t)", "meaning": "after-tax interest expense" },
+        { "tex": "FCInv", "meaning": "investment in fixed capital (capital expenditure)" },
+        { "tex": "WCInv", "meaning": "investment in working capital" }
+      ]
+    },
+    {
+      "name": "FCFF and FCFE from operating cash flow",
+      "tex": "\\text{FCFF} = CFO + Int(1 - t) - FCInv \\qquad \\text{FCFE} = CFO - FCInv + \\text{Net borrowing}",
+      "symbols": [
+        { "tex": "CFO", "meaning": "cash flow from operating activities" },
+        { "tex": "\\text{Net borrowing}", "meaning": "debt issued minus debt repaid" }
+      ],
+      "note": "These versions assume interest paid is classified as operating (as under US GAAP)."
+    },
+    {
+      "name": "Interest coverage (cash basis)",
+      "tex": "\\text{Interest coverage} = \\frac{CFO + \\text{Interest paid} + \\text{Taxes paid}}{\\text{Interest paid}}"
+    }
+  ],
+  "example": {
+    "title": "From operating cash flow to FCFF and FCFE",
+    "problem": "A company reports cash flow from operations of 500, interest paid of 40, a tax rate of 25% and capital expenditure of 200. It borrowed 80 and repaid 30 of debt. Calculate FCFF and FCFE.",
+    "steps": [
+      { "text": "After-tax interest is added back for FCFF, because interest is a payment to lenders, who are also capital providers:", "tex": "40 \\times (1 - 0.25) = 30" },
+      { "text": "FCFF:", "tex": "500 + 30 - 200 = 330" },
+      { "text": "Net borrowing is \\(80 - 30 = 50\\). FCFE starts from CFO, which is already after interest:", "tex": "\\text{FCFE} = 500 - 200 + 50 = 350" }
+    ],
+    "answer": "FCFF is 330 and FCFE is 350."
+  },
+  "checks": [
+    {
+      "objective": "FSA-05.c",
+      "question": "Net income is 120, depreciation 30, interest expense 20, the tax rate 30%, capital expenditure 50 and the increase in working capital 10. FCFF is closest to:",
+      "options": [
+        { "key": "A", "text": "104" },
+        { "key": "B", "text": "90" },
+        { "key": "C", "text": "120" }
+      ],
+      "answer": "A",
+      "reasoning": "\\(120 + 30 + 20(1 - 0.30) - 50 - 10 = 104\\). B leaves out the after-tax interest; C adds the full interest but forgets the working capital investment (\\(120 + 30 + 20 - 50 = 120\\))."
+    },
+    {
+      "objective": "FSA-05.c",
+      "question": "Using the same company, FCFF is 104 and after-tax interest is 14. If net borrowing is 20, FCFE is closest to:",
+      "options": [
+        { "key": "A", "text": "138" },
+        { "key": "B", "text": "110" },
+        { "key": "C", "text": "70" }
+      ],
+      "answer": "B",
+      "reasoning": "\\(\\text{FCFE} = \\text{FCFF} - Int(1-t) + \\text{Net borrowing} = 104 - 14 + 20 = 110\\). A adds the interest instead of deducting it."
+    },
+    {
+      "objective": "FSA-05.e",
+      "question": "CFO is 300, interest paid 25 and taxes paid 75. The cash-basis interest coverage ratio is closest to:",
+      "options": [
+        { "key": "A", "text": "12.0×" },
+        { "key": "B", "text": "16.0×" },
+        { "key": "C", "text": "15.0×" }
+      ],
+      "answer": "B",
+      "reasoning": "Add interest and taxes back to CFO to get cash available before those payments: \\((300 + 25 + 75) / 25 = 16\\). A uses CFO alone; C forgets to add back the interest paid (\\((300 + 75)/25 = 15\\))."
+    }
+  ],
+  "mistakes": [
+    "Adding back the full interest expense instead of the after-tax amount in FCFF.",
+    "Forgetting net borrowing when moving from FCFF to FCFE, or adding interest instead of deducting it.",
+    "Double counting: if you start from CFO, depreciation and working capital changes are already included.",
+    "Ignoring that IFRS allows interest paid in financing activities, which changes the adjustment from CFO."
+  ],
+  "review": [
+    "Tomorrow: redo the worked example with capital expenditure of 260.",
+    "In 3 days: do the CFA-style questions for FSA-05.",
+    "In a week: write down the FCFF and FCFE formulas from memory and check them against this page."
+  ]
+}

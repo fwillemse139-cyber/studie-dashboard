@@ -1,0 +1,83 @@
+{
+  "module": "FSA-06",
+  "overview": [
+    "Inventory sits between the balance sheet and the income statement. The cost of the goods available for sale is split between **cost of sales** (goods sold, an expense) and **ending inventory** (goods still on hand, an asset). The cost formula decides how that split falls.",
+    "**FIFO** (first in, first out) assumes the oldest units are sold first. **LIFO** (last in, first out) assumes the newest units are sold first. **Weighted average cost** spreads the cost evenly. IFRS allows FIFO and weighted average, but not LIFO; US GAAP allows all three.",
+    "When prices are rising, LIFO puts the most recent, higher costs into cost of sales. The result is higher cost of sales, lower profit, lower taxes (so higher cash flow) and a lower, outdated inventory value on the balance sheet. FIFO does the opposite.",
+    "Inventory must not be carried above what it can be sold for. Under IFRS (and US GAAP for FIFO and average cost) it is measured at the **lower of cost and net realisable value**. Write-downs go through profit; IFRS allows them to be reversed if values recover, US GAAP does not.",
+    "**Inventory turnover** and **days of inventory on hand** show how quickly stock is sold. Fast turnover is efficient, unless it comes with lost sales from running out of stock."
+  ],
+  "formulas": [
+    {
+      "name": "Inventory turnover and days on hand",
+      "tex": "\\text{Inventory turnover} = \\frac{\\text{Cost of sales}}{\\text{Average inventory}} \\qquad DOH = \\frac{365}{\\text{Inventory turnover}}"
+    },
+    {
+      "name": "Net realisable value",
+      "tex": "NRV = \\text{Estimated selling price} - \\text{Costs to complete and sell}",
+      "note": "Write-down = cost − NRV, if NRV is below cost."
+    },
+    {
+      "name": "Goods available for sale",
+      "tex": "\\text{Beginning inventory} + \\text{Purchases} = \\text{Cost of sales} + \\text{Ending inventory}"
+    }
+  ],
+  "example": {
+    "title": "FIFO, LIFO and weighted average with rising prices",
+    "problem": "A shop starts with 100 units at 10, buys 100 units at 12 and then 100 units at 14. It sells 200 units. Find cost of sales and ending inventory under each method.",
+    "steps": [
+      { "text": "Goods available for sale cost \\(1{,}000 + 1{,}200 + 1{,}400 = 3{,}600\\) for 300 units." },
+      { "text": "FIFO sells the oldest 200 units:", "tex": "\\text{COGS} = 1{,}000 + 1{,}200 = 2{,}200 \\qquad \\text{Ending inventory} = 1{,}400" },
+      { "text": "LIFO sells the newest 200 units:", "tex": "\\text{COGS} = 1{,}400 + 1{,}200 = 2{,}600 \\qquad \\text{Ending inventory} = 1{,}000" },
+      { "text": "Weighted average cost is \\(3{,}600 / 300 = 12\\) per unit:", "tex": "\\text{COGS} = 200 \\times 12 = 2{,}400 \\qquad \\text{Ending inventory} = 1{,}200" },
+      { "text": "In every case cost of sales plus ending inventory equals 3,600. The method only moves cost between the two." }
+    ],
+    "answer": "FIFO: 2,200 / 1,400. LIFO: 2,600 / 1,000. Weighted average: 2,400 / 1,200."
+  },
+  "checks": [
+    {
+      "objective": "FSA-06.a",
+      "question": "Inventory cost 50,000. It can be sold for 52,000, but selling costs will be 4,000. Under IFRS, the write-down is closest to:",
+      "options": [
+        { "key": "A", "text": "0" },
+        { "key": "B", "text": "2,000" },
+        { "key": "C", "text": "4,000" }
+      ],
+      "answer": "B",
+      "reasoning": "NRV is \\(52{,}000 - 4{,}000 = 48{,}000\\), which is below cost. Write-down: \\(50{,}000 - 48{,}000 = 2{,}000\\). A compares cost with the selling price alone."
+    },
+    {
+      "objective": "FSA-06.b",
+      "question": "In a period of rising prices and stable inventory quantities, a company using LIFO rather than FIFO will most likely report:",
+      "options": [
+        { "key": "A", "text": "higher gross margin and higher taxes." },
+        { "key": "B", "text": "lower gross margin and higher operating cash flow." },
+        { "key": "C", "text": "lower gross margin and lower operating cash flow." }
+      ],
+      "answer": "B",
+      "reasoning": "LIFO charges the newest, highest costs to cost of sales, so gross margin and taxable profit are lower. Lower tax payments mean higher operating cash flow."
+    },
+    {
+      "objective": "FSA-06.d",
+      "question": "Cost of sales is 730 and average inventory is 146. Days of inventory on hand (365-day year) is closest to:",
+      "options": [
+        { "key": "A", "text": "5 days" },
+        { "key": "B", "text": "73 days" },
+        { "key": "C", "text": "20 days" }
+      ],
+      "answer": "B",
+      "reasoning": "Turnover is \\(730 / 146 = 5\\) times a year, so \\(DOH = 365 / 5 = 73\\) days. A is the turnover itself, not days."
+    }
+  ],
+  "mistakes": [
+    "Saying IFRS allows LIFO. It does not.",
+    "Forgetting the selling costs when calculating net realisable value.",
+    "Mixing up the effects: with rising prices LIFO lowers profit and taxes but raises cash flow.",
+    "Using revenue instead of cost of sales in the inventory turnover ratio."
+  ],
+  "review": [
+    "Tomorrow: rework the example with falling prices (14, 12, 10) and compare the results.",
+    "In 3 days: do the CFA-style questions for FSA-06.",
+    "In a week: list from memory how LIFO versus FIFO affects COGS, inventory, profit, taxes and cash flow."
+  ]
+}

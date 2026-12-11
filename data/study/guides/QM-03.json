@@ -1,0 +1,94 @@
+{
+  "module": "QM-03",
+  "overview": [
+    "Before you can judge an investment you need to summarise its returns: where they are centred, how widely they spread, and what shape the distribution has.",
+    "**Central tendency** answers \"what is typical?\". The **arithmetic mean** uses every observation but is pulled by outliers; the **median** (middle value) is not. A **trimmed mean** drops a percentage of the extremes; a **winsorized mean** replaces them with the nearest remaining value.",
+    "**Dispersion** measures risk. The **sample variance** averages squared deviations from the mean, dividing by \\(n-1\\) because the sample mean was estimated from the same data. Its square root, the **standard deviation**, is in the same units as the returns. **Target semideviation** only counts returns below a target, so it measures downside risk.",
+    "To compare risk between assets with different average returns, use the **coefficient of variation**: risk per unit of return. Lower is better.",
+    "Shape matters too. **Positive skew** means a long right tail (mean above median); **negative skew** means a long left tail, which investors dislike. **Excess kurtosis** above zero means fat tails: extreme outcomes are more likely than under a normal distribution."
+  ],
+  "formulas": [
+    {
+      "name": "Sample variance and standard deviation",
+      "tex": "s^2 = \\frac{\\sum_{i=1}^{n} (X_i - \\bar{X})^2}{n - 1} \\qquad s = \\sqrt{s^2}",
+      "symbols": [
+        { "tex": "X_i", "meaning": "observation i" },
+        { "tex": "\\bar{X}", "meaning": "sample mean" },
+        { "tex": "n", "meaning": "number of observations" }
+      ]
+    },
+    {
+      "name": "Target semideviation",
+      "tex": "s_{\\text{target}} = \\sqrt{\\frac{\\sum_{X_i \\le B} (X_i - B)^2}{n - 1}}",
+      "symbols": [
+        { "tex": "B", "meaning": "target return; only observations at or below it are summed" }
+      ],
+      "note": "The denominator still uses all n observations, not only those below the target."
+    },
+    {
+      "name": "Coefficient of variation",
+      "tex": "CV = \\frac{s}{\\bar{X}}",
+      "symbols": [
+        { "tex": "s", "meaning": "standard deviation" },
+        { "tex": "\\bar{X}", "meaning": "mean return" }
+      ]
+    }
+  ],
+  "example": {
+    "title": "Describing five annual returns",
+    "problem": "A fund returned 4%, −2%, 6%, 8% and 9% over five years. Calculate the mean, sample standard deviation, coefficient of variation and target semideviation with a 5% target.",
+    "steps": [
+      { "text": "Mean:", "tex": "\\bar{X} = \\frac{4 - 2 + 6 + 8 + 9}{5} = 5\\%" },
+      { "text": "Deviations are −1, −7, 1, 3 and 4. Squared they sum to 76.", "tex": "s^2 = \\frac{76}{5 - 1} = 19 \\qquad s = \\sqrt{19} = 4.36\\%" },
+      { "text": "Coefficient of variation:", "tex": "CV = \\frac{4.36}{5} = 0.87" },
+      { "text": "Only 4% and −2% are at or below the 5% target. Their squared shortfalls are 1 and 49.", "tex": "s_{\\text{target}} = \\sqrt{\\frac{1 + 49}{4}} = 3.54\\%" }
+    ],
+    "answer": "Mean 5%, standard deviation 4.36%, CV 0.87, target semideviation 3.54%."
+  },
+  "checks": [
+    {
+      "objective": "QM-03.a",
+      "question": "The median of the returns 7%, 3%, 12%, 5%, 9% and 1% is:",
+      "options": [
+        { "key": "A", "text": "5%" },
+        { "key": "B", "text": "6%" },
+        { "key": "C", "text": "7%" }
+      ],
+      "answer": "B",
+      "reasoning": "Sort first: 1, 3, 5, 7, 9, 12. With an even number of observations the median is the average of the two middle values: \\((5 + 7)/2 = 6\\%\\). A and C each pick one of the middle values."
+    },
+    {
+      "objective": "QM-03.e",
+      "question": "Fund X has a mean return of 8% and a standard deviation of 12%. Fund Y has a mean return of 5% and a standard deviation of 6%. Based on the coefficient of variation, which fund has less risk per unit of return?",
+      "options": [
+        { "key": "A", "text": "Fund X" },
+        { "key": "B", "text": "Fund Y" },
+        { "key": "C", "text": "Both funds are equal" }
+      ],
+      "answer": "B",
+      "reasoning": "\\(CV_X = 12/8 = 1.5\\) and \\(CV_Y = 6/5 = 1.2\\). Y carries less risk per unit of return, even though X has the higher mean."
+    },
+    {
+      "objective": "QM-03.f",
+      "question": "For a positively skewed, unimodal return distribution, the most likely ordering is:",
+      "options": [
+        { "key": "A", "text": "mean < median < mode" },
+        { "key": "B", "text": "mean = median = mode" },
+        { "key": "C", "text": "mode < median < mean" }
+      ],
+      "answer": "C",
+      "reasoning": "A long right tail pulls the mean up most, the median less, and the mode (the peak) not at all. A describes negative skew; B a symmetric distribution."
+    }
+  ],
+  "mistakes": [
+    "Dividing by n instead of n − 1 for a sample variance.",
+    "Using the number of below-target observations in the semideviation denominator instead of n − 1.",
+    "Forgetting to sort the data before finding the median or a quantile.",
+    "Reading a negative excess kurtosis as fat tails. Fat tails mean excess kurtosis above zero."
+  ],
+  "review": [
+    "Tomorrow: redo the worked example and change the target to 0%.",
+    "In 3 days: do the CFA-style questions for QM-03.",
+    "In a week: sketch a positively and a negatively skewed distribution and mark the mean, median and mode."
+  ]
+}
