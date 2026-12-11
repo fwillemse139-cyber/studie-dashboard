@@ -1,0 +1,78 @@
+{
+  "module": "FSA-03",
+  "overview": [
+    "The balance sheet shows what a company controls (assets), what it owes (liabilities) and what belongs to the owners (equity) at one moment. Many items are measured at historical cost, others at fair value, so the balance sheet is not a market valuation of the company.",
+    "**Intangible assets** bought from others are capitalised. Most internally created intangibles are not: under IFRS, **research** costs are always expensed and **development** costs are capitalised only once strict criteria (technical feasibility, intention and ability to complete, future benefits) are met. US GAAP generally expenses both. Start-up, training and advertising costs are always expensed.",
+    "**Goodwill** arises when a company buys another for more than the fair value of its identifiable net assets. It is not amortised but tested for impairment. Accounting goodwill differs from **economic goodwill**, which reflects the value the market places on future performance.",
+    "Financial assets are measured at **amortised cost** (held to collect contractual cash flows), at **fair value through other comprehensive income (FVOCI)**, or at **fair value through profit or loss (FVTPL)**. The category decides where unrealised gains and losses appear.",
+    "**Liquidity** is the ability to meet short-term obligations; **solvency** is the ability to meet long-term obligations. Solvency ratios compare debt with equity or assets."
+  ],
+  "formulas": [
+    {
+      "name": "Goodwill",
+      "tex": "\\text{Goodwill} = \\text{Purchase price} - \\text{Fair value of identifiable net assets}"
+    },
+    {
+      "name": "Solvency ratios",
+      "tex": "\\frac{D}{E} = \\frac{\\text{Total debt}}{\\text{Total equity}} \\qquad \\text{Total debt ratio} = \\frac{\\text{Total debt}}{\\text{Total assets}} \\qquad \\text{Financial leverage} = \\frac{\\text{Total assets}}{\\text{Total equity}}",
+      "note": "Long-term debt-to-equity uses only long-term debt in the numerator."
+    }
+  ],
+  "example": {
+    "title": "Goodwill and solvency after an acquisition",
+    "problem": "A company pays 800 for a target whose identifiable net assets have a fair value of 650. After the deal, the buyer has total assets of 1,200, total debt of 400 and equity of 600. Calculate goodwill and the three solvency ratios.",
+    "steps": [
+      { "text": "Goodwill:", "tex": "800 - 650 = 150" },
+      { "text": "Debt-to-equity:", "tex": "\\frac{400}{600} = 0.67" },
+      { "text": "Total debt ratio:", "tex": "\\frac{400}{1{,}200} = 0.33" },
+      { "text": "Financial leverage:", "tex": "\\frac{1{,}200}{600} = 2.0" }
+    ],
+    "answer": "Goodwill 150; D/E 0.67; total debt ratio 0.33; financial leverage 2.0."
+  },
+  "checks": [
+    {
+      "objective": "FSA-03.a",
+      "question": "Under IFRS, costs incurred in the research phase of an internal project are:",
+      "options": [
+        { "key": "A", "text": "always expensed." },
+        { "key": "B", "text": "always capitalised." },
+        { "key": "C", "text": "capitalised once technical feasibility is shown." }
+      ],
+      "answer": "A",
+      "reasoning": "Research costs are always expensed under IFRS. C describes the treatment of development costs."
+    },
+    {
+      "objective": "FSA-03.c",
+      "question": "Unrealised gains on equity investments measured at fair value through profit or loss are reported in:",
+      "options": [
+        { "key": "A", "text": "other comprehensive income." },
+        { "key": "B", "text": "net income." },
+        { "key": "C", "text": "neither, until the investments are sold." }
+      ],
+      "answer": "B",
+      "reasoning": "FVTPL means fair value changes go through profit or loss, so they affect net income. Under FVOCI they would go to other comprehensive income."
+    },
+    {
+      "objective": "FSA-03.e",
+      "question": "A company has long-term debt of 300, short-term debt of 100 and equity of 600. Its long-term debt-to-equity ratio is closest to:",
+      "options": [
+        { "key": "A", "text": "0.50" },
+        { "key": "B", "text": "0.67" },
+        { "key": "C", "text": "0.17" }
+      ],
+      "answer": "A",
+      "reasoning": "\\(300 / 600 = 0.50\\). B uses total debt of 400; C uses only short-term debt."
+    }
+  ],
+  "mistakes": [
+    "Capitalising research costs under IFRS.",
+    "Amortising goodwill. It is tested for impairment instead.",
+    "Mixing up liquidity (short term) and solvency (long term).",
+    "Putting total debt instead of long-term debt in the long-term debt-to-equity ratio."
+  ],
+  "review": [
+    "Tomorrow: rework the example with a purchase price of 700.",
+    "In 3 days: do the CFA-style questions for FSA-03.",
+    "In a week: list where unrealised gains go for each financial asset category."
+  ]
+}

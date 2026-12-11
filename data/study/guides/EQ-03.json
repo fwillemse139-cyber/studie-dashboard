@@ -1,0 +1,67 @@
+{
+  "module": "EQ-03",
+  "overview": [
+    "In an **informationally efficient** market, prices adjust quickly and fully to new information, so no one can consistently earn returns above what the risk justifies. The **market value** is the current price; the **intrinsic value** is what the asset is really worth given all information. In an efficient market the two stay close.",
+    "Efficiency depends on conditions. It is helped by many active analysts and investors, cheap trading, the ability to **sell short** and the possibility of **arbitrage**. It is hindered by high transaction and information costs and restrictions on trading.",
+    "There are three forms. **Weak-form** efficiency: prices reflect all past market data, so technical analysis cannot earn abnormal returns. **Semi-strong** form: prices reflect all public information, so fundamental analysis of public data cannot either. **Strong form**: prices reflect even private information, so not even insiders can profit. Real markets are broadly semi-strong efficient; insider trading profits show they are not strong-form efficient.",
+    "**Anomalies** are patterns that seem to contradict efficiency: calendar effects (such as the January effect), momentum, value and size effects. Many disappear once discovered, or turn out to be the result of **data mining** or compensation for risk.",
+    "**Behavioural finance** offers explanations based on how people really decide: **loss aversion**, **herding**, **overconfidence**, information cascades. These biases can create mispricing, but they do not guarantee anyone can exploit it profitably."
+  ],
+  "example": {
+    "title": "Which analysis could still add value?",
+    "problem": "Suppose studies show that share prices react within minutes to earnings announcements and that trading rules based on past prices do not beat a buy-and-hold strategy after costs. Corporate insiders, however, do earn abnormal returns on their trades. What does this say about market efficiency?",
+    "steps": [
+      { "text": "Past prices are useless for beating the market: consistent with **weak-form** efficiency." },
+      { "text": "Prices absorb public announcements almost immediately: consistent with **semi-strong** efficiency, so analysing public information cannot reliably earn abnormal returns." },
+      { "text": "Insiders profit from private information: the market is **not strong-form** efficient." },
+      { "text": "For an investor without inside information, a low-cost, diversified passive portfolio is the sensible default." }
+    ],
+    "answer": "The market is weak- and semi-strong-form efficient, but not strong-form efficient."
+  },
+  "checks": [
+    {
+      "objective": "EQ-03.c",
+      "question": "If a market is semi-strong-form efficient, which type of analysis can still earn abnormal returns?",
+      "options": [
+        { "key": "A", "text": "Technical analysis of past prices and volume" },
+        { "key": "B", "text": "Fundamental analysis of published financial statements" },
+        { "key": "C", "text": "Trading on material non-public information" }
+      ],
+      "answer": "C",
+      "reasoning": "Semi-strong efficiency means prices already reflect all public information, including past prices and published statements. Only private information can still give an edge, and trading on it is generally illegal."
+    },
+    {
+      "objective": "EQ-03.b",
+      "question": "Which factor most likely makes a market less efficient?",
+      "options": [
+        { "key": "A", "text": "Many analysts following each stock" },
+        { "key": "B", "text": "Restrictions on short selling" },
+        { "key": "C", "text": "Low transaction costs" }
+      ],
+      "answer": "B",
+      "reasoning": "Without short selling, investors who think a share is overpriced cannot easily act on it, so negative information enters prices more slowly. A and C both improve efficiency."
+    },
+    {
+      "objective": "EQ-03.e",
+      "question": "Investors who feel the pain of a loss more strongly than the pleasure of an equal gain show:",
+      "options": [
+        { "key": "A", "text": "overconfidence" },
+        { "key": "B", "text": "herding" },
+        { "key": "C", "text": "loss aversion" }
+      ],
+      "answer": "C",
+      "reasoning": "Loss aversion is the asymmetry between losses and gains. Overconfidence is overestimating one's own skill; herding is following what others do."
+    }
+  ],
+  "mistakes": [
+    "Thinking that efficient markets mean prices never move or are always right. They react to new information.",
+    "Mixing up the forms: each stronger form includes the weaker ones.",
+    "Treating every anomaly as proof of inefficiency, without considering risk, costs or data mining.",
+    "Assuming behavioural biases always create profitable trading opportunities."
+  ],
+  "review": [
+    "Tomorrow: write one sentence per form of efficiency saying what information is in the price.",
+    "In 3 days: do the CFA-style questions for EQ-03.",
+    "In a week: name three anomalies and one possible explanation for each."
+  ]
+}

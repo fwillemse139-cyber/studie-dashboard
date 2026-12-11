@@ -1,0 +1,84 @@
+{
+  "module": "FI-01",
+  "overview": [
+    "Every bond is described by a few basic features: the **issuer**, the **maturity** date (and the **tenor**, the time remaining), the **par value** repaid at maturity, the **coupon rate** and how often it is paid, and the **currency**.",
+    "A **fixed-coupon** bond pays the same coupon throughout. A **floating-rate note (FRN)** pays a market reference rate (MRR) plus a fixed credit spread, so its coupon resets. A **zero-coupon** bond pays no coupon; it is bought at a discount and repays par.",
+    "**Seniority** decides who is paid first if the issuer defaults. **Secured** debt is backed by specific collateral; **senior unsecured** debt comes next; **subordinated** (junior) debt comes after that. Lower seniority means lower expected recovery and therefore a higher yield.",
+    "The **indenture** is the legal contract between issuer and bondholders. **Affirmative covenants** require the issuer to do things (pay on time, maintain insurance); **negative covenants** restrict it (limit new debt or asset sales). A **pari passu** clause ranks the bonds equally with similar debt; a **cross-default** clause makes a default on other debt a default on this bond too.",
+    "**Current yield** is the annual coupon divided by the price. **Yield to maturity** also includes the gain or loss to par and the time value of money, so it is the better measure of total return."
+  ],
+  "formulas": [
+    {
+      "name": "Current yield",
+      "tex": "\\text{Current yield} = \\frac{\\text{Annual coupon}}{\\text{Price}}"
+    },
+    {
+      "name": "Yield to maturity (solve for r)",
+      "tex": "PV = \\frac{PMT}{(1+r)} + \\frac{PMT}{(1+r)^2} + \\cdots + \\frac{PMT + FV}{(1+r)^N}",
+      "symbols": [
+        { "tex": "PV", "meaning": "current price" },
+        { "tex": "r", "meaning": "yield to maturity per period" }
+      ]
+    },
+    {
+      "name": "FRN coupon",
+      "tex": "\\text{Coupon rate} = MRR + \\text{Credit spread}"
+    }
+  ],
+  "example": {
+    "title": "Current yield versus yield to maturity",
+    "problem": "A 3-year bond pays a 5% annual coupon and trades at 95 per 100 par. Calculate its current yield and yield to maturity.",
+    "steps": [
+      { "text": "Current yield:", "tex": "\\frac{5}{95} = 5.26\\%" },
+      { "text": "Yield to maturity: find r such that", "tex": "95 = \\frac{5}{1+r} + \\frac{5}{(1+r)^2} + \\frac{105}{(1+r)^3} \\quad \\Rightarrow \\quad r \\approx 6.90\\%" },
+      { "text": "The YTM is higher than the current yield because it also counts the 5-point gain as the price rises to par at maturity." }
+    ],
+    "answer": "Current yield 5.26%; yield to maturity about 6.90%."
+  },
+  "checks": [
+    {
+      "objective": "FI-01.b",
+      "question": "An FRN pays MRR plus a spread of 150 basis points. If the MRR resets at 3.20%, the next coupon rate is:",
+      "options": [
+        { "key": "A", "text": "3.20%" },
+        { "key": "B", "text": "4.70%" },
+        { "key": "C", "text": "1.70%" }
+      ],
+      "answer": "B",
+      "reasoning": "\\(3.20\\% + 1.50\\% = 4.70\\%\\). The spread is added to the reference rate, not subtracted."
+    },
+    {
+      "objective": "FI-01.d",
+      "question": "A clause that prevents the issuer from pledging its assets to other lenders is:",
+      "options": [
+        { "key": "A", "text": "an affirmative covenant" },
+        { "key": "B", "text": "a negative covenant" },
+        { "key": "C", "text": "a cross-default clause" }
+      ],
+      "answer": "B",
+      "reasoning": "It restricts what the issuer may do, so it is a negative covenant (here a negative pledge). Affirmative covenants require actions; cross-default links defaults across debts."
+    },
+    {
+      "objective": "FI-01.c",
+      "question": "In a default, which bondholders of the same issuer most likely recover the most?",
+      "options": [
+        { "key": "A", "text": "Subordinated unsecured" },
+        { "key": "B", "text": "Senior unsecured" },
+        { "key": "C", "text": "Senior secured" }
+      ],
+      "answer": "C",
+      "reasoning": "Secured creditors have a claim on specific collateral and rank ahead of unsecured creditors, who in turn rank ahead of subordinated holders."
+    }
+  ],
+  "mistakes": [
+    "Using current yield as the total return. It ignores the gain or loss to par.",
+    "Confusing maturity (a date) with tenor (time remaining).",
+    "Mixing up affirmative and negative covenants.",
+    "Thinking subordinated debt is safer because it often has a higher coupon. The higher coupon compensates for more risk."
+  ],
+  "review": [
+    "Tomorrow: recompute current yield and YTM for a price of 102.",
+    "In 3 days: do the CFA-style questions for FI-01.",
+    "In a week: rank the seniority levels from first to last paid."
+  ]
+}

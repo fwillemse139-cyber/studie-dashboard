@@ -1,0 +1,81 @@
+{
+  "module": "PRE-01",
+  "overview": [
+    "**Microeconomics** studies the choices of individual consumers and firms; **macroeconomics** studies the economy as a whole. This module is about demand.",
+    "The **law of demand** says that, all else equal, people buy less of a good when its price rises. A **demand function** expresses quantity demanded in terms of the good's own price, consumers' income and the prices of other goods.",
+    "**Elasticity** measures how strongly quantity responds. Demand is **elastic** when the absolute own-price elasticity is above 1 (quantity changes more than price), **inelastic** below 1 and **unit elastic** at exactly 1. Raising the price increases total revenue when demand is inelastic and reduces it when demand is elastic; revenue is highest where elasticity is −1.",
+    "**Income elasticity** separates **normal goods** (positive: people buy more as income rises) from **inferior goods** (negative). **Cross-price elasticity** separates **substitutes** (positive: if coffee gets dearer, people buy more tea) from **complements** (negative: if printers get dearer, people buy less ink).",
+    "A price change works through two channels: the **substitution effect** (the good is now relatively dearer, so buy less of it) and the **income effect** (the price rise makes the buyer poorer). For normal goods both point the same way."
+  ],
+  "formulas": [
+    {
+      "name": "Own-price elasticity of demand",
+      "tex": "E_P = \\frac{\\%\\Delta Q}{\\%\\Delta P} = \\frac{\\Delta Q}{\\Delta P} \\times \\frac{P}{Q}",
+      "symbols": [
+        { "tex": "\\Delta Q / \\Delta P", "meaning": "slope of the demand function (change in quantity per unit of price)" },
+        { "tex": "P, Q", "meaning": "price and quantity at the point measured" }
+      ],
+      "note": "Income and cross-price elasticity use the same structure with income or another good's price."
+    },
+    {
+      "name": "Total and marginal revenue",
+      "tex": "TR = P \\times Q \\qquad MR = \\frac{\\Delta TR}{\\Delta Q}"
+    }
+  ],
+  "example": {
+    "title": "Elasticity along a demand curve",
+    "problem": "Demand for a product is \\(Q = 2{,}000 - 100P\\). Calculate the own-price elasticity and total revenue at a price of 10 and at a price of 12.",
+    "steps": [
+      { "text": "At \\(P = 10\\): \\(Q = 1{,}000\\). The slope \\(\\Delta Q / \\Delta P\\) is −100.", "tex": "E_P = -100 \\times \\frac{10}{1{,}000} = -1.0 \\qquad TR = 10 \\times 1{,}000 = 10{,}000" },
+      { "text": "At \\(P = 12\\): \\(Q = 800\\).", "tex": "E_P = -100 \\times \\frac{12}{800} = -1.5 \\qquad TR = 12 \\times 800 = 9{,}600" },
+      { "text": "At 10, demand is unit elastic and revenue is at its maximum. At 12, demand is elastic, so the higher price lowers revenue." }
+    ],
+    "answer": "Elasticity −1.0 at a price of 10 (revenue 10,000) and −1.5 at 12 (revenue 9,600)."
+  },
+  "checks": [
+    {
+      "objective": "PRE-01.c",
+      "question": "When consumers' incomes rise, demand for a good falls. The good is:",
+      "options": [
+        { "key": "A", "text": "a normal good" },
+        { "key": "B", "text": "an inferior good" },
+        { "key": "C", "text": "a complement" }
+      ],
+      "answer": "B",
+      "reasoning": "Negative income elasticity defines an inferior good. Complements are defined by cross-price elasticity, not income."
+    },
+    {
+      "objective": "PRE-01.b",
+      "question": "The cross-price elasticity between two goods is +0.8. The goods are:",
+      "options": [
+        { "key": "A", "text": "substitutes" },
+        { "key": "B", "text": "complements" },
+        { "key": "C", "text": "unrelated" }
+      ],
+      "answer": "A",
+      "reasoning": "A positive cross-price elasticity means that when one good's price rises, demand for the other rises: they are substitutes."
+    },
+    {
+      "objective": "PRE-01.b",
+      "question": "A firm faces inelastic demand for its product. If it raises its price, total revenue will most likely:",
+      "options": [
+        { "key": "A", "text": "rise" },
+        { "key": "B", "text": "fall" },
+        { "key": "C", "text": "stay the same" }
+      ],
+      "answer": "A",
+      "reasoning": "With inelastic demand, quantity falls by a smaller percentage than price rises, so price times quantity increases."
+    }
+  ],
+  "mistakes": [
+    "Using the slope of the demand curve as the elasticity. Elasticity also depends on the price and quantity where it is measured.",
+    "Mixing up income elasticity (normal versus inferior) and cross-price elasticity (substitutes versus complements).",
+    "Thinking a price rise always increases revenue.",
+    "Forgetting that own-price elasticity is negative; compare its absolute value with 1."
+  ],
+  "review": [
+    "Tomorrow: calculate elasticity and revenue at a price of 8 in the example.",
+    "In 3 days: do the CFA-style questions for PRE-01.",
+    "In a week: give your own example of a substitute, a complement and an inferior good."
+  ]
+}

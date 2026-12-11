@@ -1,0 +1,67 @@
+{
+  "module": "FI-03",
+  "overview": [
+    "Fixed-income markets are sorted along several lines: **issuer type** (households, companies, governments), **credit quality**, **maturity** (money market up to one year, capital market beyond), **currency**, **geography** (developed or emerging) and special features such as green or social bonds.",
+    "**Credit ratings** from agencies such as S&P and Moody's summarise default risk. Bonds rated **BBB− (S&P) / Baa3 (Moody's) or higher** are **investment grade**; anything lower is **high yield** (speculative grade). Many institutional investors may only hold investment grade bonds, so a downgrade across that line, which turns a bond into a **fallen angel**, can force selling.",
+    "In the **primary market**, new bonds are sold to investors, often through a **syndicate** of banks that underwrite the issue. A **debut issuer** comes to the market for the first time and usually pays more. A **reopening** adds to an existing issue on the same terms. Companies also borrow through bank **credit facilities**.",
+    "In the **secondary market**, most bonds trade over the counter between dealers and investors rather than on exchanges, so liquidity varies widely between bonds.",
+    "**Distressed debt** is debt of issuers in or near default. It trades far below par and its value depends on expected recovery in a restructuring."
+  ],
+  "example": {
+    "title": "Reading the rating scale",
+    "problem": "Three bonds of different issuers are rated A− (S&P), Baa3 (Moody's) and BB+ (S&P). Which are investment grade, and what happens if the Baa3 bond is downgraded by one notch?",
+    "steps": [
+      { "text": "A− is well within investment grade." },
+      { "text": "Baa3 is the lowest investment grade rating at Moody's, the equivalent of BBB− at S&P." },
+      { "text": "BB+ is the highest high-yield rating: just below investment grade." },
+      { "text": "A one-notch downgrade takes the Baa3 bond to Ba1, which is high yield. It becomes a fallen angel, and investors restricted to investment grade may have to sell, pushing its price down." }
+    ],
+    "answer": "A− and Baa3 are investment grade; BB+ is high yield. A downgrade of the Baa3 bond makes it a fallen angel."
+  },
+  "checks": [
+    {
+      "objective": "FI-03.b",
+      "question": "The lowest investment grade rating on the S&P scale is:",
+      "options": [
+        { "key": "A", "text": "BBB−" },
+        { "key": "B", "text": "BB+" },
+        { "key": "C", "text": "A−" }
+      ],
+      "answer": "A",
+      "reasoning": "BBB− is the last investment grade notch. BB+ is the first high-yield notch."
+    },
+    {
+      "objective": "FI-03.c",
+      "question": "An issuer that adds bonds to an existing issue, with the same coupon and maturity, is:",
+      "options": [
+        { "key": "A", "text": "making a debut issue." },
+        { "key": "B", "text": "reopening the issue." },
+        { "key": "C", "text": "refinancing through a credit facility." }
+      ],
+      "answer": "B",
+      "reasoning": "A reopening increases the size of an outstanding bond on identical terms. A debut issue is an issuer's first bond."
+    },
+    {
+      "objective": "FI-03.d",
+      "question": "The value of distressed debt depends mostly on:",
+      "options": [
+        { "key": "A", "text": "the coupon rate." },
+        { "key": "B", "text": "the expected recovery in a restructuring or liquidation." },
+        { "key": "C", "text": "the level of government bond yields." }
+      ],
+      "answer": "B",
+      "reasoning": "When default is likely or has happened, scheduled coupons are no longer the main driver. What investors expect to recover determines the price."
+    }
+  ],
+  "mistakes": [
+    "Placing BB+ in investment grade. The line is between BBB− and BB+.",
+    "Mixing the S&P and Moody's notations (BBB− corresponds to Baa3).",
+    "Assuming most bonds trade on exchanges. Most trade over the counter.",
+    "Treating a rating as a fixed property; ratings change with the issuer's situation."
+  ],
+  "review": [
+    "Tomorrow: write out the S&P and Moody's scales side by side around the investment grade line.",
+    "In 3 days: do the CFA-style questions for FI-03.",
+    "In a week: explain why a fallen angel's price often drops more than its rating change alone suggests."
+  ]
+}

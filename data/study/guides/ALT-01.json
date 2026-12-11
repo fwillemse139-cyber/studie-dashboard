@@ -1,0 +1,86 @@
+{
+  "module": "ALT-01",
+  "overview": [
+    "Alternative investments include **private capital** (private equity and private debt), **real assets** (real estate, infrastructure, natural resources), **hedge funds** and other assets such as collectibles. They tend to be illiquid, lightly regulated, opaque and expensive, with returns that are hard to measure, but they can add diversification and access to returns not available in public markets.",
+    "Investors can enter in three ways. **Fund investing** is the simplest but the most expensive and gives the least control. **Co-investing** alongside a fund in a specific deal lowers fees and adds control. **Direct investing** gives full control and no fund fees, but requires the investor's own expertise and due diligence.",
+    "Most funds are **limited partnerships**. The **general partner (GP)** manages the fund; **limited partners (LPs)** provide capital and have limited liability. The **limited partnership agreement (LPA)** sets the terms; **side letters** give individual LPs special terms.",
+    "Fees usually combine a **management fee** (often on committed capital in private equity) and an **incentive fee or carried interest** on profits. A **hurdle rate** is the minimum return LPs must earn first. With a **hard hurdle**, the GP only earns a share of profits above the hurdle. With a **soft hurdle** and a **catch-up**, once the hurdle is passed the GP catches up to its full share of all profits. A **high-water mark** stops the GP being paid twice for the same gains, and a **clawback** lets LPs recover carry paid too early.",
+    "In a **deal-by-deal (American) waterfall**, the GP can earn carry on each successful deal as it exits; in a **whole-of-fund (European) waterfall**, LPs first get back all contributed capital and the hurdle across the whole fund. The European structure is more favourable to LPs."
+  ],
+  "formulas": [
+    {
+      "name": "Carried interest with a hard hurdle",
+      "tex": "\\text{Carry} = c \\times \\max(0, \\ \\text{Profit} - h \\times \\text{Capital})",
+      "symbols": [
+        { "tex": "c", "meaning": "carried interest rate, for example 20%" },
+        { "tex": "h", "meaning": "hurdle rate" }
+      ]
+    },
+    {
+      "name": "Carried interest with a soft hurdle and full catch-up",
+      "tex": "\\text{Carry} = \\begin{cases} 0 & \\text{if } \\Pi \\le H \\\\ \\Pi - H & \\text{if } H < \\Pi < \\frac{H}{1 - c} \\\\ c \\times \\Pi & \\text{if } \\Pi \\ge \\frac{H}{1 - c} \\end{cases}",
+      "symbols": [
+        { "tex": "\\Pi", "meaning": "total profit" },
+        { "tex": "H", "meaning": "hurdle amount = hurdle rate × capital" }
+      ],
+      "note": "Between the hurdle and \\(H/(1-c)\\) all extra profit goes to the GP (the catch-up); above that the GP has its full share."
+    }
+  ],
+  "example": {
+    "title": "Hard versus soft hurdle",
+    "problem": "LPs invest 100 in a fund that earns a profit of 30 over the period. Carried interest is 20% and the hurdle is 8%. Calculate the GP's carry with a hard hurdle and with a soft hurdle with full catch-up.",
+    "steps": [
+      { "text": "The hurdle amount is \\(8\\% \\times 100 = 8\\)." },
+      { "text": "Hard hurdle: carry only on profit above the hurdle.", "tex": "20\\% \\times (30 - 8) = 4.4" },
+      { "text": "Soft hurdle with full catch-up: the profit of 30 is enough for the GP to catch up to 20% of all profit.", "tex": "20\\% \\times 30 = 6.0" },
+      { "text": "LPs keep 25.6 under the hard hurdle and 24.0 under the soft hurdle." }
+    ],
+    "answer": "GP carry is 4.4 with a hard hurdle and 6.0 with a soft hurdle with full catch-up."
+  },
+  "checks": [
+    {
+      "objective": "ALT-01.e",
+      "question": "A private equity fund has 200 million of committed capital, of which 80 million has been called. The management fee is 2% of committed capital. The annual fee is:",
+      "options": [
+        { "key": "A", "text": "1.6 million" },
+        { "key": "B", "text": "4.0 million" },
+        { "key": "C", "text": "5.6 million" }
+      ],
+      "answer": "B",
+      "reasoning": "The fee is charged on committed capital, not on called capital: \\(2\\% \\times 200 = 4.0\\) million. A uses called capital."
+    },
+    {
+      "objective": "ALT-01.f",
+      "question": "Which waterfall is generally more favourable to limited partners?",
+      "options": [
+        { "key": "A", "text": "Deal-by-deal (American)" },
+        { "key": "B", "text": "Whole-of-fund (European)" },
+        { "key": "C", "text": "They are equally favourable." }
+      ],
+      "answer": "B",
+      "reasoning": "In a whole-of-fund waterfall, the GP earns carry only after LPs have received all contributed capital and the hurdle across the fund, so early winners cannot generate carry while later deals lose money."
+    },
+    {
+      "objective": "ALT-01.c",
+      "question": "Compared with investing through a fund, direct investing most likely offers:",
+      "options": [
+        { "key": "A", "text": "lower fees and more control, but requires more in-house expertise." },
+        { "key": "B", "text": "higher fees and less control." },
+        { "key": "C", "text": "the same fees with better diversification." }
+      ],
+      "answer": "A",
+      "reasoning": "Direct investors avoid the GP's fees and decide themselves, but must source, assess and manage deals themselves, and usually hold fewer, larger positions."
+    }
+  ],
+  "mistakes": [
+    "Applying the management fee to called capital when the terms say committed capital.",
+    "Treating a soft hurdle like a hard hurdle: with a catch-up the GP ends up with its full share of all profits.",
+    "Confusing a high-water mark (no fees on recovering losses) with a hurdle rate (minimum return before carry).",
+    "Thinking the American waterfall favours LPs."
+  ],
+  "review": [
+    "Tomorrow: rework the example with a profit of 9 and see how the catch-up changes the answer.",
+    "In 3 days: do the CFA-style questions for ALT-01.",
+    "In a week: list the pros and cons of fund, co- and direct investing."
+  ]
+}

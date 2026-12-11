@@ -1,0 +1,81 @@
+{
+  "module": "FSA-07",
+  "overview": [
+    "Long-lived assets deliver benefits over many years, so their cost is capitalised and spread over their useful life through depreciation or amortisation. Under IFRS, an internally developed intangible is capitalised only when the development criteria are met; research is always expensed.",
+    "An asset is **impaired** when its carrying amount can no longer be recovered. IFRS and US GAAP test this differently. **IFRS** compares the carrying amount with the **recoverable amount**: the higher of fair value less costs to sell and value in use. **US GAAP** first asks whether the carrying amount exceeds the **undiscounted** future cash flows; only then does it write the asset down to fair value.",
+    "If values recover, **IFRS** allows an impairment to be reversed (except for goodwill), up to what the carrying amount would have been without the impairment. **US GAAP** does not allow reversals for assets held for use.",
+    "Assets **held for sale** are no longer depreciated and are measured at the lower of carrying amount and fair value less costs to sell.",
+    "Footnote data reveal the age of a company's assets. Old, heavily depreciated assets may signal upcoming capital spending."
+  ],
+  "formulas": [
+    {
+      "name": "IFRS impairment",
+      "tex": "\\text{Impairment} = \\text{Carrying amount} - \\max\\left(\\text{FV less costs to sell}, \\ \\text{Value in use}\\right)",
+      "note": "Only if the result is positive. Value in use is the present value of expected future cash flows."
+    },
+    {
+      "name": "Asset age estimates (straight-line)",
+      "tex": "\\text{Total useful life} = \\frac{\\text{Gross PP\\&E}}{\\text{Depreciation expense}} \\qquad \\text{Average age} = \\frac{\\text{Accumulated depreciation}}{\\text{Depreciation expense}} \\qquad \\text{Remaining life} = \\frac{\\text{Net PP\\&E}}{\\text{Depreciation expense}}"
+    },
+    {
+      "name": "Fixed asset turnover",
+      "tex": "\\text{Fixed asset turnover} = \\frac{\\text{Revenue}}{\\text{Average net PP\\&E}}"
+    }
+  ],
+  "example": {
+    "title": "Impairment under IFRS and US GAAP",
+    "problem": "A machine has a carrying amount of 1,000. Its fair value less costs to sell is 820 and its value in use is 870. Its undiscounted future cash flows are 1,050, and its fair value is 830. Calculate the impairment under IFRS and under US GAAP.",
+    "steps": [
+      { "text": "IFRS: the recoverable amount is the higher of 820 and 870, so 870.", "tex": "\\text{Impairment} = 1{,}000 - 870 = 130" },
+      { "text": "US GAAP recoverability test: undiscounted cash flows of 1,050 exceed the carrying amount of 1,000, so the asset passes. No impairment is recognised, even though fair value is only 830." },
+      { "text": "The same asset is impaired under IFRS but not under US GAAP, because the US GAAP test ignores the time value of money." }
+    ],
+    "answer": "IFRS impairment 130; no impairment under US GAAP."
+  },
+  "checks": [
+    {
+      "objective": "FSA-07.c",
+      "question": "Two years after an impairment, the value of an asset held for use recovers. Reversing the impairment is:",
+      "options": [
+        { "key": "A", "text": "allowed under both IFRS and US GAAP." },
+        { "key": "B", "text": "allowed under IFRS but not under US GAAP." },
+        { "key": "C", "text": "allowed under US GAAP but not under IFRS." }
+      ],
+      "answer": "B",
+      "reasoning": "IFRS permits reversals (except for goodwill), limited to the carrying amount without the impairment. US GAAP prohibits reversals for assets held for use."
+    },
+    {
+      "objective": "FSA-07.d",
+      "question": "Gross PP&E is 600, accumulated depreciation 240 and annual straight-line depreciation 60. The estimated average age of the assets is closest to:",
+      "options": [
+        { "key": "A", "text": "4 years" },
+        { "key": "B", "text": "6 years" },
+        { "key": "C", "text": "10 years" }
+      ],
+      "answer": "A",
+      "reasoning": "\\(240 / 60 = 4\\) years. B is the remaining life (\\(360/60\\)); C is the total useful life (\\(600/60\\))."
+    },
+    {
+      "objective": "FSA-07.d",
+      "question": "Revenue is 1,800 and average net PP&E is 360. Fixed asset turnover is closest to:",
+      "options": [
+        { "key": "A", "text": "0.2×" },
+        { "key": "B", "text": "5.0×" },
+        { "key": "C", "text": "3.0×" }
+      ],
+      "answer": "B",
+      "reasoning": "\\(1{,}800 / 360 = 5.0\\). A is the ratio upside down."
+    }
+  ],
+  "mistakes": [
+    "Using the lower instead of the higher of fair value less costs to sell and value in use for the recoverable amount.",
+    "Discounting cash flows in the US GAAP recoverability test. That test uses undiscounted cash flows.",
+    "Reversing impairments under US GAAP for assets held for use.",
+    "Continuing to depreciate assets classified as held for sale."
+  ],
+  "review": [
+    "Tomorrow: rework the example with undiscounted cash flows of 950.",
+    "In 3 days: do the CFA-style questions for FSA-07.",
+    "In a week: write the IFRS and US GAAP impairment steps side by side from memory."
+  ]
+}

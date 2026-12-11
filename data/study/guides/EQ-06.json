@@ -1,0 +1,75 @@
+{
+  "module": "EQ-06",
+  "overview": [
+    "Industry analysis puts a company in context. Classification systems group companies by their main business, but companies often span several industries, and peers in one group can still have very different business models. Analysts therefore also group companies by how they react to the economy.",
+    "**Cyclical** industries (cars, construction, luxury goods) are sensitive to the business cycle: demand falls sharply in downturns. **Defensive** industries (utilities, food, healthcare) sell things people buy regardless.",
+    "**Market concentration** affects pricing power. The **Herfindahl-Hirschman Index (HHI)** adds up the squared market shares of all firms. A higher HHI means a more concentrated industry. Its inverse gives the number of equal-sized firms that would produce the same concentration.",
+    "**Porter's five forces** assess how attractive an industry is: threat of new entrants, threat of substitutes, bargaining power of buyers, bargaining power of suppliers and rivalry among existing firms. **PESTLE** looks at outside influences: political, economic, social, technological, legal and environmental factors.",
+    "Within an industry, firms compete through **cost leadership** (lowest costs), **differentiation** (a product customers pay more for) or a **focus** on a niche, using either approach."
+  ],
+  "formulas": [
+    {
+      "name": "Herfindahl-Hirschman Index",
+      "tex": "HHI = \\sum_{i=1}^{N} s_i^2 \\qquad \\text{Equivalent number of firms} = \\frac{1}{HHI}",
+      "symbols": [
+        { "tex": "s_i", "meaning": "market share of firm i, as a decimal" }
+      ]
+    }
+  ],
+  "example": {
+    "title": "Measuring concentration",
+    "problem": "An industry has four firms with market shares of 40%, 30%, 20% and 10%. Calculate the HHI and the equivalent number of equal-sized firms.",
+    "steps": [
+      { "text": "Square each share and add:", "tex": "HHI = 0.40^2 + 0.30^2 + 0.20^2 + 0.10^2 = 0.16 + 0.09 + 0.04 + 0.01 = 0.30" },
+      { "text": "Equivalent number of firms:", "tex": "\\frac{1}{0.30} = 3.3" },
+      { "text": "Although there are four firms, the market behaves as if there were about three equal competitors, because the largest firms dominate." }
+    ],
+    "answer": "HHI is 0.30, equivalent to about 3.3 equal-sized firms."
+  },
+  "checks": [
+    {
+      "objective": "EQ-06.c",
+      "question": "An industry has four firms, each with a 25% market share. Its HHI is:",
+      "options": [
+        { "key": "A", "text": "0.25" },
+        { "key": "B", "text": "1.00" },
+        { "key": "C", "text": "0.0625" }
+      ],
+      "answer": "A",
+      "reasoning": "\\(4 \\times 0.25^2 = 0.25\\), and \\(1/0.25 = 4\\) equal firms, as expected. C is the square of one share only."
+    },
+    {
+      "objective": "EQ-06.d",
+      "question": "High switching costs for customers most likely:",
+      "options": [
+        { "key": "A", "text": "increase the bargaining power of buyers." },
+        { "key": "B", "text": "reduce the bargaining power of buyers." },
+        { "key": "C", "text": "increase the threat of substitutes." }
+      ],
+      "answer": "B",
+      "reasoning": "If changing supplier is costly, customers are less able to play suppliers off against each other, so their bargaining power falls and the industry is more attractive."
+    },
+    {
+      "objective": "EQ-06.b",
+      "question": "Which industry is most likely defensive?",
+      "options": [
+        { "key": "A", "text": "Residential construction" },
+        { "key": "B", "text": "Electric utilities" },
+        { "key": "C", "text": "Luxury cars" }
+      ],
+      "answer": "B",
+      "reasoning": "Demand for electricity is stable through the business cycle. Construction and luxury cars are classic cyclicals."
+    }
+  ],
+  "mistakes": [
+    "Using percentages instead of decimals in the HHI, which gives numbers in the thousands (that scale also exists, but do not mix the two).",
+    "Mixing up the five forces with PESTLE: the forces are inside the industry's value chain, PESTLE is the wider environment.",
+    "Assuming a company's classification code fully captures its business.",
+    "Thinking a focus strategy is a third way besides cost and differentiation; it applies one of them to a niche."
+  ],
+  "review": [
+    "Tomorrow: calculate the HHI for shares of 50%, 25%, 15% and 10%.",
+    "In 3 days: do the CFA-style questions for EQ-06.",
+    "In a week: apply the five forces to an industry you know."
+  ]
+}

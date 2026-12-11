@@ -1,0 +1,81 @@
+{
+  "module": "EQ-04",
+  "overview": [
+    "**Common shares** give ownership, voting rights and a residual claim: shareholders are paid last, after creditors and preferred shareholders, but they keep all remaining upside. With **statutory voting** each share gets one vote per board seat; **cumulative voting** lets shareholders concentrate their votes on one candidate, which helps minority shareholders win a seat.",
+    "**Preference shares** rank ahead of common shares for dividends and in liquidation, but usually carry no votes. **Cumulative** preference shares accumulate missed dividends, which must be paid before common shareholders receive anything; **non-cumulative** shares do not. **Participating** shares can receive extra dividends beyond the fixed rate; **convertible** shares can be exchanged for common shares.",
+    "**Private equity** is not publicly traded: venture capital, leveraged and management buyouts, and private investment in public equity (PIPE). It is less liquid and less transparent, but lets owners take a longer-term view.",
+    "To invest abroad, investors can buy shares directly, or buy **depository receipts** (DRs) that trade locally and represent foreign shares. **ADRs** come in levels: Level I trades over the counter, Level II lists on an exchange, and **Level III** also allows the company to raise new capital in the US.",
+    "A foreign share's return in the investor's home currency combines the local return and the currency's move."
+  ],
+  "formulas": [
+    {
+      "name": "Total return in home currency",
+      "tex": "R_{\\text{home}} = (1 + R_{\\text{local}})(1 + R_{FX}) - 1 \\qquad R_{\\text{local}} = \\frac{P_1 - P_0 + D}{P_0}",
+      "symbols": [
+        { "tex": "R_{FX}", "meaning": "change in value of the foreign currency against the home currency" },
+        { "tex": "D", "meaning": "dividend received during the period" }
+      ]
+    },
+    {
+      "name": "Return on equity",
+      "tex": "ROE = \\frac{\\text{Net income}}{\\text{Average book value of equity}}",
+      "note": "Some analysts use beginning-of-year equity instead of the average."
+    }
+  ],
+  "example": {
+    "title": "A foreign share in home currency",
+    "problem": "An investor buys a foreign share at 50 (in foreign currency). Over the year it pays a dividend of 2 and ends at 54. The foreign currency rises 3% against the investor's home currency. What is the total return in home currency?",
+    "steps": [
+      { "text": "Local return:", "tex": "R_{\\text{local}} = \\frac{54 - 50 + 2}{50} = 12\\%" },
+      { "text": "Combine with the currency gain:", "tex": "R_{\\text{home}} = 1.12 \\times 1.03 - 1 = 15.36\\%" },
+      { "text": "Simply adding 12% and 3% gives 15%; the extra 0.36% is the currency gain on the share's gain." }
+    ],
+    "answer": "The return in home currency is 15.36%."
+  },
+  "checks": [
+    {
+      "objective": "EQ-04.b",
+      "question": "A company skipped last year's preference dividend. Before paying any common dividend this year, it must first pay the missed dividend if the preference shares are:",
+      "options": [
+        { "key": "A", "text": "cumulative" },
+        { "key": "B", "text": "non-cumulative" },
+        { "key": "C", "text": "participating" }
+      ],
+      "answer": "A",
+      "reasoning": "Cumulative preference shares accumulate unpaid dividends (arrears), which must be paid before common shareholders get anything."
+    },
+    {
+      "objective": "EQ-04.f",
+      "question": "Net income is 90. Book equity was 800 at the start of the year and 1,000 at the end. ROE based on average equity is closest to:",
+      "options": [
+        { "key": "A", "text": "9.0%" },
+        { "key": "B", "text": "10.0%" },
+        { "key": "C", "text": "11.25%" }
+      ],
+      "answer": "B",
+      "reasoning": "Average equity is \\((800 + 1{,}000) / 2 = 900\\), so \\(90 / 900 = 10\\%\\). C uses beginning equity; A uses ending equity."
+    },
+    {
+      "objective": "EQ-04.d",
+      "question": "A foreign company wants to list in the US and raise new capital there. It would use:",
+      "options": [
+        { "key": "A", "text": "a Level I ADR" },
+        { "key": "B", "text": "a Level III ADR" },
+        { "key": "C", "text": "an unsponsored DR" }
+      ],
+      "answer": "B",
+      "reasoning": "Only a Level III ADR lets the company issue new shares to raise capital in the US. Level I trades over the counter; unsponsored DRs are created without the company's involvement."
+    }
+  ],
+  "mistakes": [
+    "Adding the local and currency returns instead of compounding them.",
+    "Forgetting the dividend in the local return.",
+    "Confusing cumulative preference shares with cumulative voting.",
+    "Using ending equity in ROE when average equity is asked for."
+  ],
+  "review": [
+    "Tomorrow: rework the example with the foreign currency falling 3%.",
+    "In 3 days: do the CFA-style questions for EQ-04.",
+    "In a week: list the features of each type of preference share from memory."
+  ]
+}
