@@ -12,12 +12,12 @@ export async function GET(request: Request) {
 
   // Path traversal voorkomen: alleen bestanden binnen raw-notes/photos.
   if (!type || !abs.startsWith(root + path.sep)) {
-    return new Response("Niet toegestaan", { status: 400 });
+    return new Response("Not allowed", { status: 400 });
   }
   try {
     const buf = await fs.readFile(abs);
     return new Response(new Uint8Array(buf), { headers: { "Content-Type": type, "Cache-Control": "private, max-age=3600" } });
   } catch {
-    return new Response("Foto niet gevonden", { status: 404 });
+    return new Response("Photo not found", { status: 404 });
   }
 }

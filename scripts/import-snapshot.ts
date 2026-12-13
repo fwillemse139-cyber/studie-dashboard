@@ -54,7 +54,7 @@ async function main() {
 
   const [course, bank, progress] = await Promise.all([readCourse(), readQuestions(), readProgress()]);
   const r = mergeCourse(course, chapters, { archiveNonNotion: true });
-  const merged = { ...r.course, title: snap.title, description: `Lesstof uit Notion: ${snap.title}.`, context: undefined };
+  const merged = { ...r.course, title: snap.title, description: `Notes from Notion: ${snap.title}.`, context: undefined };
   console.log(`Merge: ${r.added.length} nieuw, ${r.changed.length} gewijzigd, ${r.unchanged.length} ongewijzigd, ${r.archived.length} gearchiveerd, ${r.restored.length} hersteld`);
 
   const ai = new OfflineProvider();

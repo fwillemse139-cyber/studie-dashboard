@@ -48,7 +48,7 @@ export class OfflineProvider implements AIProvider {
     }
     return {
       transcription:
-        "Deze foto is nog niet uitgeschreven: er is geen vision-provider geconfigureerd. Stel AI_PROVIDER in .env in en draai de sync opnieuw.",
+        "This photo has not been transcribed yet: no vision provider is configured. Set AI_PROVIDER in .env and run the sync again.",
       suggestedSubchapterId: best?.id ?? null,
       confidence: best ? 0.4 : 0,
     };
@@ -61,7 +61,7 @@ export class OfflineProvider implements AIProvider {
       qs.push({
         id: `${sub.id}-fc-${i + 1}`, type: "flashcard", chapterId: sub.chapterId, subchapterId: sub.id,
         difficulty: "basis",
-        front: kt.image ? kt.term : `Wat betekent "${kt.term}"?`,
+        front: kt.image ? kt.term : `What does "${kt.term}" mean?`,
         back: kt.definition,
         ...(kt.image ? { backImage: kt.image } : {}),
       });
@@ -73,11 +73,11 @@ export class OfflineProvider implements AIProvider {
       const opts = shuffleStable([kt, ...distractors], i);
       qs.push({
         id: `${sub.id}-mc-${i + 1}`, type: "mc", chapterId: sub.chapterId, subchapterId: sub.id, difficulty: "basis",
-        prompt: `Welk begrip hoort bij deze omschrijving? "${kt.definition}"`,
+        prompt: `Which term matches this description? "${kt.definition}"`,
         options: opts.map((o, j) => ({
           id: String.fromCharCode(97 + j),
           text: o.term,
-          explanation: o === kt ? `Juist: dit is de omschrijving van ${kt.term}.` : `${o.term} betekent: ${o.definition}`,
+          explanation: o === kt ? `Correct: this is the description of ${kt.term}.` : `${o.term} means: ${o.definition}`,
         })),
         correctOptionId: String.fromCharCode(97 + opts.indexOf(kt)),
       });
@@ -85,19 +85,19 @@ export class OfflineProvider implements AIProvider {
     if (terms.length >= 2) {
       qs.push({
         id: `${sub.id}-open-1`, type: "open", chapterId: sub.chapterId, subchapterId: sub.id, difficulty: "gemiddeld",
-        prompt: `Leg in eigen woorden de samenhang uit tussen ${terms.slice(0, 2).map((k) => `"${k.term}"`).join(" en ")}.`,
+        prompt: `Explain in your own words how ${terms.slice(0, 2).map((k) => `"${k.term}"`).join(" and ")} are related.`,
         modelAnswer: terms.slice(0, 2).map((k) => `${k.term}: ${k.definition}`).join(" "),
-        rubric: ["Beide begrippen correct omschreven", "De samenhang expliciet benoemd", "Een voorbeeld uit de praktijk"],
+        rubric: ["Both terms described correctly", "The relationship stated explicitly", "A practical example"],
       });
     }
     // Formules/uitleg als afbeelding: "schrijf het op" en zelf nakijken met de afbeelding.
     sub.keyTerms.filter((k) => k.image).slice(0, 6).forEach((kt, i) => {
       qs.push({
         id: `${sub.id}-recall-${i + 1}`, type: "open", chapterId: sub.chapterId, subchapterId: sub.id, difficulty: "basis",
-        prompt: `Schrijf uit je hoofd op: ${kt.term}. Geef de formule of definitie en wat de onderdelen betekenen.`,
+        prompt: `Write down from memory: ${kt.term}. Give the formula or definition and what each part means.`,
         modelAnswer: kt.definition,
         modelImage: kt.image,
-        rubric: ["Formule of definitie volledig en correct", "Alle onderdelen/variabelen juist benoemd", "Ik weet wanneer je deze toepast"],
+        rubric: ["Formula or definition complete and correct", "Every part or variable named correctly", "I know when to apply it"],
       });
     });
     return qs;

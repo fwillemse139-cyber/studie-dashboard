@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Check, CircleCheck, CircleX, Eye, RotateCcw, X } from "lucide-react";
 import type { AttemptResult, MultipleChoiceQuestion, OpenQuestion, QuizScope } from "@/lib/schema";
 
+const DIFFICULTY_LABEL: Record<string, string> = { basis: "Basic", gemiddeld: "Intermediate", gevorderd: "Advanced" };
 export type QuizQuestion = MultipleChoiceQuestion | OpenQuestion;
 
 interface Props {
@@ -87,7 +88,7 @@ export function Quiz({ title, scope, targetId, questions: initial, subTitles, ba
 
       <section key={q.id} className="mt-6 rounded-2xl border border-line bg-surface p-6 md:p-8" aria-live="polite">
         <p className="text-sm text-ink-faint">
-          {subTitles[q.subchapterId]} · {q.type === "mc" ? "Multiple choice" : "Open question"} · {q.difficulty}
+          {subTitles[q.subchapterId]} · {q.type === "mc" ? "Multiple choice" : "Open question"} · {DIFFICULTY_LABEL[q.difficulty] ?? q.difficulty}
         </p>
         <h2 className="mt-2 font-serif text-xl leading-snug md:text-2xl">{q.prompt}</h2>
         {q.type === "mc" ? (

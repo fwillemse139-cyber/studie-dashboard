@@ -87,7 +87,7 @@ async function main() {
     const r = mergeCourse(course, incoming.chapters, { archiveNonNotion: DROP_MOCK });
     if (incoming.title && incoming.title !== course.title) {
       log(`Cursustitel: '${course.title}' -> '${incoming.title}'`);
-      r.course = { ...r.course, title: incoming.title, description: `Lesstof uit Notion: ${incoming.title}.`, context: undefined };
+      r.course = { ...r.course, title: incoming.title, description: `Notes from Notion: ${incoming.title}.`, context: undefined };
     }
     course = r.course;
     const removed = DRY ? 0 : await images.prune();

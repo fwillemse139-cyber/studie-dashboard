@@ -10,7 +10,7 @@ import { createClient, getUser, type SessionUser } from "./supabase/server";
 
 export class NotSignedInError extends Error {
   constructor() {
-    super("Niet ingelogd");
+    super("Not signed in");
   }
 }
 
